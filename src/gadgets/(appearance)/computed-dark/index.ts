@@ -1,42 +1,65 @@
+import type * as DarkReaderNamespace from 'darkreader'
 const root = document.documentElement
-const systemTheme = matchMedia('(prefers-color-scheme: dark)')
+const rootClassList = root.classList
+const clientColorScheme = matchMedia('(prefers-color-scheme: dark)')
 
-let enabled = false
+let DarkReader:
+	| Pick<typeof DarkReaderNamespace, 'disable' | 'enable' | 'isEnabled' | 'setFetchMethod'>
+	| undefined
 
-function isDark() {
-	return (
-		root.classList.contains('skin-theme-clientpref-night') ||
-		(root.classList.contains('skin-theme-clientpref-os') && systemTheme.matches)
-	)
+function isSiteDark(systemIsDark: boolean): boolean {
+	if (rootClassList.contains('skin-theme-clientpref-os')) {
+		return systemIsDark
+	}
+	if (rootClassList.contains('skin-theme-clientpref-night')) {
+		return true
+	}
+	return false
 }
 
-async function update() {
-	if (isDark() === enabled) return
-
-	const DarkReader = await import('darkreader')
-
-	const dark = isDark()
-	if (dark === enabled) return
-
-	if (dark) {
-		DarkReader.setFetchMethod(window.fetch)
-		DarkReader.enable({})
-	} else {
-		DarkReader.disable()
+async function toggleDarkReader(enabled: boolean, signal: AbortSignal): Promise<void> {
+	if (!DarkReader) {
+		if (!enabled) return
+		// 这样做是为了使摇树优化生效，如果日后打包器更加智能了则不需要解构再聚合
+		const { disable, enable, isEnabled, setFetchMethod } = await import('darkreader')
+		DarkReader = {
+			disable,
+			enable,
+			isEnabled,
+			setFetchMethod,
+		}
 	}
 
-	enabled = dark
+	if (signal.aborted) return
+
+	if (enabled === DarkReader.isEnabled()) return
+
+	if (enabled) {
+		DarkReader.setFetchMethod(fetch)
+		DarkReader.enable({})
+		return
+	}
+	DarkReader.disable()
 }
 
-function sync() {
-	void update().catch(console.error)
+let controller: AbortController | undefined
+
+function evaluate(systemIsDark = clientColorScheme.matches) {
+	const siteIsDark = isSiteDark(systemIsDark)
+	controller?.abort()
+	controller = new AbortController()
+	void toggleDarkReader(siteIsDark, controller.signal).catch(console.error)
 }
 
-new MutationObserver(sync).observe(root, {
-	attributes: true,
-	attributeFilter: ['class'],
-})
+function listen() {
+	clientColorScheme.addEventListener('change', ({ matches: systemIsDark }) => {
+		evaluate(systemIsDark)
+	})
+	new MutationObserver(() => evaluate()).observe(root, {
+		attributes: true,
+		attributeFilter: ['class'],
+	})
+}
 
-systemTheme.addEventListener('change', sync)
-
-sync()
+evaluate()
+listen()
