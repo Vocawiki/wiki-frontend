@@ -10,7 +10,6 @@
 // declare var lrAivc: {
 //     [key: string]: any;
 // };
-// declare var OpenCC: any;
 // declare var InPageEdit: {
 //     [key: string]: any;
 // };
@@ -209,13 +208,14 @@ $(async () => {
 				},
 			],
 		}
+
 		constructor(config) {
-			// Parent constructor
 			super(config)
 
 			this.config = config.data.config
 			this.prepopContent = config.data.prepopContent
 		}
+
 		initialize() {
 			// Parent method
 			super.initialize()
@@ -431,15 +431,17 @@ $(async () => {
 			}
 		}
 		async getVariants(original) {
+			let openCcConverter
+
+			if (this.config.useOpenCC) {
+				// Load in order to prevent reference error
+				const { Converter } = await import('opencc-js')
+				openCcConverter = Converter
+			}
+
 			this.confirmPanel.$element.append(
 				`<p>${wgULS('请确认以下转换是否正确', '請確認以下轉換是否正確')}：</p>`,
 			)
-
-			if (!window.OpenCC && this.config.useOpenCC) {
-				// Load in order to prevent reference error
-				await libCachedCode.injectCachedCode('https://npm.elemecdn.com/opencc-js@latest', 'script')
-				/* global OpenCC */
-			}
 
 			const { replaced, mappings } = escapeWikitext(original)
 
@@ -481,8 +483,7 @@ $(async () => {
 						.replace('hans', 'cn')
 						.replace(/zh-(?:han)?/u, '')
 						.replace('tw', 'twp')
-					// oxlint-disable-next-line new-cap
-					const converter = OpenCC.Converter({ from: occVariant, to: occVariant })
+					const converter = openCcConverter({ from: occVariant, to: occVariant })
 					converted = converter(converted)
 
 					converted = converted.replace(

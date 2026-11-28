@@ -188,15 +188,24 @@ importers:
       '@base-ui/react':
         specifier: ^1.9.0
         version: 1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@inpageedit/core':
+        specifier: ^0.19.0
+        version: 0.19.0(@typescript/typescript6@6.0.2)
       cn:
         specifier: ^0.5.2
         version: 0.5.2
       darkreader:
         specifier: ^4.9.135
         version: 4.9.135
+      echarts:
+        specifier: ^6.1.0
+        version: 6.1.0
       fast-average-color:
         specifier: ^9.6.0
         version: 9.6.0
+      opencc-js:
+        specifier: ^1.4.2
+        version: 1.4.2
       p-map:
         specifier: ^7.1.1
         version: 7.1.1
@@ -224,6 +233,12 @@ importers:
       wiki-saikou:
         specifier: ^7.8.0
         version: 7.8.0
+      wikiplus-core:
+        specifier: ^4.1.0
+        version: 4.1.0
+      wikiplus-highlight:
+        specifier: ^3.6.1
+        version: 3.6.1
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -430,6 +445,9 @@ packages:
       '@types/react':
         optional: true
 
+  '@cordisjs/core@3.18.1':
+    resolution: {integrity: sha512-yRuATOamFxeD1ztE2L3o1SaHuT2zw5DTXijQYxt9azVNeILbvtomfGG6sLZegrynJO9XZbNvXbOlQ7LBJDOlAg==}
+
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
     engines: {node: '>=18'}
@@ -603,6 +621,15 @@ packages:
 
   '@floating-ui/vue@1.0.6':
     resolution: {integrity: sha512-EdrOljjkpkkqZnrpqUcPoz9NvHxuTjUtSInh6GMv3+Mcy+giY2cE2pHh9rpacRcZ2eMSCxel9jWkWXTjLmY55w==}
+
+  '@inpageedit/core@0.19.0':
+    resolution: {integrity: sha512-uEE5Or38dag50Fmx/Bmj5jp7fHcADvXnuti6iyEh3+cRPwdxFPSvg1/AqZHaEKqM/thFyHr2i10RocF9kqmk5A==}
+
+  '@inpageedit/logger@0.1.0':
+    resolution: {integrity: sha512-6QwdbtkH/Bwg/P/+s0uVPzxbMpk8GSPzJmafyJKCEtUdgbNXSm22mqltCbN8k2EuSV45Dn+nwouHKTSqFY1A1A==}
+
+  '@inpageedit/modal@1.0.1':
+    resolution: {integrity: sha512-+aQ1Enja+TELDf3alTFqyfW8vcpo2O2x3/xV6lK215hodEVh/BYFAnxl47AuGBEgXEUtqXNH/P1QwbXt6U1Esw==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1048,6 +1075,9 @@ packages:
     resolution: {integrity: sha512-tlqY9xq5ukxTUZBmoOp+m61cqwQD5pHJtFY3Mn8CA8ps6yghLH/Hw8UPdqg4OLmFW3IFlcXnQNmo/dh8HzXYIQ==}
     engines: {node: '>=18'}
 
+  '@standard-schema/spec@1.1.0':
+    resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
+
   '@tailwindcss/node@4.3.5':
     resolution: {integrity: sha512-yT53FzV4ke0cr/BguDxhWMpm5MJu1O2muzk+tKw6lKHjODAsYArBbWwFbJiaksfzFv1tpkO9QHGzmfs1hJT66g==}
 
@@ -1409,6 +1439,12 @@ packages:
   convert-source-map@2.0.0:
     resolution: {integrity: sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==}
 
+  core-js@3.51.0:
+    resolution: {integrity: sha512-7bDKx/5jm5MxzsXxc93g6Z2+4ZsuT/MddrfRmTDJNAkWsYWHU8EVNEsBiIEWnMAMCHMmRfUEjkuo3jeNBOIHRw==}
+
+  cosmokit@1.8.1:
+    resolution: {integrity: sha512-PDBv4l90xZKrUsZ0vtoycgZpO/j4iFsqJXrAxsyBDsnQRI7ZMJXIjgDJsKNjd5L8jnVnnlrDCdhkFbTncgCVjQ==}
+
   csstype@3.2.4:
     resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
 
@@ -1418,6 +1454,9 @@ packages:
   detect-libc@2.1.2:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
+
+  echarts@6.1.0:
+    resolution: {integrity: sha512-q0yaFPggC9FUdsWH4blavRWFmxdrIodbkoKNAjJudAI6CA9gNPxHtV2RcZNEepZVlk4yvBYkOkbk6HIVpIyHZA==}
 
   electron-to-chromium@1.5.439:
     resolution: {integrity: sha512-qu6QIPXhsb+CRcAiTMNjR4A1y/7tCYKkKjr5CZXRVih6qkDf79peZ2BpEU3qoDBNCRrcy3Mra3X9nG5oruuA7Q==}
@@ -1511,6 +1550,9 @@ packages:
 
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
+
+  idb-plus@0.2.0:
+    resolution: {integrity: sha512-ZOPVlIn9uq2JS9xuRY7cxIp4jYiTPM1s+IIDfVSbNGmgegc0Qa/BHvBlFcauy0mwLb9wKjYH0beABXHK2AKCfw==}
 
   ignore@7.0.8:
     resolution: {integrity: sha512-YYNsSlXBjMk92SKnkwvB5LOVSa6OznlFUGcsvrFgNJbJCd0M1XKeFVRc8ZByeCqz32FivYNHJVooLmdqrmvp/Q==}
@@ -1669,6 +1711,9 @@ packages:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
 
+  opencc-js@1.4.2:
+    resolution: {integrity: sha512-EdcspgdROiCCZDM+jZR6Pa670xW+EW2QhctPBQ8gRjg6lrx4IHEl+2s+kt5izk/TkxVRgdWuFgaGkaEdIUfdaw==}
+
   oxfmt@0.80.0:
     resolution: {integrity: sha512-jy8/kYEomtC6g1LqXDl1LEXk5Ih+c7a1jB5wxqEp8qBmDoOD7Ei+XCxU2jGEjGUdBfoPef6rDiSENVLJ5gWq+Q==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -1770,6 +1815,15 @@ packages:
   scheduler@0.28.0:
     resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
 
+  schemastery-form@0.3.0:
+    resolution: {integrity: sha512-X6mtZU68zMs2y5kOv8ZMLcG8ISIZn3Y/8VAQPvnbH9Jv7zlDulJKklOlJR44htM8qLBkJgzadg/Ak68W8ZrfUA==}
+    peerDependencies:
+      schemastery: ^3.17.2
+      vue: '>=3.5.0 <4.0.0'
+
+  schemastery@3.18.0:
+    resolution: {integrity: sha512-Jw2uxjoyyqc/yeurmChUEc/jbi8GsrdXV/KmqRUDZXJAXAmrJiPsz8vKa17l/VckyzljHZ9oGaul443CQiXxtA==}
+
   slash@5.1.0:
     resolution: {integrity: sha512-ZA6oR3T/pEyuqwMgAKT0/hAv8oAXckzbkmR0UkUosQ+Mc4RxGoJkRmwHgHufaenlyAgE1Mxgpdcrf75y6XcnDg==}
     engines: {node: '>=14.16'}
@@ -1816,6 +1870,9 @@ packages:
   ts-md5@2.0.1:
     resolution: {integrity: sha512-yF35FCoEOFBzOclSkMNEUbFQZuv89KEQ+5Xz03HrMSGUGB1+r+El+JiGOFwsP4p9RFNzwlrydYoTLvPOuICl9w==}
     engines: {node: '>=18'}
+
+  tslib@2.3.0:
+    resolution: {integrity: sha512-N82ooyxVNm6h1riLCoyS9e3fuJ3AMG2zIZs2Gd1ATcSFjSA23Q0fzjjZeh0jbJvWVDZ0cJT8yaNNaaXHzueNjg==}
 
   tsx@4.23.15:
     resolution: {integrity: sha512-Yiex1Ovn8z2xPpOWckIiysV1SSyRMY9BkLF++q0yKiDxCqRhosKfMg3janKkiLBwZ5c/YryloKwGZcrEmtwxKw==}
@@ -1949,8 +2006,17 @@ packages:
   wiki-saikou@7.8.0:
     resolution: {integrity: sha512-hN6wqUJc5DCVXLV3UWZ/tQu6+CeeeEfoWvAzcc2kuVH/m7QxJhdGNKcbxt8d2kpDxM9uNzybB7PsS/IDsQ3hww==}
 
+  wikiplus-core@4.1.0:
+    resolution: {integrity: sha512-7ojq6dOLqaDTUb+U/SUHuUhQ1tYR4EhWqFkmw38w7uBuorgGZruedymDj0nAjhwUjYycVAc1X94BMj+NMbEktA==}
+
+  wikiplus-highlight@3.6.1:
+    resolution: {integrity: sha512-3lxJuVMfZpvuy3jLwKbwd1yw0ysQfHgmgUoJD1zj8BrLDUfeemRnes7j8MNTThFIklNuB/u3qroGCl5pb73edA==}
+
   zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
+
+  zrender@6.1.0:
+    resolution: {integrity: sha512-oEGMDB6pOP2S6OwRR4PdVv610zrjnA3Bh+JnSG12fYJlBKjtNAoEb5fSUoCOOINlH96I2fU38/A2UpRKs67xYQ==}
 
 snapshots:
 
@@ -2075,6 +2141,10 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.3
 
+  '@cordisjs/core@3.18.1':
+    dependencies:
+      cosmokit: 1.8.1
+
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
 
@@ -2178,6 +2248,23 @@ snapshots:
     transitivePeerDependencies:
       - '@vue/composition-api'
       - vue
+
+  '@inpageedit/core@0.19.0(@typescript/typescript6@6.0.2)':
+    dependencies:
+      '@cordisjs/core': 3.18.1
+      '@inpageedit/logger': 0.1.0
+      '@inpageedit/modal': 1.0.1
+      idb-plus: 0.2.0
+      schemastery: 3.18.0
+      schemastery-form: 0.3.0(schemastery@3.18.0)(vue@3.5.46(@typescript/typescript6@6.0.2))
+      vue: 3.5.46(@typescript/typescript6@6.0.2)
+      wiki-saikou: 7.8.0
+    transitivePeerDependencies:
+      - typescript
+
+  '@inpageedit/logger@0.1.0': {}
+
+  '@inpageedit/modal@1.0.1': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -2418,6 +2505,8 @@ snapshots:
     optional: true
 
   '@sindresorhus/merge-streams@4.0.0': {}
+
+  '@standard-schema/spec@1.1.0': {}
 
   '@tailwindcss/node@4.3.5':
     dependencies:
@@ -2716,6 +2805,10 @@ snapshots:
 
   convert-source-map@2.0.0: {}
 
+  core-js@3.51.0: {}
+
+  cosmokit@1.8.1: {}
+
   csstype@3.2.4: {}
 
   darkreader@4.9.135:
@@ -2726,6 +2819,11 @@ snapshots:
       '@rollup/rollup-win32-x64-msvc': 4.66.0
 
   detect-libc@2.1.2: {}
+
+  echarts@6.1.0:
+    dependencies:
+      tslib: 2.3.0
+      zrender: 6.1.0
 
   electron-to-chromium@1.5.439: {}
 
@@ -2832,6 +2930,8 @@ snapshots:
 
   graceful-fs@4.2.12: {}
 
+  idb-plus@0.2.0: {}
+
   ignore@7.0.8: {}
 
   import-meta-resolve@4.2.0: {}
@@ -2936,6 +3036,8 @@ snapshots:
   obug@2.2.1: {}
 
   obug@3.0.0: {}
+
+  opencc-js@1.4.2: {}
 
   oxfmt@0.80.0:
     dependencies:
@@ -3060,6 +3162,16 @@ snapshots:
 
   scheduler@0.28.0: {}
 
+  schemastery-form@0.3.0(schemastery@3.18.0)(vue@3.5.46(@typescript/typescript6@6.0.2)):
+    dependencies:
+      schemastery: 3.18.0
+      vue: 3.5.46(@typescript/typescript6@6.0.2)
+
+  schemastery@3.18.0:
+    dependencies:
+      '@standard-schema/spec': 1.1.0
+      cosmokit: 1.8.1
+
   slash@5.1.0: {}
 
   source-map-js@1.2.4: {}
@@ -3092,6 +3204,8 @@ snapshots:
       type-fest: 6.0.3
 
   ts-md5@2.0.1: {}
+
+  tslib@2.3.0: {}
 
   tsx@4.23.15:
     dependencies:
@@ -3195,4 +3309,14 @@ snapshots:
     dependencies:
       fexios: 6.4.1
 
+  wikiplus-core@4.1.0:
+    dependencies:
+      core-js: 3.51.0
+
+  wikiplus-highlight@3.6.1: {}
+
   zod@4.6.7: {}
+
+  zrender@6.1.0:
+    dependencies:
+      tslib: 2.3.0

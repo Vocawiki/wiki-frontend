@@ -36,25 +36,6 @@ declare namespace moment {
 }
 // #endregion
 
-// #region echarts（由脚本动态插入 <script> 加载）
-interface EchartsInstance {
-	setOption: (option: Record<string, unknown>, ...args: unknown[]) => void
-	resize: (opts?: Record<string, unknown>) => void
-	on: (event: string, handler: (...args: unknown[]) => void) => void
-	group: string
-	oldGroup?: string
-}
-
-declare const echarts: {
-	init: (
-		dom: HTMLElement | null,
-		theme?: string | Record<string, unknown>,
-		opts?: Record<string, unknown>,
-	) => EchartsInstance
-	connect: (instances: unknown[]) => void
-}
-// #endregion
-
 // #region MathJax（由脚本动态插入 <script> 加载）
 interface MathJaxConfig {
 	tex?: Record<string, unknown>

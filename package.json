@@ -15,9 +15,12 @@
 	"type": "module",
 	"dependencies": {
 		"@base-ui/react": "^1.9.0",
+		"@inpageedit/core": "^0.19.0",
 		"cn": "^0.5.2",
 		"darkreader": "^4.9.135",
+		"echarts": "^6.1.0",
 		"fast-average-color": "^9.6.0",
+		"opencc-js": "^1.4.2",
 		"p-map": "^7.1.1",
 		"p-props": "^6.1.0",
 		"p-queue": "^10.0.0",
@@ -27,6 +30,8 @@
 		"ts-extras": "^3.0.0",
 		"ts-md5": "^2.0.1",
 		"wiki-saikou": "^7.8.0",
+		"wikiplus-core": "^4.1.0",
+		"wikiplus-highlight": "^3.6.1",
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {

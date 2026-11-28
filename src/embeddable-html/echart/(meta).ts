@@ -1,6 +1,7 @@
 import type { EmbeddableHtmlMeta } from '@/tools/embeddable-html'
 
 export default {
-	type: 'static-markup',
+	type: 'script',
+	scriptType: 'module-inline',
 	position: 'head',
 } satisfies EmbeddableHtmlMeta

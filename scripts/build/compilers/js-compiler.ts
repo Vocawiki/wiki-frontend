@@ -61,7 +61,13 @@ export async function compileJS(
 		...commonOutputOptions,
 		...outputOptions,
 	})
-	assert.equal(output.length, 1, '应当只有一个chunk生成')
+	if (output.length !== 1) {
+		throw new Error(`应当只有一个chunk生成，实际数量：${output.length}。
+输入参数：
+${JSON.stringify(inputOptions, undefined, 2)}
+输出参数：
+${JSON.stringify(outputOptions, undefined, 2)}`)
+	}
 	const code = output[0].code
 	return code
 }
@@ -184,7 +190,7 @@ export async function buildJsEntries(
 			return sanitized
 		},
 		codeSplitting: {
-			minSize: 50_000,
+			minSize: 100_000,
 			maxSize: 500_000,
 			groups: [
 				{
@@ -196,7 +202,8 @@ export async function buildJsEntries(
 					name: 'lib',
 					test: /node_modules[/\\]/u,
 					entriesAware: true,
-					entriesAwareMergeThreshold: 50_000,
+					// https://github.com/rolldown/rolldown/issues/11161
+					// entriesAwareMergeThreshold: 100_000,
 				},
 			],
 		},
