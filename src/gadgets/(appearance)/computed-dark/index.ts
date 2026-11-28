@@ -13,13 +13,13 @@ function isDark() {
 async function update() {
 	if (isDark() === enabled) return
 
-	const DarkReader = await import('https://cdn.jsdelivr.net/npm/darkreader@4.9.135/+esm')
+	const DarkReader = await import('darkreader')
 
 	const dark = isDark()
 	if (dark === enabled) return
 
 	if (dark) {
-		DarkReader.setFetchMethod(window.fetch);
+		DarkReader.setFetchMethod(window.fetch)
 		DarkReader.enable({})
 	} else {
 		DarkReader.disable()

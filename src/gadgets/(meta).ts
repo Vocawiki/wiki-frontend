@@ -14,7 +14,7 @@ export default [
 	'noteTA',
 	'heimuToggle',
 	'heimuToggleDefaultOn',
-	'DarkReader',
+	'computed-dark',
 	{ type: 'h2', text: 'skin' },
 	'sidebarHidden',
 	'colorLinks',

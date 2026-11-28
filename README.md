@@ -63,6 +63,8 @@
 - [`lib/`](lib)：用于构建环境的可复用代码。
 - `out/`：输出目录，可于此处检查构建后的页面内容，见后续小节。
 
+所有目录名、文件名均应采用**烤串命名法（kebab case）**，如：`directory-name`、`file-name.ts`。项目中所有其他命名格式均为历史遗留。
+
 ### [`src/gadgets/`](src/gadgets)
 
 - [`(meta).ts`](<src/gadgets/(meta).ts>)：定义了所有可用的gadget的分组、顺序，该文件的内容将部署到[MediaWiki:Gadgets-definition](https://voca.wiki/MediaWiki:Gadgets-definition)。
