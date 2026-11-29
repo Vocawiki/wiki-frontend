@@ -8,10 +8,6 @@ export default {
 			hk: '在編輯記錄中標示用戶權限',
 		},
 	},
-	pages: [
-		{ type: 'existing', name: 'MarkRights.css' },
-		{ type: 'existing', name: 'MarkRights.js' },
-	],
 	withResourceLoader: true,
 	defaultEnabled: false,
 } satisfies GadgetMeta

@@ -30,6 +30,7 @@ export function toGadgetDefinition(meta: ParsedGadgetMeta): string {
 
 	const pages = meta.pages
 		.flatMap((page) => {
+			// oxlint-disable-next-line typescript/no-deprecated -- 处理，非使用
 			switch (page.type) {
 				case 'source': {
 					if (page.outputName) {

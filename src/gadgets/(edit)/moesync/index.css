@@ -1,0 +1,21 @@
+/**
+ * 进入代码仓库前的贡献者见 https://voca.wiki/MediaWiki:Gadget-moesync.css?action=history
+ */
+
+#moe-diff-div {
+	display: block;
+}
+@media (min-height: 450px) {
+	#moe-background .oo-ui-panelLayout {
+		position: sticky;
+		bottom: 0px;
+		border-top: 1px solid #aaa;
+		background: #fff;
+	}
+}
+
+#watchlist,
+#minor {
+	display: inline-block;
+	margin-right: 1.5em;
+}

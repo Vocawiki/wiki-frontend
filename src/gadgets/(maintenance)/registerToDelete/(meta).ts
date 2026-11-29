@@ -8,7 +8,6 @@ export default {
 			hk: '掛刪工具<sup>D</sup> <small>在頁頂「更多」下拉欄中添加掛刪按鈕。</small>',
 		},
 	},
-	pages: [{ type: 'existing', name: 'registerToDelete.js' }],
 	withResourceLoader: true,
 	defaultEnabled: true,
 	type: 'general',

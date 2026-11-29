@@ -8,10 +8,6 @@ export default {
 			hk: '批量刪除分類下頁面<sup>D</sup> <small>在頁頂「更多」下拉欄中添加「批量刪除本分類下頁面」按鈕。</small>',
 		},
 	},
-	pages: [
-		{ type: 'existing', name: 'deletion.css' },
-		{ type: 'existing', name: 'deletion.js' },
-	],
 	withResourceLoader: true,
 	defaultEnabled: true,
 	dependencies: [

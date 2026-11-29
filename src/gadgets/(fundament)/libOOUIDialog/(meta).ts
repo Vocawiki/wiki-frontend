@@ -8,7 +8,6 @@ export default {
 			hk: 'OOUI彈窗 <small>使用OOUI實現的異步<code>alert</code>、<code>confirm</code>和<code>prompt</code>。</small>',
 		},
 	},
-	pages: [{ type: 'existing', name: 'libOOUIDialog.js' }],
 	withResourceLoader: true,
 	defaultEnabled: true,
 	dependencies: [

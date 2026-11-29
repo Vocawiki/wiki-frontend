@@ -7,7 +7,6 @@ export default {
 			hant: 'InPageEdit <small>一款快速編輯工具</small>',
 		},
 	},
-	pages: [{ type: 'existing', name: 'InPageEdit.js' }],
 	withResourceLoader: true,
 	defaultEnabled: false,
 } satisfies GadgetMeta

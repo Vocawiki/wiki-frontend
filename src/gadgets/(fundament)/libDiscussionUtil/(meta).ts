@@ -7,7 +7,6 @@ export default {
 			hant: 'DiscussionUtil <small>討論工具依賴</small>',
 		},
 	},
-	pages: [{ type: 'existing', name: 'libDiscussionUtil.js' }],
 	withResourceLoader: true,
 	defaultEnabled: false,
 	hidden: true,

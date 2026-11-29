@@ -161,7 +161,10 @@ export type GadgetMetaPage =
 			outputName?: string
 	  }
 	| {
-			/** 直接使用现有的 MediaWiki 页面 */
+			/**
+			 * 直接使用现有的 MediaWiki 页面
+			 * @deprecated
+			 */
 			type: 'existing'
 			/** 页面名，“MediaWiki:Gadget-”之后的部分 */
 			name: string

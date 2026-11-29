@@ -8,7 +8,6 @@ export default {
 			hk: 'HotCat <small>快速添加、刪除或修改分類，且具備分類名稱聯想功能</small>',
 		},
 	},
-	pages: [{ type: 'existing', name: 'HotCat.js' }],
 	withResourceLoader: true,
 	defaultEnabled: false,
 	availableFor: { rights: ['edit'] },

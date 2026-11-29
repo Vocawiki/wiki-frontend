@@ -7,10 +7,6 @@ export default {
 			hant: '[[T:NoteTA|NoteTA檢視器]]<sup>D</sup> <small>頁面使用{{tl|noteTA}}時，檢視頁面使用的公共轉換組和全文轉換規則。</small>',
 		},
 	},
-	pages: [
-		{ type: 'existing', name: 'noteTA.css' },
-		{ type: 'existing', name: 'noteTA.js' },
-	],
 	withResourceLoader: true,
 	defaultEnabled: true,
 	dependencies: [

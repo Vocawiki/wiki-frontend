@@ -110,7 +110,7 @@ const placeholderToggle = (iframe: JQuery) => {
 						placeholderToggle(iframe)
 					})
 					self.find('.appleMusicCopyrightNotice').on('click', () => {
-						oouiDialog.alert(
+						void oouiDialog.alert(
 							'Apple Music 限制了未订阅 Apple Music 用户的站外音乐播放功能，如果您未在 Apple Music 网站登录订阅了 Apple Music 的账户，则只能播放随机30秒片段。<br>此时我们建议点击播放器右侧 Apple Music 图标，跳转到歌曲页面欣赏。',
 						)
 					})
@@ -121,7 +121,7 @@ const placeholderToggle = (iframe: JQuery) => {
 			mw.hook('wikipage.content').add(run)
 			$(window).on('load', run)
 		} catch (error) {
-			oouiDialog.alert(
+			void oouiDialog.alert(
 				$('<div>')
 					.text('AppleMusic模板执行出现问题，请复制以下内容并在提问求助区处粘贴寻求帮助：')
 					.append(

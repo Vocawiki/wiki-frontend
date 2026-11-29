@@ -53,6 +53,7 @@ function buildGadget(meta: ParsedGadgetMeta, ctx: BuildContext) {
 	})
 
 	meta.pages.forEach((page) => {
+		// oxlint-disable-next-line typescript/no-deprecated -- 处理，非使用
 		if (page.type === 'existing') return
 
 		if (page.type === 'custom') {

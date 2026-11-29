@@ -8,10 +8,6 @@ export default {
 			hk: '用戶頭像<sup>D</sup> <small>在用戶連結前顯示頭像。</small>',
 		},
 	},
-	pages: [
-		{ type: 'existing', name: 'UserAvatar.js' },
-		{ type: 'existing', name: 'UserAvatar.css' },
-	],
 	withResourceLoader: true,
 	defaultEnabled: true,
 	type: 'general',

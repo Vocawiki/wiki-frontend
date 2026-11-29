@@ -8,7 +8,6 @@ export default {
 			hk: 'LocalObjectStorage <small>結構化數據保存庫。</small>',
 		},
 	},
-	pages: [{ type: 'existing', name: 'LocalObjectStorage.js' }],
 	withResourceLoader: true,
 	defaultEnabled: false,
 	hidden: true,

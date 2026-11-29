@@ -1,0 +1,32 @@
+/**
+ * 进入代码仓库前的贡献者见 https://voca.wiki/MediaWiki:Gadget-deletion.css?action=history
+ */
+
+.batdel-body .mw-category-generated ul {
+	margin-left: 0;
+}
+
+.batdel-body .mw-category-generated ul li {
+	list-style: none;
+}
+
+.batdel-body #batdel-control {
+	border: 1px dashed black;
+	padding: 0.5em;
+}
+
+.batdel-body #batdel-control button {
+	margin: 0 0.5em;
+}
+
+.batdel-body .batdel-disabled {
+	opacity: 0.3;
+}
+
+.batdel-error {
+	color: #d32f2f;
+}
+
+.batdel-success {
+	color: #388e3c;
+}

@@ -8,7 +8,6 @@ export default {
 			hk: '擴充側邊欄 <small>在導航欄添加「所有日誌」入口，工具欄添加「展開模板」、「前綴頁面」、「頁面日誌」<span class="sysop-show">、「替換文本」、「即將刪除的頁面」</span>入口。</small>',
 		},
 	},
-	pages: [{ type: 'existing', name: 'mwPanel.js' }],
 	withResourceLoader: true,
 	defaultEnabled: false,
 	dependencies: ['ext.gadget.site-lib'],

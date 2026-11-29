@@ -9,8 +9,8 @@ export default {
 		},
 	},
 	pages: [
-		{ type: 'existing', name: 'popups.css' },
-		{ type: 'existing', name: 'popups.js' },
+		{ type: 'source', entry: 'popups.js' },
+		{ type: 'source', entry: 'popups.css' },
 	],
 	withResourceLoader: true,
 	defaultEnabled: false,

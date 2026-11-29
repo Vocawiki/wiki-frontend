@@ -8,7 +8,6 @@ export default {
 			hk: '確認退出<sup>D</sup> <small>點擊右上角退出按鈕時進行額外確認。</small>',
 		},
 	},
-	pages: [{ type: 'existing', name: 'Logout-confirm.js' }],
 	withResourceLoader: true,
 	defaultEnabled: true,
 	type: 'general',

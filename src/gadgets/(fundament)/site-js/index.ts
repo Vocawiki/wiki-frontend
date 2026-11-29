@@ -3,13 +3,6 @@ import { modifyLayout } from './layout'
 import { polyfillRandomUUID } from './polyfill-random-uuid'
 import { hookRandomSongLinkClick } from './random-song'
 
-declare global {
-	var oouiDialog: {
-		alert: (...args: readonly unknown[]) => void
-		sanitize: (str: string) => string
-	}
-}
-
 // 跨站重定向页顶链接
 const crossDomainLink = (url: URL) => {
 	const link = url.searchParams.get('title')
@@ -244,7 +237,7 @@ void (async () => {
 		const currentHostIsUnofficial = !/(?:^|\.)voca\.wiki\.?$/u.test(location.host)
 		if (top !== window || currentHostIsUnofficial) {
 			const detectedHost = currentHostIsUnofficial ? location.host : substHost
-			oouiDialog.alert(
+			void oouiDialog.alert(
 				`<p>您当前是在${currentHostIsUnofficial ? '非Vocawiki域名' : '嵌套窗口'}访问，请注意不要在此域名下输入您的用户名或密码，以策安全！</p><p>${detectedHost ? `${currentHostIsUnofficial ? '当前' : '顶层窗口'}域名为 <code>${detectedHost}</code>，` : ''}Vocawiki域名为 <code>voca.wiki</code> 。</p>`,
 				{
 					title: 'Vocawiki提醒您',

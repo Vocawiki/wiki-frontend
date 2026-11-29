@@ -7,10 +7,6 @@ export default {
 			hant: 'Cat-a-lot <small>批次修改一個分類下的頁面</small>',
 		},
 	},
-	pages: [
-		{ type: 'existing', name: 'Cat-a-lot.css' },
-		{ type: 'existing', name: 'Cat-a-lot.js' },
-	],
 	withResourceLoader: true,
 	defaultEnabled: false,
 	dependencies: ['mediawiki.util'],

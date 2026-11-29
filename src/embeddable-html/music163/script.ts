@@ -155,7 +155,7 @@ import type { ResourceLoaderQueue } from '~/@types/rlq'
 						placeholderToggle(iframe)
 					})
 					self.find('.music163CopyrightNotice').on('click', () => {
-						oouiDialog.alert(
+						void oouiDialog.alert(
 							'网易云音乐限制了部分版权音乐的站外播放功能，如果您发现播放器无法显示或播放歌曲，则说明该歌曲被限制站外播放。<br>此时我们建议点击播放器右侧网易云音乐图标，跳转到歌曲页面欣赏。',
 						)
 					})
@@ -166,7 +166,7 @@ import type { ResourceLoaderQueue } from '~/@types/rlq'
 			mw.hook('wikipage.content').add(run)
 			$(window).on('load', run)
 		} catch (error) {
-			oouiDialog.alert(
+			void oouiDialog.alert(
 				$('<div>')
 					.text('Music163模板执行出现问题，请复制以下内容并在提问求助区处粘贴寻求帮助：')
 					.append(

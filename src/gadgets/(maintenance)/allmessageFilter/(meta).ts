@@ -8,7 +8,6 @@ export default {
 			hk: '搜尋系統消息<sup>D</sup> <small>在[[Special:所有消息|所有消息]]頁面添加搜尋功能。</small>',
 		},
 	},
-	pages: [{ type: 'existing', name: 'allmessageFilter.js' }],
 	withResourceLoader: true,
 	defaultEnabled: true,
 	dependencies: ['ext.gadget.libOOUIDialog'],

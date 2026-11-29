@@ -7,7 +7,6 @@ export default {
 			hant: '自定義回退摘要<sup>D</sup> <small>回退時使用自定義摘要。</small>',
 		},
 	},
-	pages: [{ type: 'existing', name: 'rollback-summary.js' }],
 	withResourceLoader: true,
 	defaultEnabled: true,
 	dependencies: ['ext.gadget.libOOUIDialog', 'mediawiki.api', 'ext.gadget.site-lib'],

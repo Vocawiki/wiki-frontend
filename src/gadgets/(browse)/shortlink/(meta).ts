@@ -8,7 +8,6 @@ export default {
 			hk: '短鏈工具 <small>在左側工具欄添加短連結複製按鈕。</small>',
 		},
 	},
-	pages: [{ type: 'existing', name: 'shortlink.js' }],
 	withResourceLoader: true,
 	defaultEnabled: false,
 	dependencies: ['ext.gadget.site-lib', 'mediawiki.widgets'],
