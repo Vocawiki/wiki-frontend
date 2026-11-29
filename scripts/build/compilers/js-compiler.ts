@@ -37,10 +37,8 @@ const commonInputOptions: RolldownInputOptions = {
 			([browser, version]) => `${browser}${version.join('.')}`,
 		),
 	},
-	treeshake: {
-		// import { ... } from 'radashi' 会导致Array.isArray、Number.isInteger被保留
-		propertyReadSideEffects: false,
-	},
+	// 虽然`treeshake: { propertyReadSideEffects: false }`能使代码体积更小，但是一旦出问题将会debug很久，得不偿失
+	treeshake: true,
 	platform: 'browser',
 }
 const commonOutputOptions: RolldownOutputOptions = {
