@@ -1,3 +1,5 @@
+import type * as echarts from 'echarts'
+
 import type { ResourceLoaderQueue } from '~/@types/rlq'
 
 ;(window.RLQ ??= [] as unknown as ResourceLoaderQueue).push([
@@ -6,7 +8,10 @@ import type { ResourceLoaderQueue } from '~/@types/rlq'
 		const app = $('.echart-app')
 		if (app.length === 0) return
 
-		const { init: initEcharts } = await import('echarts')
+		// 本来不想这样导入的，可惜正常导入有无法初始化的bug，不知道是哪个环节的问题，懒得排查了，
+		// 可以知道的是ECharts以及ZRender代码质量烂得一批。
+		// @ts-expect-error 见上
+		const { init } = (await import('echarts/dist/echarts.js')) as typeof echarts
 
 		app.each((_, ele) => {
 			const self = $(ele)
@@ -28,7 +33,7 @@ import type { ResourceLoaderQueue } from '~/@types/rlq'
 					height = 675
 				}
 				chartNode.width(width).height(height)
-				initEcharts(chartNode[0]).setOption(data)
+				init(chartNode[0]).setOption(data)
 			} catch (error) {
 				self.text(`${String(error)}\n${(error as Error).stack?.split('\n').slice(1).join('\n')}`)
 			}
