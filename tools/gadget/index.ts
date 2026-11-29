@@ -169,13 +169,30 @@ export type GadgetMetaPage =
 	| GadgetMetaCustomPages
 
 /**
+ * 多语言文本，键名为语言代码（如`zh`、`en`），对应页面`/<语言代码>`
+ *
+ * `zh`的值可以是字符串（视为简体），也可以按变体细分。构建时只部署 fallback 链上最靠前的语言，
+ * 即`zh-hans`、`zh-hant`、`zh-hk`；根页面（等同于`zh`）及`zh-cn`、`zh-tw`等其余变体都不部署。
+ * 依据：[MediaWiki的fallback顺序](https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/core/+/HEAD/languages/messages)。
+ */
+interface I18nText {
+	zh: string | { hans: string; hant: string } | { cn: string; tw: string; hk: string }
+	[languageCode: string]: string | Record<string, string>
+}
+
+/**
  * @see {@linkplain https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:Gadgets Gadgets扩展介绍}
  */
 export interface GadgetMeta {
 	/** 表示这个 gadget 是草稿，不参与构建 */
 	$draft?: true
-	/** wikitext，将会是[[MediaWiki:Gadget-<gadget_name>]]的内容，`undefined`则不创建 */
-	description?: string
+	/**
+	 * wikitext，将会是[[MediaWiki:Gadget-<gadget_name>]]的语言子页面的内容，`undefined`则不创建
+	 *
+	 * 字符串是`{ zh: '...' }`的简写。主页面（根页面）不会部署，因为它等同于`zh`，
+	 * 而`zh`会 fallback 到`zh-hans`等子页面。
+	 */
+	description: string | I18nText
 	/**
 	 * 该 gadget 涉及的页面
 	 *

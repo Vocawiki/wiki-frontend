@@ -30,6 +30,12 @@
 
 在这种情况下，你可以不必遵守“优先使用包中提供的功能”指令，一些简易util可就地实现一遍，如`sleep(ms)`。
 
+## Gadget描述
+
+小工具在Special:参数设置中显示的描述由各`(meta).ts`的`description`字段定义，部署到“MediaWiki:Gadget-`<gadget名>`”的语言子页面（如`/zh-hans`），不写根页面。这些页面不应直接编辑，修改描述请改源代码。
+
+只部署`zh-hans`、`zh-hant`、`zh-hk`，根页面（等同于`zh`）及`zh-cn`、`zh-tw`等变体会各自 fallback 到它们，详见[MediaWiki的fallback顺序](https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/core/+/HEAD/languages/messages)。
+
 ## 网站API
 
 Vocawiki的API端点为<https://voca.wiki/api.php>，使用API之外的方式访问网站可能会受WAF限制。

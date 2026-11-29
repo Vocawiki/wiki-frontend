@@ -74,7 +74,7 @@
 - [`(meta).ts`](<src/gadgets/(meta).ts>)：定义了所有可用的gadget的分组、顺序，该文件的内容将部署到[MediaWiki:Gadgets-definition](https://voca.wiki/MediaWiki:Gadgets-definition)。
 - `(<类别>)/`：用于分组的目录，包含了任意个子类别或gadget目录。
 - `(<0层或任意多层类别>)/<gadget名>/`：
-  - `(meta).ts`：定义了该gadget的信息，用于[MediaWiki:Gadgets-definition](https://voca.wiki/MediaWiki:Gadgets-definition)中属于该Gadget的一行。参见[GadgetMeta](tools\gadget\types.ts)的类型定义，文档注释写得很详细。
+  - `(meta).ts`：定义了该gadget的信息，用于[MediaWiki:Gadgets-definition](https://voca.wiki/MediaWiki:Gadgets-definition)中属于该Gadget的一行；其中的`description`则部署到“MediaWiki:Gadget-`<gadget名>`”的语言子页面（如`/zh-hans`）。参见[GadgetMeta](tools/gadget/index.ts)的类型定义，文档注释写得很详细。
 
     该文件必须默认导出一个符合`GadgetMeta`的对象，示例内容：
 

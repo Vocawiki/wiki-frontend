@@ -23,6 +23,7 @@ import {
 	type GadgetsDefinition,
 	type GadgetsDefinitionNode,
 } from './definition'
+import { getGadgetDescriptionPages } from './description'
 import { getGadgetSourceFileInfo } from './file-info'
 import type { ParsedGadgetMeta } from './types'
 
@@ -47,6 +48,10 @@ export function scheduleBuildTasksForGadgets(ctx: BuildContext) {
 }
 
 function buildGadget(meta: ParsedGadgetMeta, ctx: BuildContext) {
+	getGadgetDescriptionPages(meta).forEach(({ title, content }) => {
+		ctx.scheduleTask(() => writeBuiltPage(title, content))
+	})
+
 	meta.pages.forEach((page) => {
 		if (page.type === 'existing') return
 

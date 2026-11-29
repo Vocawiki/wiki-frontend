@@ -64,6 +64,7 @@ export function parseGadgetDefinition(definition: string): ParsedGadgetMeta {
 	const meta = {
 		name: gadgetName,
 		dir: `${SOURCE_DIR_GADGETS}/${gadgetName}`,
+		description: '【请填写描述】',
 		pages: gadgetPages.map((page) => ({
 			type: 'existing',
 			name: page,
