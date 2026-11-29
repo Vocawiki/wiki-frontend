@@ -1,0 +1,41 @@
+在阅读本文档前，请先阅读[README](README.md)。
+
+## Node版本
+
+项目使用Node 26。请检查当前环境的Node版本，若低于26，可检查PATH、`fnm`或`nvm`是否有符合的环境。
+
+## 工具类型/函数
+
+优先使用以下包或项目提供的功能，避免造轮子：
+
+- TypeScript类型：
+  - `type-fest`：[文档](node_modules/type-fest/readme.md)。
+- 工具函数（utilities/helpers）：
+  - `radashi`：无一览文档，可查看模块导出与文档注释。
+
+    虽然`radashi`提供了`isArray`、`isBoolean`等判断类型的函数，不过本项目更倾向于直接使用`Array.isArray`、`typeof value === 'boolean'`等原生方式判断类型，这样更加透明。`isXxx`可用作回调函数，如`array.filter(isBoolean)`，避免重复定义。
+
+  - `ts-extras`：[文档](node_modules/ts-extras/readme.md)。
+- 校验库：`zod`。
+- Tailwind CSS：
+  - `cn`（与shadcn/ui的`cn`完全相同，`import { cn } from 'cn'`）。
+- 项目库：`@/lib/xxx`（位于[`lib`](lib)文件夹下）。
+
+## 限制
+
+由于MediaWiki的限制，位于`src/gadgets/`中的每个代码入口（`<gadget名>/index.ts`，或由`<gadget名>/(meta).ts`的`pages`字段所指定的文件），构建后不可包含静态导入，这意味着：
+
+- 不能静态导入第三方包（纯类型除外）；
+- 不能有两个入口静态导入同一个文件；
+
+在这种情况下，你可以不必遵守“优先使用包中提供的功能”指令，一些简易util可就地实现一遍，如`sleep(ms)`。
+
+## 网站API
+
+Vocawiki的API端点为<https://voca.wiki/api.php>，使用API之外的方式访问网站可能会受WAF限制。
+
+使用方法与任一基于MediaWiki的站点一致，API文档见<https://voca.wiki/api.php?action=help>。
+
+## 临时目录
+
+你可在`temp`目录存放临时文件。

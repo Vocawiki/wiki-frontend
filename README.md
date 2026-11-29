@@ -31,10 +31,14 @@
 
    此命令实际一次性完成了三个任务：
    1. 格式化代码：`pnpm run format`。
-   2. 检查代码问题：`pnpm run lint`（coding agent请使用`pnpm run lint --format=agent`）。在处理lint错误之前请务必阅读《[处理lint错误](docs/处理lint错误.md)》。
+   2. 检查代码问题：`pnpm run lint`（coding agent请使用`pnpm run lint --format=agent`）。在处理lint错误之前请务必阅读《[处理lint错误](docs/处理lint错误.md)》。lint已启用TypeScript类型检查，无需另外运行`tsc --noEmit`。
    3. 构建：`pnpm run build`，构建产物可在`out/`查看。
 
 5. 提交（commit）、推送（push）更改。提交前须确保完成第4步。
+
+> [!TIP]
+>
+> [AGENTS.md](AGENTS.md)中有一些开发建议，即使是人类也可参考。
 
 ## TypeScript环境
 
