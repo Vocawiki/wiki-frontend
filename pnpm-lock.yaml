@@ -188,9 +188,6 @@ importers:
       '@base-ui/react':
         specifier: ^1.9.0
         version: 1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@inpageedit/core':
-        specifier: ^0.19.0
-        version: 0.19.0(@typescript/typescript6@6.0.2)
       cn:
         specifier: ^0.5.2
         version: 0.5.2
@@ -445,9 +442,6 @@ packages:
       '@types/react':
         optional: true
 
-  '@cordisjs/core@3.18.1':
-    resolution: {integrity: sha512-yRuATOamFxeD1ztE2L3o1SaHuT2zw5DTXijQYxt9azVNeILbvtomfGG6sLZegrynJO9XZbNvXbOlQ7LBJDOlAg==}
-
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
     engines: {node: '>=18'}
@@ -621,15 +615,6 @@ packages:
 
   '@floating-ui/vue@1.0.6':
     resolution: {integrity: sha512-EdrOljjkpkkqZnrpqUcPoz9NvHxuTjUtSInh6GMv3+Mcy+giY2cE2pHh9rpacRcZ2eMSCxel9jWkWXTjLmY55w==}
-
-  '@inpageedit/core@0.19.0':
-    resolution: {integrity: sha512-uEE5Or38dag50Fmx/Bmj5jp7fHcADvXnuti6iyEh3+cRPwdxFPSvg1/AqZHaEKqM/thFyHr2i10RocF9kqmk5A==}
-
-  '@inpageedit/logger@0.1.0':
-    resolution: {integrity: sha512-6QwdbtkH/Bwg/P/+s0uVPzxbMpk8GSPzJmafyJKCEtUdgbNXSm22mqltCbN8k2EuSV45Dn+nwouHKTSqFY1A1A==}
-
-  '@inpageedit/modal@1.0.1':
-    resolution: {integrity: sha512-+aQ1Enja+TELDf3alTFqyfW8vcpo2O2x3/xV6lK215hodEVh/BYFAnxl47AuGBEgXEUtqXNH/P1QwbXt6U1Esw==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1075,9 +1060,6 @@ packages:
     resolution: {integrity: sha512-tlqY9xq5ukxTUZBmoOp+m61cqwQD5pHJtFY3Mn8CA8ps6yghLH/Hw8UPdqg4OLmFW3IFlcXnQNmo/dh8HzXYIQ==}
     engines: {node: '>=18'}
 
-  '@standard-schema/spec@1.1.0':
-    resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
-
   '@tailwindcss/node@4.3.5':
     resolution: {integrity: sha512-yT53FzV4ke0cr/BguDxhWMpm5MJu1O2muzk+tKw6lKHjODAsYArBbWwFbJiaksfzFv1tpkO9QHGzmfs1hJT66g==}
 
@@ -1442,9 +1424,6 @@ packages:
   core-js@3.51.0:
     resolution: {integrity: sha512-7bDKx/5jm5MxzsXxc93g6Z2+4ZsuT/MddrfRmTDJNAkWsYWHU8EVNEsBiIEWnMAMCHMmRfUEjkuo3jeNBOIHRw==}
 
-  cosmokit@1.8.1:
-    resolution: {integrity: sha512-PDBv4l90xZKrUsZ0vtoycgZpO/j4iFsqJXrAxsyBDsnQRI7ZMJXIjgDJsKNjd5L8jnVnnlrDCdhkFbTncgCVjQ==}
-
   csstype@3.2.4:
     resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
 
@@ -1550,9 +1529,6 @@ packages:
 
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
-
-  idb-plus@0.2.0:
-    resolution: {integrity: sha512-ZOPVlIn9uq2JS9xuRY7cxIp4jYiTPM1s+IIDfVSbNGmgegc0Qa/BHvBlFcauy0mwLb9wKjYH0beABXHK2AKCfw==}
 
   ignore@7.0.8:
     resolution: {integrity: sha512-YYNsSlXBjMk92SKnkwvB5LOVSa6OznlFUGcsvrFgNJbJCd0M1XKeFVRc8ZByeCqz32FivYNHJVooLmdqrmvp/Q==}
@@ -1814,15 +1790,6 @@ packages:
 
   scheduler@0.28.0:
     resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
-
-  schemastery-form@0.3.0:
-    resolution: {integrity: sha512-X6mtZU68zMs2y5kOv8ZMLcG8ISIZn3Y/8VAQPvnbH9Jv7zlDulJKklOlJR44htM8qLBkJgzadg/Ak68W8ZrfUA==}
-    peerDependencies:
-      schemastery: ^3.17.2
-      vue: '>=3.5.0 <4.0.0'
-
-  schemastery@3.18.0:
-    resolution: {integrity: sha512-Jw2uxjoyyqc/yeurmChUEc/jbi8GsrdXV/KmqRUDZXJAXAmrJiPsz8vKa17l/VckyzljHZ9oGaul443CQiXxtA==}
 
   slash@5.1.0:
     resolution: {integrity: sha512-ZA6oR3T/pEyuqwMgAKT0/hAv8oAXckzbkmR0UkUosQ+Mc4RxGoJkRmwHgHufaenlyAgE1Mxgpdcrf75y6XcnDg==}
@@ -2141,10 +2108,6 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.3
 
-  '@cordisjs/core@3.18.1':
-    dependencies:
-      cosmokit: 1.8.1
-
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
 
@@ -2248,23 +2211,6 @@ snapshots:
     transitivePeerDependencies:
       - '@vue/composition-api'
       - vue
-
-  '@inpageedit/core@0.19.0(@typescript/typescript6@6.0.2)':
-    dependencies:
-      '@cordisjs/core': 3.18.1
-      '@inpageedit/logger': 0.1.0
-      '@inpageedit/modal': 1.0.1
-      idb-plus: 0.2.0
-      schemastery: 3.18.0
-      schemastery-form: 0.3.0(schemastery@3.18.0)(vue@3.5.46(@typescript/typescript6@6.0.2))
-      vue: 3.5.46(@typescript/typescript6@6.0.2)
-      wiki-saikou: 7.8.0
-    transitivePeerDependencies:
-      - typescript
-
-  '@inpageedit/logger@0.1.0': {}
-
-  '@inpageedit/modal@1.0.1': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -2505,8 +2451,6 @@ snapshots:
     optional: true
 
   '@sindresorhus/merge-streams@4.0.0': {}
-
-  '@standard-schema/spec@1.1.0': {}
 
   '@tailwindcss/node@4.3.5':
     dependencies:
@@ -2807,8 +2751,6 @@ snapshots:
 
   core-js@3.51.0: {}
 
-  cosmokit@1.8.1: {}
-
   csstype@3.2.4: {}
 
   darkreader@4.9.135:
@@ -2929,8 +2871,6 @@ snapshots:
       unicorn-magic: 0.4.0
 
   graceful-fs@4.2.12: {}
-
-  idb-plus@0.2.0: {}
 
   ignore@7.0.8: {}
 
@@ -3161,16 +3101,6 @@ snapshots:
       queue-microtask: 1.2.3
 
   scheduler@0.28.0: {}
-
-  schemastery-form@0.3.0(schemastery@3.18.0)(vue@3.5.46(@typescript/typescript6@6.0.2)):
-    dependencies:
-      schemastery: 3.18.0
-      vue: 3.5.46(@typescript/typescript6@6.0.2)
-
-  schemastery@3.18.0:
-    dependencies:
-      '@standard-schema/spec': 1.1.0
-      cosmokit: 1.8.1
 
   slash@5.1.0: {}
 

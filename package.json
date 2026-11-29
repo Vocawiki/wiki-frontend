@@ -15,7 +15,6 @@
 	"type": "module",
 	"dependencies": {
 		"@base-ui/react": "^1.9.0",
-		"@inpageedit/core": "^0.19.0",
 		"cn": "^0.5.2",
 		"darkreader": "^4.9.135",
 		"echarts": "^6.1.0",
