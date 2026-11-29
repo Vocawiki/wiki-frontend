@@ -48,7 +48,6 @@ export default [
 	'vector-styles',
 	'LocalObjectStorage',
 	'libOOUIDialog',
-	'libCachedCode',
 	'libDiscussionUtil',
 	'libBottomRightCorner',
 ] satisfies GadgetListMeta
