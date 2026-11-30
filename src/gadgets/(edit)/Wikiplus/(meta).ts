@@ -8,7 +8,6 @@ export default defineGadget({
 				hant: ['Wikiplus', '由[[zhmoe:User:妹空酱|妹空酱]]開發的快速編輯工具。'],
 			},
 		},
-		hasExternalResource: true,
 	},
 	withResourceLoader: true,
 	defaultEnabled: false,
