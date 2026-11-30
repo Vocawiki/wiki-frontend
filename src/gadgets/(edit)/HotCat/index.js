@@ -3155,7 +3155,7 @@ This code should run on any MediaWiki installation >= MW 1.27.
 					var do_submit = true
 					if (oldSubmit) {
 						if (typeof oldSubmit === 'string') {
-							do_submit = eval(oldSubmit)
+							do_submit = (0, eval)(oldSubmit)
 						} else if (oldSubmit instanceof Function) {
 							do_submit = oldSubmit.apply(form, arguments)
 						}
