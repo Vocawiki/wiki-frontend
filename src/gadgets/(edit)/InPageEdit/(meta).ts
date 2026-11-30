@@ -8,6 +8,7 @@ export default defineGadget({
 				hant: ['InPageEdit', '一款快速編輯工具'],
 			},
 		},
+		hasExternalResource: true,
 	},
 	withResourceLoader: true,
 	defaultEnabled: false,

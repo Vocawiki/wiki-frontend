@@ -9,7 +9,7 @@ function addUserAvatars(root: ParentNode = document): void {
 		.each((_, element) => {
 			const $link = $(element)
 			const username = encodeURIComponent($link.text())
-			const avatarUrl = `https://voca.wiki/extensions/Avatar/avatar.php?user=${username}`
+			const avatarUrl = `/extensions/Avatar/avatar.php?user=${username}`
 
 			const $image = $('<img>', {
 				src: avatarUrl,

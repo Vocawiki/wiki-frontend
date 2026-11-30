@@ -19,13 +19,13 @@ export function GadgetProfile({
 		<>
 			<RawWikitext content={name} />
 			{hasSup && (
-				<BlockAxisCenteredInline className="gap-0.5">
+				<BlockAxisCenteredInline className="ml-1 gap-0.5">
 					{defaultEnabled && <Badge>默认</Badge>}
 					{hasExternalResource && <Badge external>外部</Badge>}
 				</BlockAxisCenteredInline>
-			)}{' '}
+			)}
 			{children && (
-				<small className="text-sm text-subtle">
+				<small className="ml-2 text-sm text-subtle">
 					<RawWikitext content={children} />
 				</small>
 			)}
