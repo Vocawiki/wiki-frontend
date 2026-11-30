@@ -112,7 +112,14 @@ async function deploy(pages: Page[], ctx: DeploymentContext) {
 			),
 			assets: {
 				active: toSorted(assetsState.active, ([pathA], [pathB]) => comparePath(pathA, pathB)),
-				obsolete: toSorted(assetsState.obsolete, ([pathA], [pathB]) => comparePath(pathA, pathB)),
+				obsolete: toSorted(
+					assetsState.obsolete,
+					([pathA, { lastUsed: lastUsedA }], [pathB, { lastUsed: lastUsedB }]) => {
+						const timeCompare = Temporal.Instant.compare(lastUsedB, lastUsedA)
+						if (timeCompare !== 0) return timeCompare
+						return comparePath(pathA, pathB)
+					},
+				),
 			},
 			workerDeployFinishedAt,
 			referencedFiles: await loadReferencedFiles(),
