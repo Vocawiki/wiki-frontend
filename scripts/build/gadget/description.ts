@@ -59,11 +59,13 @@ export function getGadgetDescriptionPages({
 	name,
 	description,
 }: ParsedGadgetMeta): GadgetDescriptionPage[] {
+	if (description === undefined) return []
+
 	const notice = `<!-- ${noticeForEditors(`${dir}/(meta).ts`).join('')} -->`
 	const title = getGadgetDescriptionTitle(name)
 	const pages: GadgetDescriptionPage[] = []
 	const addPage = (language: string, content: string): void => {
-		pages.push({ title: `${title}/${language}`, content: `${notice}\n${content}` })
+		pages.push({ title: `${title}/${language}`, content: `${notice}${content}` })
 	}
 
 	if (typeof description === 'string') {

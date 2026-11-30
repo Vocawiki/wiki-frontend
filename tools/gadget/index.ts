@@ -1,5 +1,7 @@
 import type { NonEmptyTuple, Promisable, Tagged } from 'type-fest'
 
+import type { ErrorType } from '@/lib/typing'
+
 /**
  * 用户权限
  * @see {@linkplain https://www.mediawiki.org/wiki/Special:MyLanguage/Manual:User_rights#List_of_permissions 用户权限列表}
@@ -195,7 +197,7 @@ export interface GadgetMeta {
 	 * 字符串是`{ zh: '...' }`的简写。主页面（根页面）不会部署，因为它等同于`zh`，
 	 * 而`zh`会 fallback 到`zh-hans`等子页面。
 	 */
-	description: string | I18nText
+	description?: string | I18nText
 	/**
 	 * 该 gadget 涉及的页面
 	 *
@@ -305,12 +307,26 @@ export interface GadgetMeta {
 	requiresES6?: boolean
 }
 
+// oxlint-disable typescript/no-empty-object-type
+type ValidateGadgetMeta<T extends GadgetMeta> = T['$draft'] extends true
+	? {}
+	: T extends { hidden: true }
+		? T extends { description: {} }
+			? ErrorType<'hidden为true时，不可指定description'>
+			: {}
+		: T extends { description: {} }
+			? {}
+			: ErrorType<'未指定description'>
+// oxlint-enable typescript/no-empty-object-type
+
 /**
  * 定义gadget的元数据
  *
  * 等价于`{ ... } satisfies GadgetMeta`，但写起来更短，且能在`(meta).ts`中保持一致的写法。
  */
-export function defineGadget(meta: GadgetMeta): GadgetMeta {
+export function defineGadget<const T extends GadgetMeta>(
+	meta: T & ValidateGadgetMeta<T>,
+): GadgetMeta {
 	return meta
 }
 
