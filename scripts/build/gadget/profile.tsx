@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 
 import { writeBuiltPage } from '@/scripts/utils/page'
+import { GadgetProfile } from '~/components/gadget-profile'
 
+import { compileComponent } from '../compilers/component-compiler'
 import type { BuildContext } from '../stages-and-context'
 import { noticeForEditors } from '../utils/notice'
-import { renderGadgetProfile } from './components'
 import type { ParsedGadgetMeta } from './types'
 
 export interface GadgetProfilePage {
@@ -44,12 +45,34 @@ function toPageLanguage(key: string, variant?: string): string {
 	return target
 }
 
+function renderGadgetProfile({
+	name,
+	description,
+	defaultEnabled,
+	hasExternalResource,
+}: {
+	name: string
+	description?: string
+	defaultEnabled?: boolean
+	hasExternalResource?: boolean
+}) {
+	return compileComponent(
+		<GadgetProfile
+			name={name}
+			defaultEnabled={defaultEnabled}
+			hasExternalResource={hasExternalResource}
+		>
+			{description}
+		</GadgetProfile>,
+	)
+}
+
 /**
  * 描述页面的标题，即`MediaWiki:Gadget-<gadget名>`
  *
  * MediaWiki 中标题的`_`与空格等价，而{@linkcode writeBuiltPage}不接受`_`，故须替换。
  */
-export function getGadgetProfileTitle(gadgetName: string): string {
+function getGadgetProfileTitle(gadgetName: string): string {
 	return `MediaWiki:Gadget-${gadgetName.replaceAll('_', ' ')}`
 }
 

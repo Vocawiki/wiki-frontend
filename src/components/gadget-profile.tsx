@@ -1,35 +1,9 @@
-// oxlint-disable react/only-export-components
-
 import { cn } from 'cn'
 
 import { BlockAxisCenteredInline } from '~/components/ui/block-axis-centered'
 import { RawWikitext } from '~/components/wikitext/utils'
 
-import { compileComponent } from '../compilers'
-
-export function renderGadgetProfile({
-	name,
-	description,
-	defaultEnabled,
-	hasExternalResource,
-}: {
-	name: string
-	description?: string
-	defaultEnabled?: boolean
-	hasExternalResource?: boolean
-}) {
-	return compileComponent(
-		<GadgetProfile
-			name={name}
-			defaultEnabled={defaultEnabled}
-			hasExternalResource={hasExternalResource}
-		>
-			{description}
-		</GadgetProfile>,
-	)
-}
-
-function GadgetProfile({
+export function GadgetProfile({
 	name,
 	defaultEnabled,
 	hasExternalResource,
