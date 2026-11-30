@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: '显示用户分类 <small>显示用户命名空间的页底分类条。</small>',
@@ -14,4 +14,4 @@ export default {
 	availableFor: {
 		namespaces: [2],
 	},
-} satisfies GadgetMeta
+})

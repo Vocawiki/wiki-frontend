@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: '标点挤压<sup>D</sup> <small>缩窄行首、行尾及连续全宽标点的宽度（需要浏览器及字体支持）</small>',
@@ -11,4 +11,4 @@ export default {
 	withResourceLoader: false,
 	defaultEnabled: true,
 	type: 'styles',
-} satisfies GadgetMeta
+})

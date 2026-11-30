@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			hans: '自定义回退摘要<sup>D</sup> <small>回退时使用自定义摘要。</small>',
@@ -12,4 +12,4 @@ export default {
 	dependencies: ['ext.gadget.libOOUIDialog', 'mediawiki.api', 'ext.gadget.site-lib'],
 	availableFor: { rights: ['rollback'] },
 	type: 'general',
-} satisfies GadgetMeta
+})

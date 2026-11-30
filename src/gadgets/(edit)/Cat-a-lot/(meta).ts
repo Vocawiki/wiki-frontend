@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			hans: 'Cat-a-lot <small>批量修改一个分类下的页面</small>',
@@ -14,4 +14,4 @@ export default {
 	availableFor: {
 		namespaces: [14],
 	},
-} satisfies GadgetMeta
+})

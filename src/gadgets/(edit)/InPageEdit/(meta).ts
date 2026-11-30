@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			hans: 'InPageEdit <small>一款快速编辑工具</small>',
@@ -9,4 +9,4 @@ export default {
 	},
 	withResourceLoader: true,
 	defaultEnabled: false,
-} satisfies GadgetMeta
+})

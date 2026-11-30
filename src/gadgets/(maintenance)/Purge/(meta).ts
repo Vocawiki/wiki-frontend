@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			hans: '刷新缓存<sup>D</sup> <small>在“更多”中显示一个刷新缓存按钮</small>',
@@ -10,4 +10,4 @@ export default {
 	withResourceLoader: true,
 	defaultEnabled: true,
 	dependencies: ['ext.gadget.site-lib'],
-} satisfies GadgetMeta
+})

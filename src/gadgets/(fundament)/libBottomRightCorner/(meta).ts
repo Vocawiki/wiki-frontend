@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: '右下按钮 <small>提供全局<code>insertToBottomRightCorner</code>方法，以在右下角添加按钮。</small>',
@@ -11,4 +11,4 @@ export default {
 	withResourceLoader: true,
 	defaultEnabled: false,
 	hidden: true,
-} satisfies GadgetMeta
+})

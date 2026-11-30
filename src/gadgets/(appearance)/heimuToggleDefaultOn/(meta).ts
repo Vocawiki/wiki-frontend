@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: '「黑幕开关」默认半隐 <small>{{color|#705000|需启用「黑幕开关」。}}</small>',
@@ -12,4 +12,4 @@ export default {
 	withResourceLoader: true,
 	defaultEnabled: false,
 	dependencies: ['ext.gadget.heimuToggle'],
-} satisfies GadgetMeta
+})

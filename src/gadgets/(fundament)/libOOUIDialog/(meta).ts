@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: 'OOUI弹窗 <small>使用OOUI实现的异步<code>alert</code>、<code>confirm</code>和<code>prompt</code>。</small>',
@@ -18,4 +18,4 @@ export default {
 	],
 	hidden: true,
 	type: 'general',
-} satisfies GadgetMeta
+})

@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			hans: '计算深色 <small>在皮肤切换到深色模式时，使用[https://darkreader.org/ Dark Reader]自动调整页面配色。</small>',
@@ -13,4 +13,4 @@ export default {
 	availableFor: {
 		skins: ['vector-2022', 'citizen'],
 	},
-} satisfies GadgetMeta
+})

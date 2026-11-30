@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: 'LocalObjectStorage <small>结构化数据保存库。</small>',
@@ -12,4 +12,4 @@ export default {
 	defaultEnabled: false,
 	hidden: true,
 	type: 'general',
-} satisfies GadgetMeta
+})

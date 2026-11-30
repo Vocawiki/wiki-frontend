@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: '自动繁简转换<sup>DE</sup> <small>自动同步界面消息的繁简转换。</small>',
@@ -13,4 +13,4 @@ export default {
 	dependencies: ['mediawiki.api', 'oojs-ui'],
 	availableFor: { rights: ['editinterface'], namespaces: [8] },
 	type: 'general',
-} satisfies GadgetMeta
+})

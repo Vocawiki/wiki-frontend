@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: '清除默认删除理由<sup>D</sup>',
@@ -12,4 +12,4 @@ export default {
 	defaultEnabled: true,
 	availableFor: { rights: ['delete'], actions: ['delete'] },
 	type: 'general',
-} satisfies GadgetMeta
+})

@@ -305,4 +305,13 @@ export interface GadgetMeta {
 	requiresES6?: boolean
 }
 
+/**
+ * 定义gadget的元数据
+ *
+ * 等价于`{ ... } satisfies GadgetMeta`，但写起来更短，且能在`(meta).ts`中保持一致的写法。
+ */
+export function defineGadget(meta: GadgetMeta): GadgetMeta {
+	return meta
+}
+
 export type GadgetListMeta = (string | { type: 'h2'; text: string })[]

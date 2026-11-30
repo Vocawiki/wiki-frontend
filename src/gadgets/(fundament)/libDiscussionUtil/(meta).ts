@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			hans: 'DiscussionUtil <small>讨论工具依赖</small>',
@@ -11,4 +11,4 @@ export default {
 	defaultEnabled: false,
 	hidden: true,
 	type: 'general',
-} satisfies GadgetMeta
+})

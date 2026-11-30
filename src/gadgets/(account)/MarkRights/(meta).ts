@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: '在编辑记录中标示用户权限',
@@ -10,4 +10,4 @@ export default {
 	},
 	withResourceLoader: true,
 	defaultEnabled: false,
-} satisfies GadgetMeta
+})

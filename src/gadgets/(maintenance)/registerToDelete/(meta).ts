@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: '挂删工具<sup>D</sup> <small>在页顶“更多”下拉栏中添加挂删按钮。</small>',
@@ -17,4 +17,4 @@ export default {
 		'ext.gadget.LocalObjectStorage',
 	],
 	availableFor: { rights: ['edit'] },
-} satisfies GadgetMeta
+})

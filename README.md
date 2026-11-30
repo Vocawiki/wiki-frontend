@@ -76,16 +76,16 @@
 - `(<0层或任意多层类别>)/<gadget名>/`：
   - `(meta).ts`：定义了该gadget的信息，用于[MediaWiki:Gadgets-definition](https://voca.wiki/MediaWiki:Gadgets-definition)中属于该Gadget的一行；其中的`description`则部署到“MediaWiki:Gadget-`<gadget名>`”的语言子页面（如`/zh-hans`）。参见[GadgetMeta](tools/gadget/index.ts)的类型定义，文档注释写得很详细。
 
-    该文件必须默认导出一个符合`GadgetMeta`的对象，示例内容：
+    该文件必须默认导出`defineGadget`的返回值，示例内容：
 
     ```ts
-    import type { GadgetMeta } from '@/tools/gadget'
+    import { defineGadget } from '@/tools/gadget'
 
-    export default {
+    export default defineGadget({
     	withResourceLoader: true,
     	defaultEnabled: false,
     	// ...
-    } satisfies GadgetMeta
+    })
     ```
 
   - `<源代码文件>`：目前可以是TS/JS/Tailwind CSS文件，一般命名为`index.{ts,js,css}`，构建后将部署到“MediaWiki:Gadgets-`<gadget名>`.{js,css}”；若需其他名字，则需要在同一目录下的`(meta).ts`中指定入口文件。
@@ -93,15 +93,15 @@
 ### [`src/embeddable-html/`](src/embeddable-html)
 
 - `<片段名>/`：将部署到“HTML:`<片段名>`”。
-  - `(meta).ts`：定义了该的信息，必须默认导出一个符合[`EmbeddableHtmlMeta`](tools/embeddable-html/index.ts)的对象，示例内容：
+  - `(meta).ts`：定义了该的信息，必须默认导出[`defineEmbeddableHtml`](tools/embeddable-html/index.ts)的返回值，示例内容：
 
     ```ts
-    import type { EmbeddableHtmlMeta } from '@/tools/embeddable-html'
+    import { defineEmbeddableHtml } from '@/tools/embeddable-html'
 
-    export default {
+    export default defineEmbeddableHtml({
     	type: 'static-markup',
     	position: 'in-place',
-    } satisfies EmbeddableHtmlMeta
+    })
     ```
 
   - `index.{tsx,ts}`：入口文件：

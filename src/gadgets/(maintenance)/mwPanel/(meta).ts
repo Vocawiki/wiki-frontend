@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: '扩充侧边栏 <small>在导航栏添加“所有日志”入口，工具栏添加“展开模板”、“前缀页面”、“页面日志”<span class="sysop-show">、“替换文本”、“即将删除的页面”</span>入口。</small>',
@@ -12,4 +12,4 @@ export default {
 	defaultEnabled: false,
 	dependencies: ['ext.gadget.site-lib'],
 	type: 'general',
-} satisfies GadgetMeta
+})

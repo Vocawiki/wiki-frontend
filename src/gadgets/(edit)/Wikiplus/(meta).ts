@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			hans: 'Wikiplus<sup>E</sup> <small>由[[zhmoe:User:妹空酱|妹空酱]]开发的快速编辑工具。</small>',
@@ -11,4 +11,4 @@ export default {
 	defaultEnabled: false,
 	availableFor: { rights: ['edit'] },
 	type: 'general',
-} satisfies GadgetMeta
+})

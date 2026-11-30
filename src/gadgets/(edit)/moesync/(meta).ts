@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: '同步萌百同名页面 <small>右上角更多添加同步萌百功能，可能因萌百API限制而不可用</small>',
@@ -13,4 +13,4 @@ export default {
 	dependencies: ['oojs-ui', 'mediawiki.diff.styles', 'oojs-ui-core', 'ext.gadget.site-lib'],
 	availableFor: { rights: ['edit'] },
 	type: 'general',
-} satisfies GadgetMeta
+})

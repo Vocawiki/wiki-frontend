@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			hans: '显示头像<sup>D</sup> <small>在右上个人信息栏显示您的头像</small>',
@@ -10,4 +10,4 @@ export default {
 	withResourceLoader: true,
 	defaultEnabled: true,
 	dependencies: ['mediawiki.util', 'mediawiki.user'],
-} satisfies GadgetMeta
+})

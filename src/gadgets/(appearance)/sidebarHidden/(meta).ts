@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: '侧边栏开关<sup>D</sup> <small>在左侧边栏添加切换隐藏按钮。</small>',
@@ -13,4 +13,4 @@ export default {
 	dependencies: ['ext.gadget.LocalObjectStorage'],
 	availableFor: { skins: ['vector'] },
 	type: 'general',
-} satisfies GadgetMeta
+})

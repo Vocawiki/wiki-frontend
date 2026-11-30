@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: '用户头像<sup>D</sup> <small>在用户链接前显示头像。</small>',
@@ -11,4 +11,4 @@ export default {
 	withResourceLoader: true,
 	defaultEnabled: true,
 	type: 'general',
-} satisfies GadgetMeta
+})

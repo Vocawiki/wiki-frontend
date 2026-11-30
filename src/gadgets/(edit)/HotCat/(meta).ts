@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: 'HotCat <small>快速添加、删除或修改分类，且具备分类名称联想功能</small>',
@@ -11,4 +11,4 @@ export default {
 	withResourceLoader: true,
 	defaultEnabled: false,
 	availableFor: { rights: ['edit'] },
-} satisfies GadgetMeta
+})

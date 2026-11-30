@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			hans: '[[T:NoteTA|NoteTA查看器]]<sup>D</sup> <small>页面使用{{tl|noteTA}}时，查看页面使用的公共转换组和全文转换规则。</small>',
@@ -17,4 +17,4 @@ export default {
 		'jquery.ui',
 	],
 	type: 'general',
-} satisfies GadgetMeta
+})

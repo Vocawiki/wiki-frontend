@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: '黑幕开关 <small>在含有{{tl|黑幕}}、{{tl|彩幕}}的页面右下角添加半隐黑幕按钮，省去{{黑幕|选中黑幕|刮刮乐}}的工夫。</small>',
@@ -15,4 +15,4 @@ export default {
 	withResourceLoader: true,
 	defaultEnabled: false,
 	dependencies: ['user.options', 'ext.gadget.libBottomRightCorner', 'ext.gadget.site-lib'],
-} satisfies GadgetMeta
+})

@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: '搜索系统消息<sup>D</sup> <small>在[[Special:所有消息|所有消息]]页面添加搜索功能。</small>',
@@ -13,4 +13,4 @@ export default {
 	dependencies: ['ext.gadget.libOOUIDialog'],
 	availableFor: { rights: ['editinterface'] },
 	type: 'general',
-} satisfies GadgetMeta
+})

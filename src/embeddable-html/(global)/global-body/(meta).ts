@@ -1,6 +1,6 @@
-import type { EmbeddableHtmlMeta } from '@/tools/embeddable-html'
+import { defineEmbeddableHtml } from '@/tools/embeddable-html'
 
-export default {
+export default defineEmbeddableHtml({
 	type: 'static-markup',
 	position: 'body',
-} satisfies EmbeddableHtmlMeta
+})

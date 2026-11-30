@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: '[[T:MarkAsResolved|快速MAR]]<sup>D</sup> <small>在公共讨论页段落标题处添加“标记状态”按钮，以快速悬挂MAR模板。</small>',
@@ -17,4 +17,4 @@ export default {
 		'ext.gadget.libDiscussionUtil',
 	],
 	type: 'general',
-} satisfies GadgetMeta
+})

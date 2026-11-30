@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: '<span class="plainlinks">[https://www.ipe.wiki InPageEdit NEXT]</span><sup>E</sup> <small>🚀 模块化、可扩展的 MediaWiki 超级增强插件（小编辑、重定向、页面历史）</small>',
@@ -11,4 +11,4 @@ export default {
 	withResourceLoader: true,
 	defaultEnabled: false,
 	type: 'general',
-} satisfies GadgetMeta
+})

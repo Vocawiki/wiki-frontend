@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: 'Wikiplus代码高亮<sup>E</sup> <small>由[[zhmoe:User:Bhsd|Bhsd]]开发。</small>',
@@ -13,4 +13,4 @@ export default {
 	dependencies: ['ext.gadget.libOOUIDialog', 'mediawiki.util'],
 	availableFor: { rights: ['edit'] },
 	type: 'general',
-} satisfies GadgetMeta
+})

@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: '批量删除分类下页面<sup>D</sup> <small>在页顶“更多”下拉栏中添加“批量删除本分类下页面”按钮。</small>',
@@ -18,4 +18,4 @@ export default {
 	],
 	availableFor: { rights: ['delete'], namespaces: [14] },
 	type: 'general',
-} satisfies GadgetMeta
+})

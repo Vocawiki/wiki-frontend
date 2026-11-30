@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			cn: '确认退出<sup>D</sup> <small>点击右上角退出按钮时进行额外确认。</small>',
@@ -11,4 +11,4 @@ export default {
 	withResourceLoader: true,
 	defaultEnabled: true,
 	type: 'general',
-} satisfies GadgetMeta
+})

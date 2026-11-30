@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	description: {
 		zh: {
 			hans: '侧边栏与背景图片<sup>D</sup> <small>{{tl|替换侧边栏底图}}和{{tl|背景图片}}功能，取消勾选可禁用。</small>',
@@ -10,4 +10,4 @@ export default {
 	withResourceLoader: true,
 	defaultEnabled: true,
 	type: 'general',
-} satisfies GadgetMeta
+})
