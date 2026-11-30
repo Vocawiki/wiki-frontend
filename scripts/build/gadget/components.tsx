@@ -1,6 +1,7 @@
 // oxlint-disable react/only-export-components
 
 import { BlockAxisCenteredInline } from '~/components/ui/block-axis-centered'
+import { RawWikitext } from '~/components/wikitext/utils'
 
 import { compileComponent } from '../compilers'
 
@@ -35,19 +36,23 @@ function GadgetProfile({
 	name: string
 	defaultEnabled?: boolean
 	hasExternalResource?: boolean
-	children?: React.ReactNode
+	children?: string
 }) {
 	const hasSup = defaultEnabled || hasExternalResource
 	return (
 		<>
-			{name}
+			<RawWikitext content={name} />
 			{hasSup && (
 				<BlockAxisCenteredInline className="gap-0.5">
 					{defaultEnabled && <Badge>默认</Badge>}
 					{hasExternalResource && <Badge>外部</Badge>}
 				</BlockAxisCenteredInline>
 			)}{' '}
-			{children && <small className="text-sm text-subtle">{children}</small>}
+			{children && (
+				<small className="text-sm text-subtle">
+					<RawWikitext content={children} />
+				</small>
+			)}
 		</>
 	)
 }
