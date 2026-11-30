@@ -1,11 +1,13 @@
 import { defineGadget } from '@/tools/gadget'
 
 export default defineGadget({
-	description: {
-		zh: {
-			cn: '批量删除分类下页面<sup>D</sup> <small>在页顶“更多”下拉栏中添加“批量删除本分类下页面”按钮。</small>',
-			tw: '批次刪除分類下頁面<sup>D</sup> <small>在頁頂「更多」下拉欄中新增「批次刪除本分類下頁面」按鈕。</small>',
-			hk: '批量刪除分類下頁面<sup>D</sup> <small>在頁頂「更多」下拉欄中添加「批量刪除本分類下頁面」按鈕。</small>',
+	profile: {
+		i18n: {
+			zh: {
+				cn: ['批量删除分类下页面', '在页顶“更多”下拉栏中添加“批量删除本分类下页面”按钮。'],
+				tw: ['批次刪除分類下頁面', '在頁頂「更多」下拉欄中新增「批次刪除本分類下頁面」按鈕。'],
+				hk: ['批量刪除分類下頁面', '在頁頂「更多」下拉欄中添加「批量刪除本分類下頁面」按鈕。'],
+			},
 		},
 	},
 	withResourceLoader: true,

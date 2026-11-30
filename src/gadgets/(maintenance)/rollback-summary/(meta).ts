@@ -1,10 +1,12 @@
 import { defineGadget } from '@/tools/gadget'
 
 export default defineGadget({
-	description: {
-		zh: {
-			hans: '自定义回退摘要<sup>D</sup> <small>回退时使用自定义摘要。</small>',
-			hant: '自定義回退摘要<sup>D</sup> <small>回退時使用自定義摘要。</small>',
+	profile: {
+		i18n: {
+			zh: {
+				hans: ['自定义回退摘要', '回退时使用自定义摘要。'],
+				hant: ['自定義回退摘要', '回退時使用自定義摘要。'],
+			},
 		},
 	},
 	withResourceLoader: true,

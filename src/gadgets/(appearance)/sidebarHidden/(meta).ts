@@ -1,11 +1,13 @@
 import { defineGadget } from '@/tools/gadget'
 
 export default defineGadget({
-	description: {
-		zh: {
-			cn: '侧边栏开关<sup>D</sup> <small>在左侧边栏添加切换隐藏按钮。</small>',
-			tw: '側邊欄開關<sup>D</sup> <small>在左側邊欄新增切換隱藏按鈕。</small>',
-			hk: '側邊欄開關<sup>D</sup> <small>在左側邊欄添加切換隱藏按鈕。</small>',
+	profile: {
+		i18n: {
+			zh: {
+				cn: ['侧边栏开关', '在左侧边栏添加切换隐藏按钮。'],
+				tw: ['側邊欄開關', '在左側邊欄新增切換隱藏按鈕。'],
+				hk: ['側邊欄開關', '在左側邊欄添加切換隱藏按鈕。'],
+			},
 		},
 	},
 	withResourceLoader: true,

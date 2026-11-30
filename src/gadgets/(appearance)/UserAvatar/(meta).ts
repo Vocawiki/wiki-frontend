@@ -1,11 +1,13 @@
 import { defineGadget } from '@/tools/gadget'
 
 export default defineGadget({
-	description: {
-		zh: {
-			cn: '用户头像<sup>D</sup> <small>在用户链接前显示头像。</small>',
-			tw: '使用者頭像<sup>D</sup> <small>在使用者連結前顯示頭像。</small>',
-			hk: '用戶頭像<sup>D</sup> <small>在用戶連結前顯示頭像。</small>',
+	profile: {
+		i18n: {
+			zh: {
+				cn: ['用户头像', '在用户链接前显示头像。'],
+				tw: ['使用者頭像', '在使用者連結前顯示頭像。'],
+				hk: ['用戶頭像', '在用戶連結前顯示頭像。'],
+			},
 		},
 	},
 	withResourceLoader: true,

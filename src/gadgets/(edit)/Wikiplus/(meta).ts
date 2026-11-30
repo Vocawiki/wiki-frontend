@@ -1,11 +1,14 @@
 import { defineGadget } from '@/tools/gadget'
 
 export default defineGadget({
-	description: {
-		zh: {
-			hans: 'Wikiplus<sup>E</sup> <small>由[[zhmoe:User:妹空酱|妹空酱]]开发的快速编辑工具。</small>',
-			hant: 'Wikiplus<sup>E</sup> <small>由[[zhmoe:User:妹空酱|妹空酱]]開發的快速編輯工具。</small>',
+	profile: {
+		i18n: {
+			zh: {
+				hans: ['Wikiplus', '由[[zhmoe:User:妹空酱|妹空酱]]开发的快速编辑工具。'],
+				hant: ['Wikiplus', '由[[zhmoe:User:妹空酱|妹空酱]]開發的快速編輯工具。'],
+			},
 		},
+		hasExternalResource: true,
 	},
 	withResourceLoader: true,
 	defaultEnabled: false,

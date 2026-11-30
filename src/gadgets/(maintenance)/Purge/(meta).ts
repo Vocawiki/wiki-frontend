@@ -1,10 +1,12 @@
 import { defineGadget } from '@/tools/gadget'
 
 export default defineGadget({
-	description: {
-		zh: {
-			hans: '刷新缓存<sup>D</sup> <small>在“更多”中显示一个刷新缓存按钮</small>',
-			hant: '清除快取<sup>D</sup> <small>在「更多」中顯示一個清除快取按鈕</small>',
+	profile: {
+		i18n: {
+			zh: {
+				hans: ['刷新缓存', '在“更多”中显示一个刷新缓存按钮'],
+				hant: ['清除快取', '在「更多」中顯示一個清除快取按鈕'],
+			},
 		},
 	},
 	withResourceLoader: true,

@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict'
 
+import { writeBuiltPage } from '@/scripts/utils/page'
+
+import type { BuildContext } from '../stages-and-context'
 import { noticeForEditors } from '../utils/notice'
+import { renderGadgetProfile } from './components'
 import type { ParsedGadgetMeta } from './types'
 
-export interface GadgetDescriptionPage {
+export interface GadgetProfilePage {
 	title: string
 	content: string
 }
@@ -45,7 +49,7 @@ function toPageLanguage(key: string, variant?: string): string {
  *
  * MediaWiki 中标题的`_`与空格等价，而{@linkcode writeBuiltPage}不接受`_`，故须替换。
  */
-export function getGadgetDescriptionTitle(gadgetName: string): string {
+export function getGadgetProfileTitle(gadgetName: string): string {
 	return `MediaWiki:Gadget-${gadgetName.replaceAll('_', ' ')}`
 }
 
@@ -54,36 +58,42 @@ export function getGadgetDescriptionTitle(gadgetName: string): string {
  *
  * 只写语言子页面，不写根页面（根页面等同于`zh`，而`zh`会 fallback 到子页面）。
  */
-export function getGadgetDescriptionPages({
-	dir,
-	name,
-	description,
-}: ParsedGadgetMeta): GadgetDescriptionPage[] {
-	if (description === undefined) return []
+export function scheduleGadgetProfilePages(
+	{ dir, name, profile, defaultEnabled }: ParsedGadgetMeta,
+	ctx: BuildContext,
+) {
+	if (profile === undefined) return
 
+	const { i18n, hasExternalResource } = profile
+
+	const title = getGadgetProfileTitle(name)
 	const notice = `<!-- ${noticeForEditors(`${dir}/(meta).ts`).join('')} -->`
-	const title = getGadgetDescriptionTitle(name)
-	const pages: GadgetDescriptionPage[] = []
-	const addPage = (language: string, content: string): void => {
-		pages.push({ title: `${title}/${language}`, content: `${notice}${content}` })
+	const contents = new Set<string>()
+
+	const addPage = (language: string, name: string, description?: string): void => {
+		ctx.scheduleTask(async () => {
+			const rendered = await renderGadgetProfile({
+				name,
+				description,
+				defaultEnabled,
+				hasExternalResource,
+			})
+			const content = `${notice}${rendered}`
+			if (contents.has(content)) {
+				throw new Error(`gadget“${name}”的profile产生了重复的页面`)
+			}
+			contents.add(content)
+			await writeBuiltPage(`${title}/${language}`, content)
+		})
 	}
 
-	if (typeof description === 'string') {
-		addPage(toPageLanguage('zh'), description)
-	} else {
-		for (const [code, value] of Object.entries(description)) {
-			if (typeof value === 'string') {
-				addPage(toPageLanguage(code), value)
-				continue
-			}
-			for (const [variant, content] of Object.entries(value)) {
-				addPage(toPageLanguage(code, variant), content)
-			}
+	for (const [code, value] of Object.entries(i18n)) {
+		if (Array.isArray(value)) {
+			addPage(toPageLanguage(code), value[0], value[1])
+			continue
+		}
+		for (const [variant, [name, description]] of Object.entries(value)) {
+			addPage(toPageLanguage(code, variant), name, description)
 		}
 	}
-
-	const titles = new Set(pages.map((page) => page.title))
-	assert(titles.size === pages.length, `gadget“${name}”的description产生了重复的页面`)
-
-	return pages
 }
