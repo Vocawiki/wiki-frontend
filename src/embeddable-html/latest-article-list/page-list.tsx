@@ -2,6 +2,7 @@
 
 import { cn } from 'cn'
 import { FastAverageColor } from 'fast-average-color'
+import { mapify } from 'radashi'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
 import { MwApiCall } from '@/lib/mw-api'
@@ -18,9 +19,7 @@ export function LatestArticleList({ pages }: { pages: PartialPageInfo[] }) {
 
 	useEffect(() => {
 		/** 从标题到信息 */
-		const titleToInfoMap = new Map<string, PartialPageInfo>(
-			pages.map((x) => [x.title, { title: x.title, href: x.href }]),
-		)
+		const titleToInfoMap = mapify(pages, (x) => x.title)
 
 		const apiCall = new MwApiCall({
 			titles: [...titleToInfoMap.keys()],
@@ -111,14 +110,13 @@ export function PageList({ pages, className }: { pages: PartialPageInfo[]; class
 }
 
 function PageCard({
-	title,
+	displayTitle,
 	href,
 	image,
 	summary,
 	facRef,
 	index,
 }: {
-	title: string
 	facRef: React.RefObject<FastAverageColor | null>
 	index: number
 } & PartialPageInfo) {
@@ -148,7 +146,7 @@ function PageCard({
 	return (
 		<WikiInternalLink
 			href={href}
-			title={title}
+			title={displayTitle}
 			className={cn(
 				'group flex origin-bottom-right overflow-hidden rounded-md border shadow-xs auto-interact-fx transition-[color,border-color,background-color,scale,opacity] duration-[1s,1s,1s,.4s,.4s] ease-[linear,linear,linear,ease-out,ease-out] starting:scale-80 starting:opacity-0',
 				themeColor
@@ -176,7 +174,7 @@ function PageCard({
 						aria-hidden
 						className="absolute top-1/2 left-[46%] -translate-1/2 text-[4rem] font-bold text-(--color-disabled) select-none starting:opacity-0"
 					>
-						{firstCharacter(title)}
+						{firstCharacter(displayTitle)}
 					</div>
 				) : (
 					<img
@@ -190,7 +188,7 @@ function PageCard({
 			</div>
 			<div className="relative flex flex-col py-2.5 pr-2 pl-0">
 				<h3 className="-mt-1.5 line-clamp-1 text-base leading-[calc(1em+12px)] font-medium">
-					{title}
+					{displayTitle}
 				</h3>
 				<p
 					className={cn(
