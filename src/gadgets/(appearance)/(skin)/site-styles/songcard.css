@@ -4,7 +4,6 @@
  * 期待今后加入白名单。
  */
 
- 
 /* 窄屏基础布局：无 body.main-*、无 Playlist 容器时使用 */
 .songcard {
 	display: inline-block;
