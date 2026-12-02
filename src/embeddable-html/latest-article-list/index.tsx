@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import type { ResourceLoaderQueue } from '~/@types/rlq'
 
 import { LatestArticleList } from './page-list'
+import type { PageInfoBase } from './types'
 
 ;(window.RLQ ??= [] as unknown as ResourceLoaderQueue).push(['mediawiki.api', () => replaceDom()])
 
@@ -19,18 +20,18 @@ function replaceDom() {
 	root.render(<LatestArticleList pages={rawLinks} />)
 }
 
-interface RawLink {
-	href: string
-	title: string
-}
-
-function getRawLinks(): RawLink[] {
-	const rawLinks: RawLink[] = Array.from(
+function getRawLinks(): PageInfoBase[] {
+	const rawLinks: PageInfoBase[] = Array.from(
 		document.querySelectorAll<HTMLAnchorElement>('#latest-article-list li a'),
-		(elem) => {
+		(anchor): PageInfoBase => {
+			// 使用`.getAttribute(href)`而不是`.href`以获取不带origin的URL
+			const href = anchor.getAttribute('href')!
+			const title = decodeURIComponent(href.slice(1)).replaceAll('_', ' ')
+
 			return {
-				href: elem.getAttribute('href')!,
-				title: elem.title,
+				title,
+				displayTitle: anchor.title,
+				href,
 			}
 		},
 	)

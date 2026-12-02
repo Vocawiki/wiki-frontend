@@ -1,6 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	pages: [
 		{
 			type: 'source',
@@ -15,4 +15,4 @@ export default {
 	availableFor: {
 		skins: ['citizen'],
 	},
-} satisfies GadgetMeta
+})

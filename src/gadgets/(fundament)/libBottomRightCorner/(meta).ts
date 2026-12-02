@@ -1,7 +1,7 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	withResourceLoader: true,
 	defaultEnabled: false,
 	hidden: true,
-} satisfies GadgetMeta
+})

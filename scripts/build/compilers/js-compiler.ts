@@ -37,10 +37,8 @@ const commonInputOptions: RolldownInputOptions = {
 			([browser, version]) => `${browser}${version.join('.')}`,
 		),
 	},
-	treeshake: {
-		// import { ... } from 'radashi' 会导致Array.isArray、Number.isInteger被保留
-		propertyReadSideEffects: false,
-	},
+	// 虽然`treeshake: { propertyReadSideEffects: false }`能使代码体积更小，但是一旦出问题将会debug很久，得不偿失
+	treeshake: true,
 	platform: 'browser',
 }
 const commonOutputOptions: RolldownOutputOptions = {
@@ -61,7 +59,13 @@ export async function compileJS(
 		...commonOutputOptions,
 		...outputOptions,
 	})
-	assert.equal(output.length, 1, '应当只有一个chunk生成')
+	if (output.length !== 1) {
+		throw new Error(`应当只有一个chunk生成，实际数量：${output.length}。
+输入参数：
+${JSON.stringify(inputOptions, undefined, 2)}
+输出参数：
+${JSON.stringify(outputOptions, undefined, 2)}`)
+	}
 	const code = output[0].code
 	return code
 }
@@ -120,17 +124,10 @@ export async function buildJsEntries(
 					if (!entryInfo) return
 
 					if (entryInfo.format !== 'iife') {
-						if (chunk.name.startsWith(`${PAGES_DIR_IN_OUTPUT_DIR}/`)) {
-							if (chunk.imports.length > 0) {
-								throw new Error(
-									`内联脚本${chunk.name}包含静态导入（将会导致路径错误）：\n${chunk.imports.join('\n')}`,
-								)
-							}
-							if (chunk.exports.length > 0) {
-								throw new Error(
-									`内联脚本${chunk.name}包含静态导出（可能是误写）：\n${chunk.exports.join('\n')}`,
-								)
-							}
+						if (chunk.name.startsWith(`${PAGES_DIR_IN_OUTPUT_DIR}/`) && chunk.exports.length > 0) {
+							throw new Error(
+								`内联脚本${chunk.name}包含静态导出（可能是误写）：\n${chunk.exports.join('\n')}`,
+							)
 						}
 						return
 					}
@@ -191,7 +188,7 @@ export async function buildJsEntries(
 			return sanitized
 		},
 		codeSplitting: {
-			minSize: 50_000,
+			minSize: 100_000,
 			maxSize: 500_000,
 			groups: [
 				{
@@ -203,7 +200,8 @@ export async function buildJsEntries(
 					name: 'lib',
 					test: /node_modules[/\\]/u,
 					entriesAware: true,
-					entriesAwareMergeThreshold: 50_000,
+					// https://github.com/rolldown/rolldown/issues/11161
+					// entriesAwareMergeThreshold: 100_000,
 				},
 			],
 		},

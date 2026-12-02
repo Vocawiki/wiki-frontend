@@ -1,0 +1,26 @@
+/**
+ * 进入代码仓库前的贡献者见 https://voca.wiki/MediaWiki:Gadget-UserAvatar.css?action=history
+ */
+
+.userlink-avatar {
+	display: inline-block;
+	align-items: center;
+	justify-content: center;
+}
+
+.userlink-avatar-small {
+	display: inline-block;
+	width: 1.8em;
+	height: 1.8em;
+	border-radius: 50%;
+	margin: 0 0.25em;
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+	transition:
+		transform 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+.userlink-avatar-small:hover {
+	transform: scale(1.08);
+	box-shadow: 0 0 6px rgba(100, 150, 255, 0.4);
+}

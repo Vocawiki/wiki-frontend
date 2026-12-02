@@ -43,7 +43,7 @@ import {
 
 const namespacePrecedence: NamespaceName[] = ['HTML', 'MediaWiki', 'Template']
 const siblingAssetsPathPattern = new RegExp(
-	`${RegExp.escape(`../${ASSETS_DIR_IN_OUTPUT_DIR}`)}(?=/)`,
+	`(?<=['"\`])${RegExp.escape(`../${ASSETS_DIR_IN_OUTPUT_DIR}`)}(?=/)`,
 	'gu',
 )
 
@@ -112,7 +112,14 @@ async function deploy(pages: Page[], ctx: DeploymentContext) {
 			),
 			assets: {
 				active: toSorted(assetsState.active, ([pathA], [pathB]) => comparePath(pathA, pathB)),
-				obsolete: toSorted(assetsState.obsolete, ([pathA], [pathB]) => comparePath(pathA, pathB)),
+				obsolete: toSorted(
+					assetsState.obsolete,
+					([pathA, { lastUsed: lastUsedA }], [pathB, { lastUsed: lastUsedB }]) => {
+						const timeCompare = Temporal.Instant.compare(lastUsedB, lastUsedA)
+						if (timeCompare !== 0) return timeCompare
+						return comparePath(pathA, pathB)
+					},
+				),
 			},
 			workerDeployFinishedAt,
 			referencedFiles: await loadReferencedFiles(),
@@ -133,9 +140,9 @@ async function deploy(pages: Page[], ctx: DeploymentContext) {
 			notminor: true,
 			bot: true,
 		})
-	} catch (err) {
+	} catch (error) {
 		await unlockDeploymentState(api, ctx, previousDeploymentState)
-		throw err
+		throw error
 	}
 }
 

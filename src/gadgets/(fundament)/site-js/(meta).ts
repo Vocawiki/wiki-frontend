@@ -1,9 +1,9 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
+export default defineGadget({
 	withResourceLoader: true,
 	defaultEnabled: true,
 	dependencies: ['ext.gadget.libOOUIDialog', 'user', 'ext.gadget.site-lib', 'mediawiki.api'],
 	hidden: true,
 	type: 'general',
-} satisfies GadgetMeta
+})

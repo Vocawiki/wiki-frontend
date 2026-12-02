@@ -1,4 +1,4 @@
-// oxlint-disable max-lines-per-function no-await-in-loop typescript/no-unsafe-assignment typescript/no-unsafe-return typescript/no-unsafe-member-access typescript/no-unsafe-call typescript/no-unsafe-argument typescript/no-misused-promises unicorn/no-array-reduce
+// oxlint-disable max-lines-per-function no-await-in-loop typescript/no-unsafe-assignment typescript/no-unsafe-return typescript/no-unsafe-member-access typescript/no-unsafe-call typescript/no-unsafe-argument typescript/no-misused-promises unicorn/no-array-reduce unicorn/max-nested-calls
 /*
  * Originally from https://github.com/MoegirlPediaInterfaceAdmins/MoegirlPediaInterfaceCodes/blob/a157f6/src/gadgets/interfaceVariantConverter/Gadget-interfaceVariantConverter.js
  */
@@ -10,7 +10,6 @@
 // declare var lrAivc: {
 //     [key: string]: any;
 // };
-// declare var OpenCC: any;
 // declare var InPageEdit: {
 //     [key: string]: any;
 // };
@@ -209,13 +208,14 @@ $(async () => {
 				},
 			],
 		}
+
 		constructor(config) {
-			// Parent constructor
 			super(config)
 
 			this.config = config.data.config
 			this.prepopContent = config.data.prepopContent
 		}
+
 		initialize() {
 			// Parent method
 			super.initialize()
@@ -353,11 +353,11 @@ $(async () => {
 								this.actions.setMode('confirm')
 								this.stackLayout.setItem(this.confirmPanel)
 								this.updateSize()
-							} catch (e) {
-								console.error('[VariantConverter] Error:', e)
+							} catch (error) {
+								console.error('[VariantConverter] Error:', error)
 								// FIXME: Expected an error object to be thrown. 我真受不了这屎山了
 								// oxlint-disable-next-line typescript/only-throw-error
-								throw new OO.ui.Error(e)
+								throw new OO.ui.Error(error)
 							}
 						})(),
 					).promise(),
@@ -380,11 +380,11 @@ $(async () => {
 									tag: 'lr-aivc',
 								})
 								setTimeout(() => location.reload(), 730)
-							} catch (e) {
-								console.error('[VariantConverter] Error:', e)
+							} catch (error) {
+								console.error('[VariantConverter] Error:', error)
 								// FIXME: Expected an error object to be thrown. 我真受不了这屎山了
 								// oxlint-disable-next-line typescript/only-throw-error
-								throw new OO.ui.Error(e)
+								throw new OO.ui.Error(error)
 							}
 						})(),
 					).promise(),
@@ -431,15 +431,17 @@ $(async () => {
 			}
 		}
 		async getVariants(original) {
+			let openCcConverter
+
+			if (this.config.useOpenCC) {
+				// Load in order to prevent reference error
+				const { Converter } = await import('opencc-js')
+				openCcConverter = Converter
+			}
+
 			this.confirmPanel.$element.append(
 				`<p>${wgULS('请确认以下转换是否正确', '請確認以下轉換是否正確')}：</p>`,
 			)
-
-			if (!window.OpenCC && this.config.useOpenCC) {
-				// Load in order to prevent reference error
-				await libCachedCode.injectCachedCode('https://npm.elemecdn.com/opencc-js@latest', 'script')
-				/* global OpenCC */
-			}
 
 			const { replaced, mappings } = escapeWikitext(original)
 
@@ -481,8 +483,7 @@ $(async () => {
 						.replace('hans', 'cn')
 						.replace(/zh-(?:han)?/u, '')
 						.replace('tw', 'twp')
-					// oxlint-disable-next-line new-cap
-					const converter = OpenCC.Converter({ from: occVariant, to: occVariant })
+					const converter = openCcConverter({ from: occVariant, to: occVariant })
 					converted = converter(converted)
 
 					converted = converted.replace(

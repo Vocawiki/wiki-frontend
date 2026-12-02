@@ -17,7 +17,7 @@ const clear = () => {
 	)) {
 		const sub = node.querySelector('sub')
 		if (sub) {
-			sub.innerText = `(${moment(
+			sub.textContent = `(${moment(
 				/^\d{12,}$/u.test(node.dataset.time!) ? Number(node.dataset.time!) : node.dataset.time,
 			).format(node.dataset.dateFormat || 'LLL')})`
 		}
@@ -25,7 +25,7 @@ const clear = () => {
 	for (const node of document.querySelectorAll<HTMLElement>(
 		'.bilibiliCount.done[data-time]:not([data-time=""])[data-bilibili-count-onlyTime="true"]',
 	)) {
-		node.innerText = moment(
+		node.textContent = moment(
 			/^\d{12,}$/u.test(node.dataset.time!) ? Number(node.dataset.time!) : node.dataset.time,
 		).format(node.dataset.dateFormat || 'LLL')
 	}
@@ -35,20 +35,23 @@ const clear = () => {
 }
 
 const setErrorMsg = (node: HTMLElement, ...msg: (string | HTMLElement)[]) => {
-	node.innerText = ''
+	node.textContent = ''
 	node.append(...msg)
 	node.style.fontStyle = 'italic'
 }
 
 const ajax = async (input: URL | RequestInfo, init?: RequestInit & { timeout?: number }) => {
-	const timeout = Number.isSafeInteger(init?.timeout) && init!.timeout! > 0 ? init!.timeout! : 60000
+	const timeout =
+		Number.isSafeInteger(init?.timeout) && init!.timeout! > 0 ? init!.timeout! : 60_000
 	const controller = new AbortController()
 	const timeoutId = setTimeout(() => controller.abort(), timeout)
 	const response = await fetch(input, {
 		...init,
 		signal: controller.signal,
-	}).catch((e: unknown) =>
-		e instanceof DOMException ? e : new DOMException(JSON.stringify(e, null, 4), 'UnknownError'),
+	}).catch((error: unknown) =>
+		error instanceof DOMException
+			? error
+			: new DOMException(JSON.stringify(error, null, 4), 'UnknownError'),
 	)
 	clearTimeout(timeoutId)
 	return response
@@ -157,7 +160,6 @@ interface ViewResponse {
 ;(window.RLQ ??= [] as unknown as ResourceLoaderQueue).push([
 	['moment', 'ext.gadget.site-lib'],
 	async () => {
-		const DEBUGMODE = mw.config.get('wgUserId') === 69859
 		const typelist: (DataType | undefined)[] = [
 			undefined,
 			'view',
@@ -183,22 +185,22 @@ interface ViewResponse {
 				const url = new URL('https://api.bilibili.com/x/web-interface/view?jsonp=jsonp')
 				url.searchParams.set(prefix, id)
 				const script = document.createElement('script')
-				script.src = `${url}`
+				script.src = url.toString()
 				const {
 					code,
 					message,
 					data: { stat },
-				} = await new Promise<ViewResponse>((res, rej) => {
+				} = await new Promise<ViewResponse>((resolve, reject) => {
 					script.addEventListener('error', (e) => {
 						// oxlint-disable-next-line typescript/prefer-promise-reject-errors -- 原样抛出事件对象，保持既有错误信息
-						rej(e)
+						reject(e)
 					})
 					script.addEventListener('abort', (e) => {
 						// oxlint-disable-next-line typescript/prefer-promise-reject-errors -- 原样抛出事件对象，保持既有错误信息
-						rej(e)
+						reject(e)
 					})
 					document.head.append(script)
-					;(window as unknown as Record<string, unknown>)[funcName] = res
+					;(window as unknown as Record<string, unknown>)[funcName] = resolve
 				}).finally(() => {
 					script.remove()
 				})
@@ -208,8 +210,8 @@ interface ViewResponse {
 					) as Record<DataType, number>
 				}
 				console.info('Widget:BilibiliVideo', `${prefix}${id}`, code, message)
-			} catch (e) {
-				console.info('Widget:BilibiliCount', `${prefix}${id}`, e)
+			} catch (error) {
+				console.info('Widget:BilibiliCount', `${prefix}${id}`, error)
 			}
 			return null
 		}
@@ -254,9 +256,6 @@ interface ViewResponse {
 									node,
 									`(${wgUVS('请求数据出错', '請求資料出錯')}${responseData.requestId ? `，requestId ${responseData.requestId}` : ''})`,
 								)
-								if (DEBUGMODE) {
-									node.title = `[${prefix}${id}]:\n${JSON.stringify(data, undefined, 4)}`
-								}
 								continue
 							}
 							const rawValue = data.data[type]
@@ -272,27 +271,25 @@ interface ViewResponse {
 								continue
 							}
 							let format = node.dataset.format as 'toFixed' | 'plain' | 'separate'
-							let value: number | string
+							let value: number | string = rawValue
 							if (!formats.has(format)) {
 								format = 'toFixed'
 							}
-							let decimalLength = Number.parseInt(node.dataset.decimalLength!, 10)
-							if (!Number.isInteger(decimalLength) || decimalLength < 1) {
-								decimalLength = 2
-							}
 							switch (format) {
-								case 'toFixed':
-									if (!/\D/u.test(`${rawValue}`) && rawValue > 10000) {
-										value = `${(rawValue / 10000).toFixed(Number.isInteger(decimalLength) ? decimalLength : 2)}${wgUVS('万', '萬')}`
-									} else {
-										value = rawValue
+								case 'toFixed': {
+									let decimalLength = Number.parseInt(node.dataset.decimalLength!, 10)
+									if (Number.isNaN(decimalLength) || decimalLength < 1) {
+										decimalLength = 2
+									}
+									if (!/\D/u.test(String(rawValue)) && rawValue > 10_000) {
+										value = `${(rawValue / 10_000).toFixed(decimalLength)}${wgUVS('万', '萬')}`
 									}
 									break
+								}
 								case 'plain':
-									value = rawValue
 									break
 								case 'separate':
-									value = `${rawValue}`
+									value = String(rawValue)
 										.split('')
 										.reverse()
 										.map((digit, index) => (index > 0 && index % 3 === 0 ? `${digit},` : digit))
@@ -305,12 +302,7 @@ interface ViewResponse {
 							node.classList.add('done')
 							if (data.status !== 'ok') {
 								node.style.textDecoration = 'underline'
-								if (!DEBUGMODE) {
-									node.title = `${wgUVS('无法获取最新数据', '無法獲取最新資料')}：${data.status} - ${data.message}`
-								}
-							}
-							if (DEBUGMODE) {
-								node.title = `onlineResult[${id}]:\n${JSON.stringify({ ...data, requestId: responseData.requestId }, undefined, 4)}`
+								node.title = `${wgUVS('无法获取最新数据', '無法獲取最新資料')}：${data.status} - ${data.message}`
 							}
 						}
 					}
@@ -350,10 +342,10 @@ interface ViewResponse {
 				}
 				if (type === 'dislike') {
 					const link = document.createElement('a')
-					link.href = `${dislikeDocLink}`
+					link.href = String(dislikeDocLink)
 					link.target = '_blank'
 					link.classList.add('external', 'free')
-					link.innerText = wgUVS(
+					link.textContent = wgUVS(
 						'dislike（差评）参数已被停用，详情请见模板说明页',
 						'dislike（差評）引數已被停用，詳情請見模板說明頁',
 					)
@@ -379,11 +371,11 @@ interface ViewResponse {
 					await get(type as 'aid' | 'bvid', arr.slice(i * 30, i * 30 + 30))
 				}
 			}
-		} catch (e) {
-			if (e !== false) {
+		} catch (error) {
+			if (error !== false) {
 				sendError({
 					type: 'error',
-					information: e as Error,
+					information: error as Error,
 				})
 			}
 		}

@@ -1,6 +1,7 @@
 {
 	"files.associations": {
 		"*.css": "tailwindcss",
+		"HTML_c*.txt": "html",
 		"*.css.txt": "css",
 		"*.js.txt": "javascript"
 	},

@@ -19,8 +19,6 @@
 
    2. 将[examples/vscode-workspace-settings.json](examples/vscode-workspace-settings.json)的内容放入项目目录下的`.vscode/settings.json`（不存在则创建）中。
 
-      > [!NOTE]
-      >
       > [理论上](https://code.visualstudio.com/docs/configure/settings#_multiple-language-specific-editor-settings)这里的语言键是可以合并的，比如`"[javascript][typescript]": { ... }`，但目前一合并就失效。
       >
       > 另外 microsoft/vscode#40233 什么时候好啊。
@@ -32,11 +30,15 @@
    ```
 
    此命令实际一次性完成了三个任务：
-   1. 格式化代码：`pnpm run format`；
-   2. 检查代码问题：`pnpm run lint`；
+   1. 格式化代码：`pnpm run format`。
+   2. 检查代码问题：`pnpm run lint`（coding agent请使用`pnpm run lint --format=agent`）。在处理lint错误之前请务必阅读《[处理lint错误](docs/处理lint错误.md)》。lint已启用TypeScript类型检查，无需另外运行`tsc --noEmit`。
    3. 构建：`pnpm run build`，构建产物可在`out/`查看。
 
 5. 提交（commit）、推送（push）更改。提交前须确保完成第4步。
+
+> [!TIP]
+>
+> [AGENTS.md](AGENTS.md)中有一些开发建议，即使是人类也可参考。
 
 ## TypeScript环境
 
@@ -65,23 +67,25 @@
 - [`lib/`](lib)：用于构建环境的可复用代码。
 - `out/`：输出目录，可于此处检查构建后的页面内容，见后续小节。
 
+所有目录名、文件名均应采用**烤串命名法（kebab case）**，如：`directory-name`、`file-name.ts`。项目中所有其他命名格式均为历史遗留。
+
 ### [`src/gadgets/`](src/gadgets)
 
 - [`(meta).ts`](<src/gadgets/(meta).ts>)：定义了所有可用的gadget的分组、顺序，该文件的内容将部署到[MediaWiki:Gadgets-definition](https://voca.wiki/MediaWiki:Gadgets-definition)。
 - `(<类别>)/`：用于分组的目录，包含了任意个子类别或gadget目录。
 - `(<0层或任意多层类别>)/<gadget名>/`：
-  - `(meta).ts`：定义了该gadget的信息，用于[MediaWiki:Gadgets-definition](https://voca.wiki/MediaWiki:Gadgets-definition)中属于该Gadget的一行。参见[GadgetMeta](tools\gadget\types.ts)的类型定义，文档注释写得很详细。
+  - `(meta).ts`：定义了该gadget的信息，用于[MediaWiki:Gadgets-definition](https://voca.wiki/MediaWiki:Gadgets-definition)中属于该Gadget的一行；其中的`description`则部署到“MediaWiki:Gadget-`<gadget名>`”的语言子页面（如`/zh-hans`）。参见[GadgetMeta](tools/gadget/index.ts)的类型定义，文档注释写得很详细。
 
-    该文件必须默认导出一个符合`GadgetMeta`的对象，示例内容：
+    该文件必须默认导出`defineGadget`的返回值，示例内容：
 
     ```ts
-    import type { GadgetMeta } from '@/tools/gadget'
+    import { defineGadget } from '@/tools/gadget'
 
-    export default {
+    export default defineGadget({
     	withResourceLoader: true,
     	defaultEnabled: false,
     	// ...
-    } satisfies GadgetMeta
+    })
     ```
 
   - `<源代码文件>`：目前可以是TS/JS/Tailwind CSS文件，一般命名为`index.{ts,js,css}`，构建后将部署到“MediaWiki:Gadgets-`<gadget名>`.{js,css}”；若需其他名字，则需要在同一目录下的`(meta).ts`中指定入口文件。
@@ -89,15 +93,15 @@
 ### [`src/embeddable-html/`](src/embeddable-html)
 
 - `<片段名>/`：将部署到“HTML:`<片段名>`”。
-  - `(meta).ts`：定义了该的信息，必须默认导出一个符合[`EmbeddableHtmlMeta`](tools/embeddable-html/index.ts)的对象，示例内容：
+  - `(meta).ts`：定义了该的信息，必须默认导出[`defineEmbeddableHtml`](tools/embeddable-html/index.ts)的返回值，示例内容：
 
     ```ts
-    import type { EmbeddableHtmlMeta } from '@/tools/embeddable-html'
+    import { defineEmbeddableHtml } from '@/tools/embeddable-html'
 
-    export default {
+    export default defineEmbeddableHtml({
     	type: 'static-markup',
     	position: 'in-place',
-    } satisfies EmbeddableHtmlMeta
+    })
     ```
 
   - `index.{tsx,ts}`：入口文件：
@@ -122,7 +126,7 @@
 
 #### wikitext组件库
 
-wikitext组件库位于['src/components/wikitext/'](src/components/wikitext)，它在开发预览时渲染为HTML，构建时则变为wikitext。用法：
+wikitext组件库位于[`src/components/wikitext/`](src/components/wikitext)，它在开发预览时渲染为HTML，构建时则变为wikitext。用法：
 
 ```tsx
 import * as Wiki from '~/components/wikitext'

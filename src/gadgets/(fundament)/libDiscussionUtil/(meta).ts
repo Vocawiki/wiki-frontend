@@ -1,9 +1,8 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
-	pages: [{ type: 'existing', name: 'libDiscussionUtil.js' }],
+export default defineGadget({
 	withResourceLoader: true,
 	defaultEnabled: false,
 	hidden: true,
 	type: 'general',
-} satisfies GadgetMeta
+})

@@ -7,5 +7,6 @@ export async function compileComponent(node: ReactNode): Promise<string> {
 	const html = (await new Response(prelude).text())
 		.replaceAll('<!-- -->' /* React Stream自带 */, '')
 		.replaceAll(/--构建时去掉这个属性名和后面的冒号只保留值-\d+:/gu, '')
+		.replaceAll(/<\/?remove-me>/gu, '')
 	return html
 }

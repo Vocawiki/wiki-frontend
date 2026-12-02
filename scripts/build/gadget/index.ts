@@ -24,6 +24,7 @@ import {
 	type GadgetsDefinitionNode,
 } from './definition'
 import { getGadgetSourceFileInfo } from './file-info'
+import { scheduleGadgetProfilePages } from './profile'
 import type { ParsedGadgetMeta } from './types'
 
 const GADGET_LIST_META_PATH = `${SOURCE_DIR_GADGETS}/(meta).ts`
@@ -47,7 +48,10 @@ export function scheduleBuildTasksForGadgets(ctx: BuildContext) {
 }
 
 function buildGadget(meta: ParsedGadgetMeta, ctx: BuildContext) {
+	scheduleGadgetProfilePages(meta, ctx)
+
 	meta.pages.forEach((page) => {
+		// oxlint-disable-next-line typescript/no-deprecated -- 处理，非使用
 		if (page.type === 'existing') return
 
 		if (page.type === 'custom') {

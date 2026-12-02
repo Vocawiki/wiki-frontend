@@ -1,3 +1,12 @@
+const uselessKeyPrefixes = [
+	'AnnTool-localObjectStorage/AnnTools-libCachedCode',
+	'RandomSong-CatsData-',
+]
+
+function isUseless(key: string): boolean {
+	return uselessKeyPrefixes.some((prefix) => key.startsWith(prefix))
+}
+
 export function cleanLocalStorage() {
 	const keysToRemove: string[] = []
 
@@ -9,8 +18,4 @@ export function cleanLocalStorage() {
 	}
 
 	keysToRemove.forEach((key) => localStorage.removeItem(key))
-}
-
-function isUseless(key: string): boolean {
-	return key.startsWith('RandomSong-CatsData-')
 }

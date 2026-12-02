@@ -1,7 +1,6 @@
-import type { GadgetMeta } from '@/tools/gadget'
+import { defineGadget } from '@/tools/gadget'
 
-export default {
-	pages: [{ type: 'existing', name: 'libOOUIDialog.js' }],
+export default defineGadget({
 	withResourceLoader: true,
 	defaultEnabled: true,
 	dependencies: [
@@ -12,4 +11,4 @@ export default {
 	],
 	hidden: true,
 	type: 'general',
-} satisfies GadgetMeta
+})

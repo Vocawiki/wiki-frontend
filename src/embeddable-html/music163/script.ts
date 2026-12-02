@@ -32,7 +32,7 @@ import type { ResourceLoaderQueue } from '~/@types/rlq'
 							target.src = target.dataset.src!
 							setTimeout(() => {
 								placeholderToggle($(target))
-							}, 13070)
+							}, 13_070)
 							lazyLoadObserver.unobserve?.(target)
 						}
 					})
@@ -43,7 +43,7 @@ import type { ResourceLoaderQueue } from '~/@types/rlq'
 						target.src = target.dataset.src!
 						setTimeout(() => {
 							placeholderToggle($(target))
-						}, 13070)
+						}, 13_070)
 					},
 				}
 			}
@@ -155,7 +155,7 @@ import type { ResourceLoaderQueue } from '~/@types/rlq'
 						placeholderToggle(iframe)
 					})
 					self.find('.music163CopyrightNotice').on('click', () => {
-						oouiDialog.alert(
+						void oouiDialog.alert(
 							'网易云音乐限制了部分版权音乐的站外播放功能，如果您发现播放器无法显示或播放歌曲，则说明该歌曲被限制站外播放。<br>此时我们建议点击播放器右侧网易云音乐图标，跳转到歌曲页面欣赏。',
 						)
 					})
@@ -165,13 +165,14 @@ import type { ResourceLoaderQueue } from '~/@types/rlq'
 			$(run)
 			mw.hook('wikipage.content').add(run)
 			$(window).on('load', run)
-		} catch (e) {
-			oouiDialog.alert(
+		} catch (error) {
+			void oouiDialog.alert(
 				$('<div>')
 					.text('Music163模板执行出现问题，请复制以下内容并在提问求助区处粘贴寻求帮助：')
 					.append(
 						$('<pre>').text(
-							`wgPageName: ${mw.config.get('wgPageName')}\nwgArticleId: ${mw.config.get('wgArticleId')}\nwgRevisionId: ${mw.config.get('wgRevisionId')}\n----\nUser Agent: ${navigator.userAgent}\n----\n${e as string}\n${(e as Error).stack?.split('\n')[1]!.trim()}`,
+							// oxlint-disable-next-line unicorn/max-nested-calls -- 历史遗留
+							`wgPageName: ${mw.config.get('wgPageName')}\nwgArticleId: ${mw.config.get('wgArticleId')}\nwgRevisionId: ${mw.config.get('wgRevisionId')}\n----\nUser Agent: ${navigator.userAgent}\n----\n${error as string}\n${(error as Error).stack?.split('\n')[1]!.trim()}`,
 						),
 					),
 				{

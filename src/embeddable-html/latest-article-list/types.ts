@@ -1,5 +1,6 @@
 export interface PageInfoBase {
 	title: string
+	displayTitle: string
 	href: string
 }
 

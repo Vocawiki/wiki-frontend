@@ -1,7 +1,10 @@
+// oxlint-disable max-lines-per-function -- 片段是一次性执行的初始化流程，拆分需把闭包内状态外提，行为风险大于收益
 /**
  * 进入代码仓库前的贡献者见 https://voca.wiki/Widget:NiconicoCount?action=history
  */
-// oxlint-disable max-lines-per-function -- 片段是一次性执行的初始化流程，拆分需把闭包内状态外提，行为风险大于收益
+
+import type { ResourceLoaderQueue } from '~/@types/rlq'
+
 interface VideoRecord {
 	data: Record<string, number | string>
 	time: string
@@ -21,16 +24,13 @@ interface ErrorReport {
 	information: Record<string, unknown>
 	[key: string]: unknown
 }
+
 /** jQuery 集合在运行时借用了 Array.prototype 的 push，但类型声明里没有 */
-
-import type { ResourceLoaderQueue } from '~/@types/rlq'
-
 type NodeCollection = JQuery & { push: (...elements: HTMLElement[]) => number }
 
 ;(window.RLQ ??= [] as unknown as ResourceLoaderQueue).push([
 	['moment', 'ext.gadget.site-lib'],
 	async () => {
-		const DEBUGMODE = mw.config.get('wgUserId') === 69859
 		const typelist = [undefined, 'view_counter', 'comment_num', 'mylist_counter', 'title'] // 首位undefined减少不必要的减法
 		const formats = new Set(['toFixed', 'plain', 'separate'])
 		const map: Record<string, Record<string, NodeCollection>> = {}
@@ -52,19 +52,16 @@ type NodeCollection = JQuery & { push: (...elements: HTMLElement[]) => number }
 			},
 			format: (rawValue: unknown, t: string, f: string, d = 2) => {
 				const text = String(rawValue)
-				let r: string
+				let r: string = text
 				switch (t) {
 					case 'value':
 						switch (f) {
 							case 'toFixed':
-								if (!/\D/u.test(text) && Number(text) > 10000) {
-									r = `${(Number(text) / 10000).toFixed(Number.isInteger(d) ? d : 2)}${wgUVS('万', '萬')}`
-								} else {
-									r = text
+								if (!/\D/u.test(text) && Number(text) > 10_000) {
+									r = `${(Number(text) / 10_000).toFixed(Number.isInteger(d) ? d : 2)}${wgUVS('万', '萬')}`
 								}
 								break
 							case 'plain':
-								r = text
 								break
 							case 'separate':
 								r = text
@@ -108,7 +105,7 @@ type NodeCollection = JQuery & { push: (...elements: HTMLElement[]) => number }
 				$.ajax({
 					url: `https://cors.funce.dev/https://moegirlpedia.annangela.cn/niconicoCollector/video?target=${arr.join('|')}`,
 					type: 'GET',
-					timeout: 60000,
+					timeout: 60_000,
 					success: (d: CollectorResponse) => {
 						// oxlint-disable-next-line guard-for-in -- 接口返回的纯 JSON 对象，无原型链污染风险
 						for (const id in d.query.videos) {
@@ -142,7 +139,7 @@ type NodeCollection = JQuery & { push: (...elements: HTMLElement[]) => number }
 										format = 'toFixed'
 									}
 									let decimalLength = Number.parseInt(ele.dataset.decimalLength!, 10)
-									if (!Number.isInteger(decimalLength) || decimalLength < 1) {
+									if (Number.isNaN(decimalLength) || decimalLength < 1) {
 										decimalLength = 2
 									}
 									$(ele)
@@ -154,20 +151,10 @@ type NodeCollection = JQuery & { push: (...elements: HTMLElement[]) => number }
 								nodes.addClass('done')
 								if (data.status !== 'ok') {
 									nodes.css('text-decoration', 'underline')
-									if (!DEBUGMODE) {
-										nodes.attr(
-											'title',
-											`${wgUVS('无法获取最新数据', '無法獲取最新資料')}：${data.status} - ${data.message}`,
-										)
-									}
-								}
-								if (DEBUGMODE) {
-									nodes
-										.attr(
-											'title',
-											`onlineResult[${id}]:\n${JSON.stringify({ ...data, requestId: d.requestId }, undefined, 4)}`,
-										)
-										.addClass('done')
+									nodes.attr(
+										'title',
+										`${wgUVS('无法获取最新数据', '無法獲取最新資料')}：${data.status} - ${data.message}`,
+									)
 								}
 							}
 						}
@@ -230,13 +217,13 @@ type NodeCollection = JQuery & { push: (...elements: HTMLElement[]) => number }
 				// oxlint-disable-next-line no-await-in-loop -- 刻意串行请求，避免触发接口限流
 				await helper.get(targets.slice(i * 10, i * 10 + 10))
 			}
-		} catch (e) {
+		} catch (error) {
 			helper.sendError({
 				type: 'throw_error',
 				information: {
-					name: (e as Error).name,
-					message: (e as Error).message,
-					stack: (e as Error).stack?.split('\n')[1]!.trim(),
+					name: (error as Error).name,
+					message: (error as Error).message,
+					stack: (error as Error).stack?.split('\n')[1]!.trim(),
 				},
 			})
 		}

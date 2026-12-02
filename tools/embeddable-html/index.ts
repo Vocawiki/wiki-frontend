@@ -25,6 +25,15 @@ export type EmbeddableHtmlMeta =
 	| EmbeddableHtmlMeta_Script
 	| EmbeddableHtmlMeta_HTML
 
+/**
+ * 定义可嵌入HTML的元数据
+ *
+ * 等价于`{ ... } satisfies EmbeddableHtmlMeta`，但写起来更短，且能在`(meta).ts`中保持一致的写法。
+ */
+export function defineEmbeddableHtml(meta: EmbeddableHtmlMeta): EmbeddableHtmlMeta {
+	return meta
+}
+
 export type CreateAssetUrl = (filePath: string) => Promise<string>
 export interface GetStaticPropsContext {
 	createAssetUrl: CreateAssetUrl

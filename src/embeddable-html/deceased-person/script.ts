@@ -13,7 +13,7 @@ import type { ResourceLoaderQueue } from '~/@types/rlq'
 		insertToBottomRightCorner(wgULS('切换灰度模式', '切換灰度模式')).on('click', () => {
 			$('html').toggleClass('gray')
 			if (sessionStorage.getItem('WidgetDeceasedPersonGrayClass') === null) {
-				oouiDialog.alert(
+				void oouiDialog.alert(
 					wgULS(
 						'该切换功能会影响所有使用灰度模式的页面，并在浏览器关闭后会重置回默认的【开启】状态。',
 						'該切換功能會影響所有使用灰度模式的頁面，並在瀏覽器關閉後會重置回預設的【開啟】狀態。',

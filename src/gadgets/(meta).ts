@@ -14,6 +14,7 @@ export default [
 	'noteTA',
 	'heimuToggle',
 	'heimuToggleDefaultOn',
+	'computed-dark',
 	{ type: 'h2', text: 'skin' },
 	'sidebarHidden',
 	'colorLinks',
@@ -47,7 +48,6 @@ export default [
 	'vector-styles',
 	'LocalObjectStorage',
 	'libOOUIDialog',
-	'libCachedCode',
 	'libDiscussionUtil',
 	'libBottomRightCorner',
 ] satisfies GadgetListMeta

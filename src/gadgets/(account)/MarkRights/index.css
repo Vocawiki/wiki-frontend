@@ -1,0 +1,71 @@
+/**
+ * 进入代码仓库前的贡献者见 https://voca.wiki/MediaWiki:Gadget-MarkRights.css?action=history
+ */
+
+.markrights-bureaucrat:after {
+	color: #6610f2;
+	content: "政";
+}
+
+.markrights-checkuser:after {
+	color: #673ab7;
+	content: "查";
+}
+
+.markrights-suppress:after {
+	color: #9c27b0;
+	content: "监";
+}
+
+.markrights-suppress:lang(zh-hant):after,
+.markrights-suppress:lang(zh-tw):after,
+.markrights-suppress:lang(zh-hk):after,
+.markrights-suppress:lang(zh-mo):after {
+	color: #9c27b0;
+	content: "監";
+}
+
+.markrights-sysop:after {
+	color: #ec407a;
+	content: "管";
+}
+
+.markrights-interface-admin:after {
+	color: #f55b42;
+	content: "界";
+}
+
+.markrights-interface-admin:lang(zh-hant):after,
+.markrights-interface-admin:lang(zh-tw):after,
+.markrights-interface-admin:lang(zh-hk):after,
+.markrights-interface-admin:lang(zh-mo):after {
+	color: #f55b42;
+	content: "介";
+}
+
+.markrights-bot:after {
+	color: #1e88e5;
+	content: "机";
+}
+
+.markrights-bot:lang(zh-hant):after,
+.markrights-bot:lang(zh-tw):after,
+.markrights-bot:lang(zh-hk):after,
+.markrights-bot:lang(zh-mo):after {
+	color: #1e88e5;
+	content: "機";
+}
+
+.markrights-widgeteditor:after {
+	color: #29b6f6;
+	content: "部";
+}
+
+html.skin-theme-clientpref-night sup[class|="markrights"] {
+	filter: invert(1) hue-rotate(180deg);
+}
+@media screen and (prefers-color-scheme: dark) {
+	html.skin-theme-clientpref-os sup[class|="markrights"] {
+		filter: invert(1) hue-rotate(180deg);
+	}
+}

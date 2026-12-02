@@ -1,5 +1,5 @@
+// oxlint-disable max-lines-per-function unicorn/max-nested-calls -- 历史遗留
 import type { ResourceLoaderQueue } from '~/@types/rlq'
-// oxlint-disable max-lines-per-function -- 片段是一次性执行的初始化流程，拆分需把闭包内状态外提，行为风险大于收益
 
 const placeholderToggle = (iframe: JQuery) => {
 	if (iframe.data('displayFlag')) {
@@ -32,7 +32,7 @@ const placeholderToggle = (iframe: JQuery) => {
 							target.src = target.dataset.src!
 							setTimeout(() => {
 								placeholderToggle($(target))
-							}, 13070)
+							}, 13_070)
 							lazyLoadObserver.unobserve?.(target)
 						}
 					})
@@ -43,7 +43,7 @@ const placeholderToggle = (iframe: JQuery) => {
 						target.src = target.dataset.src!
 						setTimeout(() => {
 							placeholderToggle($(target))
-						}, 13070)
+						}, 13_070)
 					},
 				}
 			}
@@ -110,7 +110,7 @@ const placeholderToggle = (iframe: JQuery) => {
 						placeholderToggle(iframe)
 					})
 					self.find('.appleMusicCopyrightNotice').on('click', () => {
-						oouiDialog.alert(
+						void oouiDialog.alert(
 							'Apple Music 限制了未订阅 Apple Music 用户的站外音乐播放功能，如果您未在 Apple Music 网站登录订阅了 Apple Music 的账户，则只能播放随机30秒片段。<br>此时我们建议点击播放器右侧 Apple Music 图标，跳转到歌曲页面欣赏。',
 						)
 					})
@@ -120,13 +120,13 @@ const placeholderToggle = (iframe: JQuery) => {
 			$(run)
 			mw.hook('wikipage.content').add(run)
 			$(window).on('load', run)
-		} catch (e) {
-			oouiDialog.alert(
+		} catch (error) {
+			void oouiDialog.alert(
 				$('<div>')
 					.text('AppleMusic模板执行出现问题，请复制以下内容并在提问求助区处粘贴寻求帮助：')
 					.append(
 						$('<pre>').text(
-							`wgPageName: ${mw.config.get('wgPageName')}\nwgArticleId: ${mw.config.get('wgArticleId')}\nwgRevisionId: ${mw.config.get('wgRevisionId')}\n----\nUser Agent: ${navigator.userAgent}\n----\n${e as string}\n${(e as Error).stack?.split('\n')[1]!.trim()}`,
+							`wgPageName: ${mw.config.get('wgPageName')}\nwgArticleId: ${mw.config.get('wgArticleId')}\nwgRevisionId: ${mw.config.get('wgRevisionId')}\n----\nUser Agent: ${navigator.userAgent}\n----\n${error as string}\n${(error as Error).stack?.split('\n')[1]!.trim()}`,
 						),
 					),
 				{

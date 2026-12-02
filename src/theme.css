@@ -227,7 +227,7 @@
 		margin-inline: calc(var(--article-body-inline-size) / 2 - 50vw);
 	}
 
-	@media (width < 1120px) {
+	@variant not-codex-desktop {
 		:where(body.skin-vector-2022) & {
 			margin-inline: calc(var(--article-body-inline-size) / 2 - 50vw);
 		}
