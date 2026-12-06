@@ -27,14 +27,15 @@
 
 - 不能静态导入第三方包（纯类型除外）；
 - 不能有两个入口静态导入同一个文件；
+- 可以动态导入（`import()`）。
 
-在这种情况下，你可以不必遵守“优先使用包中提供的功能”指令，一些简易util可就地实现一遍，如`sleep(ms)`。
+在这种限制下，不必遵守“优先使用包中提供的功能”指令，一些简易util可就地实现一遍，如`sleep(ms)`。
 
 ## Gadget描述
 
-小工具在Special:参数设置中显示的描述由各`(meta).ts`的`description`字段定义，部署到“MediaWiki:Gadget-`<gadget名>`”的语言子页面（如`/zh-hans`），不写根页面。这些页面不应直接编辑，修改描述请改源代码。
+小工具在“Special:参数设置”中显示的描述由各`(meta).ts`的`description`字段定义，部署到“MediaWiki:Gadget-`<gadget名>`”的语言子页面（如`/zh-hans`），不写根页面。这些页面不应直接编辑，修改描述请改源代码。
 
-只部署`zh-hans`、`zh-hant`、`zh-hk`，根页面（等同于`zh`）及`zh-cn`、`zh-tw`等变体会各自 fallback 到它们，详见[MediaWiki的fallback顺序](https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/core/+/HEAD/languages/messages)。
+只部署`zh-hans`、`zh-hant`、`zh-hk`，根页面（等同于`zh`）及`zh-cn`、`zh-tw`等变体会各自fallback到它们，详见[MediaWiki的fallback顺序](https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/core/+/HEAD/languages/messages)。
 
 ## 网站API
 
@@ -44,4 +45,9 @@ Vocawiki的API端点为<https://voca.wiki/api.php>，使用API之外的方式访
 
 ## 临时目录
 
-你可在`temp`目录存放临时文件。
+在`temp`目录存放临时文件。
+
+## 准则
+
+- 如果能在类型层面防御，就不要增加运行时代码。
+- 能使用Web API时，不使用Node专属API。

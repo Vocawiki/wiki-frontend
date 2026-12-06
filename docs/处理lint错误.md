@@ -1,17 +1,17 @@
 # 处理lint错误
 
-## 不要为了通过lint而拉屎
+## 当规则阻碍你做正确的事，忽略它
 
-lint也可能犯错，不要为了通过lint而增加代码复杂度或降低可读性。**如果你知道你在干什么**，请忽略特定规则，并附上原因。例如：
+lint也可能犯错，不要为了通过lint而劣化代码，**如果你知道你在干什么**，请忽略特定规则并附上原因。如：
 
 ```ts
-// oxlint-disable-next-line unicorn/numeric-separators-style -- 非数量
-const REVISION_ID = 188873
+// oxlint-disable-next-line unicorn/numeric-separators-style -- ID不是数量
+const UID = 188873
 ```
 
 而不是为了过lint而将ID改为`188_873`——ID不是数量，不应每三位分隔。
 
-## 不要机械地遵循lint的建议
+## 寻找根因，而非机械地遵循lint的建议
 
 假设有如下代码：
 
@@ -33,7 +33,7 @@ if (parentElement.firstChild) {
 }
 ```
 
-不如思考一下，是否从一开始就设计错了？你本可以使用更直观、简洁的写法：
+不如思考一下，是否从一开始就设计错了？本可以使用更直观、简洁的写法：
 
 ```ts
 parentElement.prepend(newChild)
