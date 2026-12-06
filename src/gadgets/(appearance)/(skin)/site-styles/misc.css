@@ -140,13 +140,6 @@ div#simpleSearch button#searchButton {
 	margin-right: 3px;
 }
 
-.common-box {
-	padding: 0.2em 0.4em;
-	border: 1px solid #ddd;
-	border-radius: 10px;
-	box-shadow: #666 0 2px 3px;
-}
-
 pre {
 	white-space: pre-wrap;
 	overflow-wrap: break-word;
