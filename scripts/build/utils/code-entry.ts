@@ -1,4 +1,4 @@
-import * as fs from 'node:fs/promises'
+import fs from 'node:fs/promises'
 
 import pMap, { type MaybePromise } from 'p-map'
 import type { Arrayable } from 'type-fest'

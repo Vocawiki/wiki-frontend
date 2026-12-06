@@ -5,7 +5,7 @@
  * - https://developers.cloudflare.com/workers/static-assets/direct-upload
  */
 import assert from 'node:assert/strict'
-import * as fs from 'node:fs/promises'
+import fs from 'node:fs/promises'
 import path from 'node:path'
 
 import Cloudflare, { type Uploadable } from 'cloudflare'
