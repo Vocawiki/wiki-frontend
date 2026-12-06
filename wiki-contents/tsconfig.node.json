@@ -1,0 +1,22 @@
+{
+	"extends": "@vocawiki/tsconfig/base",
+	"compilerOptions": {
+		"target": "esnext",
+		"module": "esnext",
+		"lib": ["ESNext", "DOM"],
+		"paths": {
+			"~/*": ["./src/*"],
+			"@/*": ["./*"]
+		}
+	},
+	"include": [
+		"*",
+		"lib",
+		"scripts",
+		"tools",
+		"src/components",
+		"src/templates",
+		"src/**/(meta).ts",
+		"src/**/*.tsx"
+	]
+}

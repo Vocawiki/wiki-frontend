@@ -1,0 +1,29 @@
+{
+	"name": "@vocawiki/utils",
+	"version": "0.0.0",
+	"private": true,
+	"description": "与具体项目无关的工具函数",
+	"type": "module",
+	"exports": {
+		"./array": "./array.ts",
+		"./hash": "./hash.ts",
+		"./react": "./react.ts",
+		"./record": "./record.ts",
+		"./string": "./string.ts"
+	},
+	"scripts": {
+		"checktype": "tsc --noEmit"
+	},
+	"dependencies": {
+		"radashi": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"type-fest": "catalog:"
+	},
+	"devDependencies": {
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"@typescript/native": "catalog:",
+		"@vocawiki/tsconfig": "catalog:"
+	}
+}

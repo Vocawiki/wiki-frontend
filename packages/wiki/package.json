@@ -1,0 +1,22 @@
+{
+	"name": "@vocawiki/wiki",
+	"version": "0.0.0",
+	"private": true,
+	"description": "MediaWiki标题、URL等与Vocawiki相关的工具函数",
+	"type": "module",
+	"exports": {
+		".": "./index.ts"
+	},
+	"scripts": {
+		"checktype": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@vocawiki/utils": "workspace:*",
+		"radashi": "catalog:",
+		"type-fest": "catalog:"
+	},
+	"devDependencies": {
+		"@typescript/native": "catalog:",
+		"@vocawiki/tsconfig": "catalog:"
+	}
+}

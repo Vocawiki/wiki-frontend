@@ -181,13 +181,291 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    '@types/node':
+      specifier: ^25.5.0
+      version: 25.5.0
+    '@types/react':
+      specifier: ^19.3.3
+      version: 19.3.3
+    '@types/react-dom':
+      specifier: ^19.3.0
+      version: 19.3.0
+    '@typescript/native':
+      specifier: npm:typescript@^7.0.2
+      version: 7.0.2
+    '@vocawiki/oxfmt-config':
+      specifier: ^0.1.1
+      version: 0.1.1
+    '@vocawiki/oxlint-config':
+      specifier: ^0.1.1
+      version: 0.1.1
+    '@vocawiki/tsconfig':
+      specifier: ^0.1.1
+      version: 0.1.1
+    globby:
+      specifier: ^16.2.4
+      version: 16.2.4
+    oxfmt:
+      specifier: ^0.81.0
+      version: 0.81.0
+    oxlint:
+      specifier: ^1.96.0
+      version: 1.96.0
+    oxlint-tsgolint:
+      specifier: ^7.0.2009
+      version: 7.0.2009
+    p-queue:
+      specifier: ^10.0.0
+      version: 10.0.0
+    radashi:
+      specifier: ^13.1.2
+      version: 13.1.2
+    react:
+      specifier: ^19.3.1
+      version: 19.3.1
+    react-dom:
+      specifier: ^19.3.1
+      version: 19.3.1
+    tsx:
+      specifier: ^4.23.15
+      version: 4.23.15
+    turbo:
+      specifier: ^2.11.13
+      version: 2.11.13
+    type-fest:
+      specifier: ^6.0.3
+      version: 6.0.3
+    typescript:
+      specifier: npm:@typescript/typescript6@^6.0.2
+      version: 6.0.2
+    vite:
+      specifier: 8.4.1
+      version: 8.4.1
+    zod:
+      specifier: ^4.6.7
+      version: 4.6.7
+
 importers:
 
   .:
+    devDependencies:
+      '@typescript/native':
+        specifier: 'catalog:'
+        version: typescript@7.0.2
+      '@vocawiki/oxfmt-config':
+        specifier: 'catalog:'
+        version: 0.1.1(oxfmt@0.81.0)
+      '@vocawiki/oxlint-config':
+        specifier: 'catalog:'
+        version: 0.1.1(oxlint@1.96.0(oxlint-tsgolint@7.0.2009))
+      '@vocawiki/tsconfig':
+        specifier: 'catalog:'
+        version: 0.1.1
+      oxfmt:
+        specifier: 'catalog:'
+        version: 0.81.0
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.96.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: 'catalog:'
+        version: 7.0.2009
+      turbo:
+        specifier: 'catalog:'
+        version: 2.11.13
+      typescript:
+        specifier: 'catalog:'
+        version: '@typescript/typescript6@6.0.2'
+
+  dev-preview:
+    dependencies:
+      '@vocawiki/typing':
+        specifier: workspace:*
+        version: link:../packages/typing
+      '@vocawiki/wiki':
+        specifier: workspace:*
+        version: link:../packages/wiki
+      fs-extra:
+        specifier: ^11.4.1
+        version: 11.4.1
+      globby:
+        specifier: 'catalog:'
+        version: 16.2.4
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      rsc-html-stream:
+        specifier: ^0.0.8
+        version: 0.0.8
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@rolldown/plugin-babel':
+        specifier: ^0.3.2
+        version: 0.3.2(@babel/core@8.0.6)(@babel/runtime@7.29.7)(rolldown@1.4.0)(vite@8.4.1(@types/node@25.5.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
+      '@tailwindcss/vite':
+        specifier: ^4.3.5
+        version: 4.3.5(vite@8.4.1(@types/node@25.5.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
+      '@types/fs-extra':
+        specifier: ^11.0.4
+        version: 11.0.4
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 19.3.0(@types/react@19.3.3)
+      '@typescript/native':
+        specifier: 'catalog:'
+        version: typescript@7.0.2
+      '@vitejs/plugin-react':
+        specifier: ^6.3.1
+        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@8.0.6)(@babel/runtime@7.29.7)(rolldown@1.4.0)(vite@8.4.1(@types/node@25.5.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.1(@types/node@25.5.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
+      '@vitejs/plugin-rsc':
+        specifier: ^0.5.41
+        version: 0.5.41(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.1(@types/node@25.5.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
+      '@vocawiki/tsconfig':
+        specifier: 'catalog:'
+        version: 0.1.1
+      '@vocawiki/wiki-contents':
+        specifier: workspace:*
+        version: link:../wiki-contents
+      babel-plugin-react-compiler:
+        specifier: ^1.0.0
+        version: 1.0.0
+      lightningcss:
+        specifier: ^1.33.0
+        version: 1.33.0
+      tsx:
+        specifier: 'catalog:'
+        version: 4.23.15
+      type-fest:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.1(@types/node@25.5.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
+
+  packages/format:
+    devDependencies:
+      '@typescript/native':
+        specifier: 'catalog:'
+        version: typescript@7.0.2
+      '@vocawiki/tsconfig':
+        specifier: 'catalog:'
+        version: 0.1.1
+
+  packages/sensitive-filter:
+    dependencies:
+      '@vocawiki/utils':
+        specifier: workspace:*
+        version: link:../utils
+      globby:
+        specifier: 'catalog:'
+        version: 16.2.4
+      mint-filter:
+        specifier: ^4.0.3
+        version: 4.0.3
+      p-queue:
+        specifier: 'catalog:'
+        version: 10.0.0
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 25.5.0
+      '@typescript/native':
+        specifier: 'catalog:'
+        version: typescript@7.0.2
+      '@vocawiki/tsconfig':
+        specifier: 'catalog:'
+        version: 0.1.1
+
+  packages/typing:
+    dependencies:
+      type-fest:
+        specifier: 'catalog:'
+        version: 6.0.3
+    devDependencies:
+      '@typescript/native':
+        specifier: 'catalog:'
+        version: typescript@7.0.2
+      '@vocawiki/tsconfig':
+        specifier: 'catalog:'
+        version: 0.1.1
+
+  packages/utils:
+    dependencies:
+      radashi:
+        specifier: 'catalog:'
+        version: 13.1.2
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      type-fest:
+        specifier: 'catalog:'
+        version: 6.0.3
+    devDependencies:
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 19.3.0(@types/react@19.3.3)
+      '@typescript/native':
+        specifier: 'catalog:'
+        version: typescript@7.0.2
+      '@vocawiki/tsconfig':
+        specifier: 'catalog:'
+        version: 0.1.1
+
+  packages/wiki:
+    dependencies:
+      '@vocawiki/utils':
+        specifier: workspace:*
+        version: link:../utils
+      radashi:
+        specifier: 'catalog:'
+        version: 13.1.2
+      type-fest:
+        specifier: 'catalog:'
+        version: 6.0.3
+    devDependencies:
+      '@typescript/native':
+        specifier: 'catalog:'
+        version: typescript@7.0.2
+      '@vocawiki/tsconfig':
+        specifier: 'catalog:'
+        version: 0.1.1
+
+  wiki-contents:
     dependencies:
       '@base-ui/react':
         specifier: ^1.9.0
         version: 1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@vocawiki/format':
+        specifier: workspace:*
+        version: link:../packages/format
+      '@vocawiki/sensitive-filter':
+        specifier: workspace:*
+        version: link:../packages/sensitive-filter
+      '@vocawiki/typing':
+        specifier: workspace:*
+        version: link:../packages/typing
+      '@vocawiki/utils':
+        specifier: workspace:*
+        version: link:../packages/utils
+      '@vocawiki/wiki':
+        specifier: workspace:*
+        version: link:../packages/wiki
       cn:
         specifier: ^0.5.2
         version: 0.5.2
@@ -200,9 +478,6 @@ importers:
       fast-average-color:
         specifier: ^9.6.0
         version: 9.6.0
-      mint-filter:
-        specifier: ^4.0.3
-        version: 4.0.3
       opencc-js:
         specifier: ^1.4.2
         version: 1.4.2
@@ -213,16 +488,16 @@ importers:
         specifier: ^6.1.0
         version: 6.1.0
       p-queue:
-        specifier: ^10.0.0
+        specifier: 'catalog:'
         version: 10.0.0
       radashi:
-        specifier: ^13.1.2
+        specifier: 'catalog:'
         version: 13.1.2
       react:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1
       react-dom:
-        specifier: ^19.3.1
+        specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
       ts-extras:
         specifier: ^3.0.0
@@ -240,7 +515,7 @@ importers:
         specifier: ^3.6.1
         version: 3.6.1
       zod:
-        specifier: ^4.6.7
+        specifier: 'catalog:'
         version: 4.6.7
     devDependencies:
       '@rolldown/plugin-babel':
@@ -249,39 +524,24 @@ importers:
       '@tailwindcss/postcss':
         specifier: ^4.3.5
         version: 4.3.5
-      '@tailwindcss/vite':
-        specifier: ^4.3.5
-        version: 4.3.5(vite@8.4.1(@types/node@25.5.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
       '@types/fs-extra':
         specifier: ^11.0.4
         version: 11.0.4
       '@types/react':
-        specifier: ^19.3.3
+        specifier: 'catalog:'
         version: 19.3.3
       '@types/react-dom':
-        specifier: ^19.3.0
+        specifier: 'catalog:'
         version: 19.3.0(@types/react@19.3.3)
       '@typescript/native':
-        specifier: npm:typescript@^7.0.2
+        specifier: 'catalog:'
         version: typescript@7.0.2
-      '@vitejs/plugin-react':
-        specifier: ^6.3.1
-        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@8.0.6)(@babel/runtime@7.29.7)(rolldown@1.4.0)(vite@8.4.1(@types/node@25.5.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.1(@types/node@25.5.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
-      '@vitejs/plugin-rsc':
-        specifier: ^0.5.41
-        version: 0.5.41(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.1(@types/node@25.5.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
-      '@vocawiki/oxfmt-config':
-        specifier: ^0.1.1
-        version: 0.1.1(oxfmt@0.81.0)
-      '@vocawiki/oxlint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(oxlint@1.96.0(oxlint-tsgolint@7.0.2009))
       '@vocawiki/tsconfig':
-        specifier: ^0.1.1
+        specifier: 'catalog:'
         version: 0.1.1
       '@wikimedia/codex':
         specifier: ^2.8.0
-        version: 2.8.0(vue@3.5.13(@typescript/typescript6@6.0.2))
+        version: 2.8.0(vue@3.5.13(typescript@7.0.2))
       '@wikimedia/codex-icons':
         specifier: ^2.8.0
         version: 2.8.0
@@ -294,54 +554,33 @@ importers:
       fs-extra:
         specifier: ^11.4.1
         version: 11.4.1
-      globals:
-        specifier: ^17.15.0
-        version: 17.15.0
       globby:
-        specifier: ^16.2.4
+        specifier: 'catalog:'
         version: 16.2.4
       lightningcss:
         specifier: ^1.33.0
         version: 1.33.0
-      oxfmt:
-        specifier: ^0.81.0
-        version: 0.81.0
-      oxlint:
-        specifier: ^1.96.0
-        version: 1.96.0(oxlint-tsgolint@7.0.2009)
-      oxlint-tsgolint:
-        specifier: ^7.0.2009
-        version: 7.0.2009
       postcss:
         specifier: ^8.5.34
         version: 8.5.34
       rolldown:
         specifier: 1.4.0
         version: 1.4.0
-      rsc-html-stream:
-        specifier: ^0.0.8
-        version: 0.0.8
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
       tsx:
-        specifier: ^4.23.15
+        specifier: 'catalog:'
         version: 4.23.15
       type-fest:
-        specifier: ^6.0.3
+        specifier: 'catalog:'
         version: 6.0.3
       types-mediawiki:
         specifier: ~2.1.0
-        version: 2.1.0(vue@3.5.13(@typescript/typescript6@6.0.2))
-      typescript:
-        specifier: npm:@typescript/typescript6@^6.0.2
-        version: '@typescript/typescript6@6.0.2'
-      vite:
-        specifier: 8.4.1
-        version: 8.4.1(@types/node@25.5.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
+        version: 2.1.0(vue@3.5.13(typescript@7.0.2))
       vue:
         specifier: 3.5.13
-        version: 3.5.13(@typescript/typescript6@6.0.2)
+        version: 3.5.13(typescript@7.0.2)
 
 packages:
 
@@ -1272,6 +1511,36 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
+  '@turbo/darwin-64@2.11.13':
+    resolution: {integrity: sha512-5IT29i4j55E5O66+la7L8Y46ut7dFaNZqrgUIYYNtcpMt9Ql7aYnSQb/6tZ+prE2AfX1RBCAtRJE41txS2rG3w==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@turbo/darwin-arm64@2.11.13':
+    resolution: {integrity: sha512-YFJPayVNlhSPRIZSeERiZYGKKqPs6N6qGhim8J3GtBdv5ZjUNF1ixfnAAyCVTqFEnMSkn1W7F0Y07kca8EjWsg==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@turbo/linux-64@2.11.13':
+    resolution: {integrity: sha512-R5RIQflV4ffBDNuUwjmtmzIr6Y2UeyeeHTtultYF7cnFn3tG1RZ4GRBlpjUhHB6JxuR7l1B450hlbzdtlD3ghg==}
+    cpu: [x64]
+    os: [android, linux]
+
+  '@turbo/linux-arm64@2.11.13':
+    resolution: {integrity: sha512-AwV8pVO/cH/lwx1B7SGfzUA/3e6vmPaygFp9NOSRESs6t3Wr63zrBuXlluDogAOIxIMlHDB2ZbBueDsBnQxh2Q==}
+    cpu: [arm64]
+    os: [android, linux]
+
+  '@turbo/windows-64@2.11.13':
+    resolution: {integrity: sha512-PGXYTaFaN3FZloe4RffNGJmfB+TIWlqQgKK1PVyKwPN+PUzxGa+byxHBWFHredMaVbnUc6L/F6/QR4iHyM/wug==}
+    cpu: [x64]
+    os: [win32]
+
+  '@turbo/windows-arm64@2.11.13':
+    resolution: {integrity: sha512-YdRHWstBUHWt/eChOEM4f9LT0dPiWK5SNgtV77bLCr3JNke9M5E7metqelNYj+tXe36dH0BZrk2CMnFlWqHKng==}
+    cpu: [arm64]
+    os: [win32]
+
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
@@ -1647,10 +1916,6 @@ packages:
     resolution: {integrity: sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow==}
     engines: {node: '>= 6'}
 
-  globals@17.15.0:
-    resolution: {integrity: sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==}
-    engines: {node: '>=18'}
-
   globby@16.2.4:
     resolution: {integrity: sha512-c8B/VNLmxRcmqqenRA9t+9IyOjf9+V6lTxPaUJLqOCONdQkWZ0ETYgX0qbtJqPsgCNusT9MZ5Jeidw8Eb9tn2g==}
     engines: {node: '>=20'}
@@ -1984,6 +2249,10 @@ packages:
 
   turbo-stream@3.2.1:
     resolution: {integrity: sha512-BaX0eWz3IrypOVDFqPv3VGD6uZZW8y3oFAOJqZQ+oopmOyQ8/xNm7IMwAJFvxax2DBa8zSk+/AeqA6D6b1PXGg==}
+
+  turbo@2.11.13:
+    resolution: {integrity: sha512-2EZ8StW6tqaj71HGF60oUOmJrPQHidmZ5dcwv2VORofya9JthVrfZhxbzRMx/QxjPwYi754i2h5RFsZSDzpnaQ==}
+    hasBin: true
 
   type-fest@6.0.3:
     resolution: {integrity: sha512-MOJXegkac3h+sWdVb6VY/ACclsa71z3BprNpedGV8ljIzYCo+LRWgyIkWhidKNoiNJOb6kUds1pNCyzQ2p6hJQ==}
@@ -2339,11 +2608,11 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@floating-ui/vue@1.0.6(vue@3.5.13(@typescript/typescript6@6.0.2))':
+  '@floating-ui/vue@1.0.6(vue@3.5.13(typescript@7.0.2))':
     dependencies:
       '@floating-ui/dom': 1.8.0
       '@floating-ui/utils': 0.2.12
-      vue-demi: 0.14.10(vue@3.5.13(@typescript/typescript6@6.0.2))
+      vue-demi: 0.14.10(vue@3.5.13(typescript@7.0.2))
     transitivePeerDependencies:
       - '@vue/composition-api'
       - vue
@@ -2716,6 +2985,24 @@ snapshots:
       tailwindcss: 4.3.5
       vite: 8.4.1(@types/node@25.5.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
 
+  '@turbo/darwin-64@2.11.13':
+    optional: true
+
+  '@turbo/darwin-arm64@2.11.13':
+    optional: true
+
+  '@turbo/linux-64@2.11.13':
+    optional: true
+
+  '@turbo/linux-arm64@2.11.13':
+    optional: true
+
+  '@turbo/windows-64@2.11.13':
+    optional: true
+
+  '@turbo/windows-arm64@2.11.13':
+    optional: true
+
   '@types/estree@1.0.11': {}
 
   '@types/fs-extra@11.0.4':
@@ -2899,21 +3186,21 @@ snapshots:
       '@vue/shared': 3.5.13
       csstype: 3.2.4
 
-  '@vue/server-renderer@3.5.13(vue@3.5.13(@typescript/typescript6@6.0.2))':
+  '@vue/server-renderer@3.5.13(vue@3.5.13(typescript@7.0.2))':
     dependencies:
       '@vue/compiler-ssr': 3.5.13
       '@vue/shared': 3.5.13
-      vue: 3.5.13(@typescript/typescript6@6.0.2)
+      vue: 3.5.13(typescript@7.0.2)
 
   '@vue/shared@3.5.13': {}
 
   '@wikimedia/codex-icons@2.8.0': {}
 
-  '@wikimedia/codex@2.8.0(vue@3.5.13(@typescript/typescript6@6.0.2))':
+  '@wikimedia/codex@2.8.0(vue@3.5.13(typescript@7.0.2))':
     dependencies:
-      '@floating-ui/vue': 1.0.6(vue@3.5.13(@typescript/typescript6@6.0.2))
+      '@floating-ui/vue': 1.0.6(vue@3.5.13(typescript@7.0.2))
       '@wikimedia/codex-icons': 2.8.0
-      vue: 3.5.13(@typescript/typescript6@6.0.2)
+      vue: 3.5.13(typescript@7.0.2)
     transitivePeerDependencies:
       - '@vue/composition-api'
 
@@ -3053,8 +3340,6 @@ snapshots:
   glob-parent@5.1.2:
     dependencies:
       is-glob: 4.0.3
-
-  globals@17.15.0: {}
 
   globby@16.2.4:
     dependencies:
@@ -3365,19 +3650,28 @@ snapshots:
 
   turbo-stream@3.2.1: {}
 
+  turbo@2.11.13:
+    optionalDependencies:
+      '@turbo/darwin-64': 2.11.13
+      '@turbo/darwin-arm64': 2.11.13
+      '@turbo/linux-64': 2.11.13
+      '@turbo/linux-arm64': 2.11.13
+      '@turbo/windows-64': 2.11.13
+      '@turbo/windows-arm64': 2.11.13
+
   type-fest@6.0.3:
     dependencies:
       tagged-tag: 1.0.0
 
   types-mediawiki-api@2.2.0: {}
 
-  types-mediawiki@2.1.0(vue@3.5.13(@typescript/typescript6@6.0.2)):
+  types-mediawiki@2.1.0(vue@3.5.13(typescript@7.0.2)):
     dependencies:
       '@types/jquery': 3.5.34
       '@types/oojs-ui': 0.46.4
       types-mediawiki-api: 2.2.0
     optionalDependencies:
-      vue: 3.5.13(@typescript/typescript6@6.0.2)
+      vue: 3.5.13(typescript@7.0.2)
 
   typescript@6.0.3: {}
 
@@ -3441,19 +3735,19 @@ snapshots:
     optionalDependencies:
       vite: 8.4.1(@types/node@25.5.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
 
-  vue-demi@0.14.10(vue@3.5.13(@typescript/typescript6@6.0.2)):
+  vue-demi@0.14.10(vue@3.5.13(typescript@7.0.2)):
     dependencies:
-      vue: 3.5.13(@typescript/typescript6@6.0.2)
+      vue: 3.5.13(typescript@7.0.2)
 
-  vue@3.5.13(@typescript/typescript6@6.0.2):
+  vue@3.5.13(typescript@7.0.2):
     dependencies:
       '@vue/compiler-dom': 3.5.13
       '@vue/compiler-sfc': 3.5.13
       '@vue/runtime-dom': 3.5.13
-      '@vue/server-renderer': 3.5.13(vue@3.5.13(@typescript/typescript6@6.0.2))
+      '@vue/server-renderer': 3.5.13(vue@3.5.13(typescript@7.0.2))
       '@vue/shared': 3.5.13
     optionalDependencies:
-      typescript: '@typescript/typescript6@6.0.2'
+      typescript: 7.0.2
 
   wiki-saikou@7.8.1:
     dependencies:

@@ -1,0 +1,9 @@
+{
+	"extends": "@vocawiki/tsconfig/base",
+	"compilerOptions": {
+		"target": "esnext",
+		"module": "esnext",
+		"lib": ["ESNext"],
+		"types": ["node"]
+	}
+}

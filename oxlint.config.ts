@@ -4,6 +4,8 @@ import { defineConfig } from 'oxlint'
 
 export default defineConfig({
 	...baseConfig,
+	// 词库是第三方子模块，不检查
+	ignorePatterns: ['packages/sensitive-filter/konsheng-sensitive-lexicon'],
 	rules: {
 		...baseConfig.rules,
 		'import/no-unassigned-import': ['error', { allow: ['**/*.css', '@/lib/server-only'] }],
@@ -22,8 +24,10 @@ export default defineConfig({
 		{
 			files: [
 				'*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}',
-				'!(src)/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}',
-				'src/**/(meta).ts',
+				'wiki-contents/{lib,scripts,tools}/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}',
+				'wiki-contents/src/**/(meta).ts',
+				'dev-preview/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}',
+				'packages/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}',
 			],
 			env: {
 				browser: true,
@@ -31,7 +35,7 @@ export default defineConfig({
 			},
 		},
 		{
-			files: ['src/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
+			files: ['wiki-contents/src/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
 			env: {
 				browser: true,
 			},

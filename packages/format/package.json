@@ -1,0 +1,17 @@
+{
+	"name": "@vocawiki/format",
+	"version": "0.0.0",
+	"private": true,
+	"description": "数字等内容的格式化",
+	"type": "module",
+	"exports": {
+		".": "./index.ts"
+	},
+	"scripts": {
+		"checktype": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@typescript/native": "catalog:",
+		"@vocawiki/tsconfig": "catalog:"
+	}
+}

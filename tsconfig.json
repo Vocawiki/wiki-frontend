@@ -1,11 +1,9 @@
 {
-	"files": [],
-	"references": [
-		{
-			"path": "./tsconfig.node.json"
-		},
-		{
-			"path": "./tsconfig.app.json"
-		}
-	]
+	"extends": "@vocawiki/tsconfig/base",
+	"compilerOptions": {
+		"target": "esnext",
+		"module": "esnext",
+		"lib": ["ESNext"]
+	},
+	"include": ["*.ts"]
 }

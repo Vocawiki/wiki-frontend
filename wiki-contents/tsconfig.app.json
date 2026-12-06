@@ -1,0 +1,15 @@
+{
+	"extends": "@vocawiki/tsconfig/base",
+	"compilerOptions": {
+		"target": "es2022",
+		"module": "es2022",
+		"lib": ["ES2022", "DOM"],
+		"rootDir": "./src",
+		"paths": {
+			"~/*": ["./src/*"]
+		},
+		"types": ["oojs-ui"]
+	},
+	"include": ["src/**/*"],
+	"exclude": ["src/components", "src/templates", "**/(meta).ts", "**/*.tsx"]
+}

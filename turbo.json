@@ -1,0 +1,32 @@
+{
+	"$schema": "./node_modules/turbo/schema.json",
+	"tasks": {
+		"build": {
+			"dependsOn": ["^build"],
+			"outputs": ["out/**"],
+			"env": ["NODE_ENV"]
+		},
+		"checktype": {
+			"dependsOn": ["^checktype"],
+			"outputs": []
+		},
+		"dev": {
+			"cache": false,
+			"persistent": true
+		},
+		"deploy": {
+			"cache": false,
+			"passThroughEnv": [
+				"DEPLOY_USERNAME",
+				"DEPLOY_PASSWORD",
+				"CF_ACCOUNT_ID",
+				"CF_API_TOKEN",
+				"CF_WORKER_NAME",
+				"CF_WORKER_COMPATIBILITY_DATE",
+				"CF_WORKER_SUBDOMAIN",
+				"GITHUB_SHA",
+				"GITHUB_RUN_ID"
+			]
+		}
+	}
+}

@@ -1,0 +1,20 @@
+{
+	"name": "@vocawiki/typing",
+	"version": "0.0.0",
+	"private": true,
+	"description": "类型层面的工具类型，无任何运行时产物",
+	"type": "module",
+	"exports": {
+		".": "./index.ts"
+	},
+	"scripts": {
+		"checktype": "tsc --noEmit"
+	},
+	"dependencies": {
+		"type-fest": "catalog:"
+	},
+	"devDependencies": {
+		"@typescript/native": "catalog:",
+		"@vocawiki/tsconfig": "catalog:"
+	}
+}

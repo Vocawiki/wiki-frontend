@@ -1,0 +1,10 @@
+{
+	"extends": "@vocawiki/tsconfig/base",
+	"compilerOptions": {
+		"target": "es2022",
+		"module": "es2022",
+		// NumberFormat useGrouping: min2
+		// https://caniuse.com/mdn-javascript_builtins_intl_numberformat_numberformat_options_parameter_options_usegrouping_parameter_string_values
+		"lib": ["ES2023"]
+	}
+}

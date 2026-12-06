@@ -19,11 +19,11 @@
 - 校验库：`zod`。
 - Tailwind CSS：
   - `cn`（与shadcn/ui的`cn`完全相同，`import { cn } from 'cn'`）。
-- 项目库：`@/lib/xxx`（位于[`lib`](lib)文件夹下）。
+- 项目库：`@vocawiki/*`（位于[`packages`](packages)文件夹下，见[README](README.md#目录结构)）；`wiki-contents`内部的、不供其他包使用的代码用`@/lib/xxx`（位于[`wiki-contents/lib`](wiki-contents/lib)文件夹下）。
 
 ## 限制
 
-由于MediaWiki的限制，位于`src/gadgets/`中的每个代码入口（`<gadget名>/index.ts`，或由`<gadget名>/(meta).ts`的`pages`字段所指定的文件），构建后不可包含静态导入，这意味着：
+由于MediaWiki的限制，位于`wiki-contents/src/gadgets/`中的每个代码入口（`<gadget名>/index.ts`，或由`<gadget名>/(meta).ts`的`pages`字段所指定的文件），构建后不可包含静态导入，这意味着：
 
 - 不能静态导入第三方包（纯类型除外）；
 - 不能有两个入口静态导入同一个文件；

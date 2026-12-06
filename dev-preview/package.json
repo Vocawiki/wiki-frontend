@@ -1,0 +1,38 @@
+{
+	"name": "@vocawiki/dev-preview",
+	"version": "0.0.0",
+	"private": true,
+	"description": "wiki-contents的本地预览界面",
+	"type": "module",
+	"scripts": {
+		"dev": "tsx index.ts && vite",
+		"checktype": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@vocawiki/wiki": "workspace:*",
+		"fs-extra": "^11.4.1",
+		"globby": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"rsc-html-stream": "^0.0.8",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@rolldown/plugin-babel": "^0.3.2",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/fs-extra": "^11.0.4",
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"@typescript/native": "catalog:",
+		"@vitejs/plugin-react": "^6.3.1",
+		"@vitejs/plugin-rsc": "^0.5.41",
+		"@vocawiki/tsconfig": "catalog:",
+		"@vocawiki/typing": "workspace:*",
+		"@vocawiki/wiki-contents": "workspace:*",
+		"babel-plugin-react-compiler": "^1.0.0",
+		"lightningcss": "^1.33.0",
+		"tsx": "catalog:",
+		"type-fest": "catalog:",
+		"vite": "catalog:"
+	}
+}

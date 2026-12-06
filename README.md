@@ -22,7 +22,7 @@
       > [理论上](https://code.visualstudio.com/docs/configure/settings#_multiple-language-specific-editor-settings)这里的语言键是可以合并的，比如`"[javascript][typescript]": { ... }`，但目前一合并就失效。
       >
       > 另外 microsoft/vscode#40233 什么时候好啊。
-3. 修改源代码。可用`pnpm run dev`实时预览对组件的开发（目前仅支持`src/templates`目录内的）。
+3. 修改源代码。可用`pnpm run dev`实时预览对组件的开发（目前仅支持`wiki-contents/src/templates`目录内的）。
 4. 执行提交前的任务，确保没有报错：
 
    ```sh
@@ -32,7 +32,9 @@
    此命令实际一次性完成了三个任务：
    1. 格式化代码：`pnpm run format`。
    2. 检查代码问题：`pnpm run lint`（coding agent请使用`pnpm run lint --format=agent`）。在处理lint错误之前请务必阅读《[处理lint错误](docs/处理lint错误.md)》。lint已启用TypeScript类型检查，无需另外运行`tsc --noEmit`。
-   3. 构建：`pnpm run build`，构建产物可在`out/`查看。
+   3. 构建：`pnpm run build`，构建产物可在`wiki-contents/out/`查看。
+
+   其中`lint`、`format`是对全仓库一次性执行的；`build`通过Turborepo按包调度（见[`turbo.json`](turbo.json)）。
 
 5. 提交（commit）、推送（push）更改。提交前须确保完成第4步。
 
@@ -42,39 +44,56 @@
 
 ## TypeScript环境
 
-项目包含两个TypeScript环境，它们覆盖的文件互不交叉，两个环境通过[`tsconfig.json`](tsconfig.json)的project reference整合到一起。
+`wiki-contents`包含两个TypeScript环境，它们覆盖的文件互不交叉，两个环境通过[`wiki-contents/tsconfig.json`](wiki-contents/tsconfig.json)的project reference整合到一起。
 
-- [`tsconfig.app.json`](tsconfig.app.json)：供客户端（浏览器）使用，须满足Vocawiki规定的[浏览器兼容性要求](#浏览器兼容性)；
-- [`tsconfig.node.json`](tsconfig.node.json)：供构建环境使用，使用Node 26，可以尽情使用新特性和Node API。
+- [`wiki-contents/tsconfig.app.json`](wiki-contents/tsconfig.app.json)：供客户端（浏览器）使用，须满足Vocawiki规定的[浏览器兼容性要求](#浏览器兼容性)；
+- [`wiki-contents/tsconfig.node.json`](wiki-contents/tsconfig.node.json)：供构建环境使用，使用Node 26，可以尽情使用新特性和Node API。
 
-导入别名（`compilerOptions.paths`）请分别查看两个tsconfig文件。
+其余包各自有一个`tsconfig.json`，只包含自己的文件。
 
-开发时，请检查[`package.json`](package.json)有没有能满足需求的包，或项目中有没有已实现的代码，切忌重复造轮子。手搓并不总是加分项，如果确有必要，更欢迎引入成熟的、受维护的包。
+导入别名（`compilerOptions.paths`）请分别查看各tsconfig文件。
+
+开发时，请检查相关`package.json`有没有能满足需求的包，或项目中有没有已实现的代码，切忌重复造轮子。手搓并不总是加分项，如果确有必要，更欢迎引入成熟的、受维护的包。
 
 ## CSS
 
-本项目使用Tailwind CSS。[src/theme.css](src/theme.css)定义了`@theme`、`@custom-variant`、`@utility`等，详阅《[项目所配置的Tailwind CSS](docs/项目所配置的Tailwind%20CSS.md)》。对于项目已经定义的variant和utility，请务必优先使用它们，例如，使用`flex-center`而不是`flex items-center justify-center`。
+本项目使用Tailwind CSS。[wiki-contents/src/theme.css](wiki-contents/src/theme.css)定义了`@theme`、`@custom-variant`、`@utility`等，详阅《[项目所配置的Tailwind CSS](docs/项目所配置的Tailwind%20CSS.md)》。对于项目已经定义的variant和utility，请务必优先使用它们，例如，使用`flex-center`而不是`flex items-center justify-center`。
 
 ## 目录结构
+
+本仓库是用[Turborepo](https://turborepo.com/)与pnpm workspace管理的monorepo。所有包都在`@vocawiki` scope下，且均为`private`，不发布到npm。
+
+- [`wiki-contents/`](wiki-contents)：要部署到Vocawiki站内的内容，及其构建、部署脚本。本仓库的主体。
+- [`dev-preview/`](dev-preview)：在本地预览`wiki-contents`中模板的界面，仅供开发使用。
+- [`packages/`](packages)：与Vocawiki无关、可被其他包复用的包：
+  - [`@vocawiki/typing`](packages/typing)：类型层面的工具类型，无运行时产物；
+  - [`@vocawiki/utils`](packages/utils)：通用工具函数；
+  - [`@vocawiki/format`](packages/format)：数字等内容的格式化；
+  - [`@vocawiki/wiki`](packages/wiki)：MediaWiki标题、URL等与wiki相关的工具函数；
+  - [`@vocawiki/sensitive-filter`](packages/sensitive-filter)：敏感内容判断（仅构建环境可用）。
+
+`wiki-contents/`的内部结构：
 
 > [!NOTE]
 >
 > 下文圆括号`( )`是真实存在于目录和文件名称中的，不可省略。
 
-- [`src/`](src)：用于站内的代码，详细结构见后续小节。
-- [`scripts/`](scripts)：开发、构建、部署过程中需要用到的脚本，它们被[`package.json`](package.json)的`scripts`字段使用；
-- [`tools/`](tools)：包含了一些类型定义和统计函数，使`scripts/`能够获取一些位于`src/`中的信息。例如，`src/gadgets/<gadget名>/(meta).ts`导入了其中的模块，用于定义元数据，以供`scripts/build/`读取。
-- [`lib/`](lib)：用于构建环境的可复用代码。
+- [`src/`](wiki-contents/src)：用于站内的代码，详细结构见后续小节；
+- [`scripts/`](wiki-contents/scripts)：开发、构建、部署过程中需要用到的脚本，它们被[`wiki-contents/package.json`](wiki-contents/package.json)的`scripts`字段使用；
+- [`tools/`](wiki-contents/tools)：包含了一些类型定义和统计函数，使`scripts/`能够获取一些位于`src/`中的信息。例如，`src/gadgets/<gadget名>/(meta).ts`导入了其中的模块，用于定义元数据，以供`scripts/build/`读取；
+- [`lib/`](wiki-contents/lib)：用于构建环境的可复用代码，不供其他包使用；
 - `out/`：输出目录，可于此处检查构建后的页面内容，见后续小节。
+
+包之间通过包名`@vocawiki/*`相互引用；`wiki-contents`内部另外使用`~/*`（指向其`src/`）与`@/*`（指向其包根目录）别名。包内部不使用别名，只使用相对路径与包名，以免引用方需要复刻别名配置。
 
 所有目录名、文件名均应采用**烤串命名法（kebab case）**，如：`directory-name`、`file-name.ts`。项目中所有其他命名格式均为历史遗留。
 
-### [`src/gadgets/`](src/gadgets)
+### [`src/gadgets/`](wiki-contents/src/gadgets)
 
-- [`(meta).ts`](<src/gadgets/(meta).ts>)：定义了所有可用的gadget的分组、顺序，该文件的内容将部署到[MediaWiki:Gadgets-definition](https://voca.wiki/MediaWiki:Gadgets-definition)。
+- [`(meta).ts`](<wiki-contents/src/gadgets/(meta).ts>)：定义了所有可用的gadget的分组、顺序，该文件的内容将部署到[MediaWiki:Gadgets-definition](https://voca.wiki/MediaWiki:Gadgets-definition)。
 - `(<类别>)/`：用于分组的目录，包含了任意个子类别或gadget目录。
 - `(<0层或任意多层类别>)/<gadget名>/`：
-  - `(meta).ts`：定义了该gadget的信息，用于[MediaWiki:Gadgets-definition](https://voca.wiki/MediaWiki:Gadgets-definition)中属于该Gadget的一行；其中的`description`则部署到“MediaWiki:Gadget-`<gadget名>`”的语言子页面（如`/zh-hans`）。参见[GadgetMeta](tools/gadget/index.ts)的类型定义，文档注释写得很详细。
+  - `(meta).ts`：定义了该gadget的信息，用于[MediaWiki:Gadgets-definition](https://voca.wiki/MediaWiki:Gadgets-definition)中属于该Gadget的一行；其中的`description`则部署到“MediaWiki:Gadget-`<gadget名>`”的语言子页面（如`/zh-hans`）。参见[GadgetMeta](wiki-contents/tools/gadget/index.ts)的类型定义，文档注释写得很详细。
 
     该文件必须默认导出`defineGadget`的返回值，示例内容：
 
@@ -90,10 +109,10 @@
 
   - `<源代码文件>`：目前可以是TS/JS/Tailwind CSS文件，一般命名为`index.{ts,js,css}`，构建后将部署到“MediaWiki:Gadgets-`<gadget名>`.{js,css}”；若需其他名字，则需要在同一目录下的`(meta).ts`中指定入口文件。
 
-### [`src/embeddable-html/`](src/embeddable-html)
+### [`src/embeddable-html/`](wiki-contents/src/embeddable-html)
 
 - `<片段名>/`：将部署到“HTML:`<片段名>`”。
-  - `(meta).ts`：定义了该的信息，必须默认导出[`defineEmbeddableHtml`](tools/embeddable-html/index.ts)的返回值，示例内容：
+  - `(meta).ts`：定义了该的信息，必须默认导出[`defineEmbeddableHtml`](wiki-contents/tools/embeddable-html/index.ts)的返回值，示例内容：
 
     ```ts
     import { defineEmbeddableHtml } from '@/tools/embeddable-html'
@@ -111,22 +130,22 @@
     | `static-markup`              | `tsx`        | 需要默认导出一个React组件，组件返回值将作为HTML内容。             |
     | `script`                     | `ts`         | 构建后的脚本作为`<script>`的`src`或内容，取决于meta的`scriptType` |
 
-    对`static-markup`的额外说明：可在`index.tsx`导出一个`getStaticProps`函数，作用和用法均类似于Next.js的同名函数。（[用法示例](<src/embeddable-html/(global)/global-head/index.tsx>)）
+    对`static-markup`的额外说明：可在`index.tsx`导出一个`getStaticProps`函数，作用和用法均类似于Next.js的同名函数。（[用法示例](<wiki-contents/src/embeddable-html/(global)/global-head/index.tsx>)）
 
-### [`src/templates/`](src/templates)
+### [`src/templates/`](wiki-contents/src/templates)
 
 - `<模板名>/`：将部署到“Template:`<模板名>`”。
   - `index.tsx`：入口文件，需要默认导出一个无参数的React组件，该组件的返回值将作为该模板的完整内容。
 
     若需要模板构建内容中出现wikitext，请使用[wikitext组件库](#wikitext组件库)。
 
-### [`src/components/`](src/components)
+### [`src/components/`](wiki-contents/src/components)
 
 可能被多处使用的React组件。
 
 #### wikitext组件库
 
-wikitext组件库位于[`src/components/wikitext/`](src/components/wikitext)，它在开发预览时渲染为HTML，构建时则变为wikitext。用法：
+wikitext组件库位于[`src/components/wikitext/`](wiki-contents/src/components/wikitext)，它在开发预览时渲染为HTML，构建时则变为wikitext。用法：
 
 ```tsx
 import * as Wiki from '~/components/wikitext'
@@ -141,12 +160,12 @@ import * as Wiki from '~/components/wikitext'
 <Wiki.NoInclude>...</Wiki.NoInclude>
 ```
 
-所有受支持的wikitext见[index.ts](src/components/wikitext/index.ts)。
+所有受支持的wikitext见[index.ts](wiki-contents/src/components/wikitext/index.ts)。
 
 ### `out/`
 
 - `assets/`：要部署到Cloudflare Worker的静态资源（CSS、JS等），名称带hash，客户端缓存一年。通过`https://voca.wiki/assets/*`访问。
-- `pages/`：要部署到MediaWiki各个页面的文件，文件名格式为`转义后的标题（含命名空间）.txt`，转义规则见[`escapePageTitle`](scripts/utils/page.ts)。
+- `pages/`：要部署到MediaWiki各个页面的文件，文件名格式为`转义后的标题（含命名空间）.txt`，转义规则见[`escapePageTitle`](wiki-contents/scripts/utils/page.ts)。
 - `nondefault-content-models.json`：不采用默认内容模型的页面。
 - `referenced-files.txt`：通过`[[File:文件名]]`之外的方式用到的文件，以供追踪。
 

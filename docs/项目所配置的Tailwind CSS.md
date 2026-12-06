@@ -1,6 +1,6 @@
 # 项目所配置的Tailwind CSS
 
-项目在[src/theme.css](../src/theme.css)定义了`@theme`、`@custom-variant`、`@utility`等，介绍如下。
+项目在[wiki-contents/src/theme.css](../wiki-contents/src/theme.css)定义了`@theme`、`@custom-variant`、`@utility`等，介绍如下。
 
 ## Theme
 

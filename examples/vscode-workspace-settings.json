@@ -6,7 +6,7 @@
 		"*.js.txt": "javascript"
 	},
 	"tailwindCSS.classFunctions": ["cn"],
-	"tailwindCSS.experimental.configFile": "src/theme.css",
+	"tailwindCSS.experimental.configFile": "wiki-contents/src/theme.css",
 	"[html]": {
 		"editor.defaultFormatter": "oxc.oxc-vscode"
 	},

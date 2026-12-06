@@ -3,8 +3,14 @@ import { defineConfig } from 'oxfmt'
 
 export default defineConfig({
 	...baseConfig,
+	// 词库是第三方子模块，不可格式化
+	ignorePatterns: [
+		...baseConfig.ignorePatterns,
+		'packages/sensitive-filter/konsheng-sensitive-lexicon',
+	],
+	sortPackageJson: true,
 	sortTailwindcss: {
-		stylesheet: './src/theme.css',
+		stylesheet: './wiki-contents/src/theme.css',
 		functions: ['cn', 'cva'],
 	},
 	sortImports: {

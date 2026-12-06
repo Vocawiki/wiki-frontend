@@ -1,3 +1,31 @@
+packages:
+  - wiki-contents
+  - dev-preview
+  - packages/*
+
+catalog:
+  '@types/node': ^25.5.0
+  '@types/react': ^19.3.3
+  '@types/react-dom': ^19.3.0
+  '@typescript/native': 'npm:typescript@^7.0.2'
+  '@vocawiki/oxfmt-config': ^0.1.1
+  '@vocawiki/oxlint-config': ^0.1.1
+  '@vocawiki/tsconfig': ^0.1.1
+  globby: ^16.2.4
+  oxfmt: ^0.81.0
+  oxlint: ^1.96.0
+  oxlint-tsgolint: ^7.0.2009
+  p-queue: ^10.0.0
+  radashi: ^13.1.2
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  tsx: ^4.23.15
+  turbo: ^2.11.13
+  type-fest: ^6.0.3
+  typescript: 'npm:@typescript/typescript6@^6.0.2'
+  vite: 8.4.1
+  zod: ^4.6.7
+
 allowBuilds:
   core-js: false # 广告
   esbuild: true
