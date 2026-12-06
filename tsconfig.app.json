@@ -1,5 +1,5 @@
 {
-	"extends": "./tsconfig.base.json",
+	"extends": "@vocawiki/tsconfig/base",
 	"compilerOptions": {
 		"target": "es2022",
 		"module": "es2022",

@@ -28,10 +28,6 @@ const commonInputOptions: RolldownInputOptions = {
 			plugins: ['babel-plugin-react-compiler'],
 		}),
 	],
-	experimental: {
-		// chunkImportMap: true,
-		nativeMagicString: true,
-	},
 	transform: {
 		target: objectEntries(JS_BROWSER_TARGETS).map(
 			([browser, version]) => `${browser}${version.join('.')}`,

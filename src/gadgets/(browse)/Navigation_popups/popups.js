@@ -8588,9 +8588,11 @@ $(() => {
 
 	function wikiLink(l) {
 		//{article:article, action:action, text:text, oldid, newid}) {
-		if (
-			!(typeof l.article == typeof {} && typeof l.action == typeof '' && typeof l.text == typeof '')
-		) {
+		if (!(
+			typeof l.article == typeof {} &&
+			typeof l.action == typeof '' &&
+			typeof l.text == typeof ''
+		)) {
 			return null
 		}
 		if (typeof l.oldid == 'undefined') {

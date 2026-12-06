@@ -532,14 +532,12 @@ that concept on your wiki, set it to null. Use blanks, not underscores. */
 				var specialPageName = mw.config.get('wgCanonicalSpecialPageName')
 				var specialPages = ['Listfiles', 'Search', 'MediaSearch', 'Uncategorizedimages']
 
-				if (
-					!(
-						specialPages.includes(specialPageName) ||
-						ns === 14 ||
-						lastPageName === specialPageName ||
-						(lastns === ns && ns !== -1)
-					)
-				) {
+				if (!(
+					specialPages.includes(specialPageName) ||
+					ns === 14 ||
+					lastPageName === specialPageName ||
+					(lastns === ns && ns !== -1)
+				)) {
 					return false
 				}
 			} catch (e) {

@@ -21,14 +21,12 @@ const migrations: Record<number, (oldRaw: unknown) => DeploymentState> = {
 }
 
 function parseDeploymentState(raw: unknown): DeploymentState {
-	if (
-		!(
-			typeof raw === 'object' &&
-			raw !== null &&
-			'version' in raw &&
-			typeof raw.version === 'number'
-		)
-	) {
+	if (!(
+		typeof raw === 'object' &&
+		raw !== null &&
+		'version' in raw &&
+		typeof raw.version === 'number'
+	)) {
 		throw new Error(`不支持的部署状态格式：${JSON.stringify(raw)}`)
 	}
 

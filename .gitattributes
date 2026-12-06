@@ -1,0 +1,2 @@
+# 统一以 LF 检出，配合 oxfmt 的 endOfLine: lf
+* text=auto eol=lf
