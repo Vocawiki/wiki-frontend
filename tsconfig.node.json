@@ -9,5 +9,14 @@
 			"@/*": ["./*"]
 		}
 	},
-	"include": ["*", "lib", "scripts", "tools", "src/components", "src/**/(meta).ts", "src/**/*.tsx"]
+	"include": [
+		"*",
+		"lib",
+		"scripts",
+		"tools",
+		"src/components",
+		"src/templates",
+		"src/**/(meta).ts",
+		"src/**/*.tsx"
+	]
 }

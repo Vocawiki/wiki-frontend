@@ -1,0 +1,3 @@
+[submodule "lib/sensitive-lexicon/konsheng-sensitive-lexicon"]
+	path = lib/sensitive-lexicon/konsheng-sensitive-lexicon
+	url = https://github.com/konsheng/Sensitive-lexicon.git

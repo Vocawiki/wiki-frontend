@@ -1,3 +1,5 @@
+import { isSensitive } from '@/lib/sensitive-lexicon'
+
 /** 无色透名祭参与作品分类 */
 const PARTICIPATION_CATEGORY = 'Category:无色透名祭活动参与作品'
 /** 本届最多展示的曲目数 */
@@ -78,7 +80,7 @@ export async function loadTopicData(): Promise<TopicData> {
 	}
 }
 
-/** 按加入分类的时间倒序取出本站已收录的曲目标题 */
+/** 按加入分类的时间倒序取出本站已收录的曲目标题，屏蔽敏感标题 */
 async function loadCollectedTitles(): Promise<string[]> {
 	const responses = await callApi({
 		list: 'categorymembers',
@@ -89,7 +91,9 @@ async function loadCollectedTitles(): Promise<string[]> {
 		cmlimit: '500',
 		cmnamespace: '0',
 	})
-	return responses.flatMap(({ query }) => query?.categorymembers?.map(({ title }) => title) ?? [])
+	return responses
+		.flatMap(({ query }) => query?.categorymembers?.map(({ title }) => title) ?? [])
+		.filter((title) => !isSensitive(title))
 }
 
 /** 取出各曲目所用封面的文件名 */

@@ -23,6 +23,7 @@
 		"darkreader": "^4.9.135",
 		"echarts": "^6.1.0",
 		"fast-average-color": "^9.6.0",
+		"mint-filter": "^4.0.3",
 		"opencc-js": "^1.4.2",
 		"p-map": "^7.1.1",
 		"p-props": "^6.1.0",
