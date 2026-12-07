@@ -127,18 +127,21 @@ const postcssInstance = postcss(
 	}) as Plugin,
 )
 
-export async function compileCSS(path: string): Promise<string> {
-	const source = await fs.readFile(path, 'utf-8')
+export async function compileCSS(pathOrFileUrl: string): Promise<string> {
+	const source = await fs.readFile(
+		pathOrFileUrl.startsWith('file://') ? new URL(pathOrFileUrl) : pathOrFileUrl,
+		'utf-8',
+	)
 	const css = (
 		await postcssInstance.process(source, {
-			from: path,
+			from: pathOrFileUrl,
 			to: undefined,
 		})
 	).css
 
 	const result = transform({
 		...lightningCSSOptions,
-		filename: path,
+		filename: pathOrFileUrl,
 		code: Buffer.from(css),
 	})
 

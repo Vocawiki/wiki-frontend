@@ -37,7 +37,7 @@ export const getStaticProps: GetStaticProps<{
 			await outputFile(`${ASSETS_DIR}/${fileName}`, content)
 			return `${ASSETS_BASE_URL_IMPLICIT_ORIGIN}/${fileName}`
 		})(),
-		scriptContent: compileJS(`${import.meta.dirname}/observe-content-width.ts`),
+		scriptContent: compileJS(import.meta.resolve('./observe-content-width.ts')),
 	})
 
 	return { props }

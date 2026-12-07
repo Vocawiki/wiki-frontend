@@ -139,6 +139,6 @@ html > body > .navpopup .bilibili-video-container::before {
 }
 
 export const getStaticProps: GetStaticProps<{ script: string }> = async () => {
-	const script = await compileJS(`${import.meta.dirname}/script.ts`)
+	const script = await compileJS(import.meta.resolve('./script.ts'))
 	return { props: { script } }
 }

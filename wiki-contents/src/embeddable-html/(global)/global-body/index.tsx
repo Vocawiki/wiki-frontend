@@ -1,16 +1,11 @@
 import '@/lib/server-only'
 
 import { compileJS } from '@/scripts/build/compilers'
+import type { GetStaticProps, InferGetStaticPropsType } from '@/tools/embeddable-html'
 
-const scriptContent = await compileJS(
-	{
-		input: `${import.meta.dirname}/inline-script.ts`,
-		transform: { target: 'es2015' },
-	},
-	{ format: 'iife', strict: true, generatedCode: { preset: 'es2015' } },
-)
-
-export default function GlobalBodyBottom() {
+export default function GlobalBodyBottom({
+	scriptContent,
+}: InferGetStaticPropsType<typeof getStaticProps>) {
 	return (
 		<>
 			<div
@@ -106,4 +101,18 @@ export default function GlobalBodyBottom() {
 			<script>{scriptContent}</script>
 		</>
 	)
+}
+
+export const getStaticProps: GetStaticProps<{
+	scriptContent: string
+}> = async () => {
+	const scriptContent = await compileJS(
+		{
+			input: import.meta.resolve('./inline-script.ts'),
+			transform: { target: 'es2015' },
+		},
+		{ format: 'iife', strict: true, generatedCode: { preset: 'es2015' } },
+	)
+
+	return { props: { scriptContent } }
 }

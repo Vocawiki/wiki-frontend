@@ -23,8 +23,8 @@ export default function Music163({
 export const getStaticProps: GetStaticProps<{ styles: string; script: string }> = async () => {
 	return {
 		props: await pProps({
-			styles: compileCSS(`${import.meta.dirname}/styles.css`),
-			script: compileJS(`${import.meta.dirname}/script.ts`),
+			styles: compileCSS(import.meta.resolve('./styles.css')),
+			script: compileJS(import.meta.resolve('./script.ts')),
 		}),
 	}
 }
