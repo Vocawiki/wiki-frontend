@@ -1,4 +1,112 @@
 @source "../../wiki-contents/src";
+@source "../src";
 @import "../../wiki-contents/src/gadgets/(appearance)/(skin)/site-styles/index.css";
 @import "../../wiki-contents/src/gadgets/(appearance)/(skin)/citizen-styles/index.css";
 @import "../../wiki-contents/src/theme.css";
+
+/*
+ * 组件开发预览的表单样式。
+ * 参照shadcn/ui的形状，但颜色取自站点现有的变量，深浅色主题都跟着走。
+ * TODO: 用Tailwind实现
+ */
+
+.af-input,
+.af-select,
+.af-textarea {
+	width: 100%;
+	padding: 0.375rem 0.5rem;
+	border: 1px solid var(--border-color-base, #a2a9b1);
+	border-radius: var(--border-radius-base, 0.25rem);
+	background-color: var(--background-color-base, transparent);
+	color: inherit;
+	font: inherit;
+	font-size: var(--font-size-small, 0.875rem);
+}
+
+.af-input:focus-visible,
+.af-select:focus-visible,
+.af-textarea:focus-visible {
+	outline: 2px solid var(--color-progressive, #36c);
+	outline-offset: 1px;
+}
+
+.af-input[aria-invalid="true"] {
+	border-color: var(--color-error, #d33);
+}
+
+.af-textarea {
+	font-family: var(--font-mono);
+	resize: vertical;
+}
+
+.af-button {
+	align-self: flex-start;
+	padding: 0.375rem 0.75rem;
+	border: 1px solid transparent;
+	border-radius: var(--border-radius-base, 0.25rem);
+	font: inherit;
+	font-size: var(--font-size-small, 0.875rem);
+	cursor: pointer;
+}
+
+.af-button--default {
+	background-color: var(--color-progressive, #36c);
+	color: var(--color-inverted-fixed, #fff);
+}
+
+.af-button--outline {
+	border-color: var(--border-color-base, #a2a9b1);
+	background-color: transparent;
+	color: inherit;
+}
+
+.af-button--ghost {
+	background-color: transparent;
+	color: var(--color-progressive, #36c);
+}
+
+.af-object {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-xs, 0.5rem);
+	margin-block: var(--space-xs, 0.5rem);
+	padding: var(--space-xs, 0.5rem);
+	border: 1px solid var(--border-color-subtle, #c8ccd1);
+	border-radius: var(--border-radius-base, 0.25rem);
+}
+
+.af-object__legend {
+	padding-inline: var(--space-xxs, 0.25rem);
+	font-weight: 600;
+}
+
+.af-array__header {
+	display: flex;
+	align-items: center;
+	gap: var(--space-xs, 0.5rem);
+}
+
+.af-array__item {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-xxs, 0.25rem);
+	padding: var(--space-xs, 0.5rem);
+	border: 1px dashed var(--border-color-subtle, #c8ccd1);
+	border-radius: var(--border-radius-base, 0.25rem);
+}
+
+.af-output {
+	display: block;
+	margin-block: var(--space-sm, 0.75rem);
+	padding: var(--space-xs, 0.5rem);
+	border: 1px solid var(--border-color-subtle, #c8ccd1);
+	border-radius: var(--border-radius-base, 0.25rem);
+}
+
+.af-output pre {
+	margin: 0;
+	overflow: auto;
+	font-size: var(--font-size-small, 0.875rem);
+	white-space: pre-wrap;
+	word-break: break-word;
+}

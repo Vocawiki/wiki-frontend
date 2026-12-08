@@ -9,9 +9,15 @@
 		"checktype": "tsc --noEmit"
 	},
 	"dependencies": {
+		"@autoform/react": "^5.0.0",
+		"@autoform/zod": "^6.0.0",
+		"@tanstack/react-form": "^1.33.6",
+		"@vocawiki/render-service": "workspace:*",
 		"@vocawiki/wiki": "workspace:*",
+		"cn": "^0.5.2",
 		"fs-extra": "^11.4.1",
 		"globby": "catalog:",
+		"radashi": "catalog:",
 		"react": "catalog:",
 		"react-dom": "catalog:",
 		"rsc-html-stream": "^0.0.8",

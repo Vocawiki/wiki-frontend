@@ -1,0 +1,94 @@
+name: 部署渲染服务
+
+on:
+  push:
+    tags:
+      - 'render-service@*.*.*'
+
+# 同一时间只允许一个发布，避免两个 tag 同时改线上容器
+concurrency:
+  group: render-service-deploy
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          runtime: node@26
+          cache: true
+          install: false
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile --filter @vocawiki/render-service...
+      - name: 检查类型
+        run: pnpm --filter @vocawiki/render-service run checktype
+      - name: 测试
+        run: pnpm --filter @vocawiki/render-service run test
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      image: ${{ steps.image.outputs.image }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: 解析版本
+        id: version
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME#render-service@}"
+          if [[ ! "$TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "tag 形如 render-service@1.2.3，收到：$GITHUB_REF_NAME" >&2
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+      - name: 解析镜像名
+        id: image
+        run: |
+          set -euo pipefail
+          OWNER="$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')"
+          echo "image=ghcr.io/$OWNER/render-service" >> "$GITHUB_OUTPUT"
+      - name: 登录 GHCR
+        run: |
+          set -euo pipefail
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: 构建并推送
+        env:
+          IMAGE: ${{ steps.image.outputs.image }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          docker build \
+            -f render-service/Dockerfile \
+            --build-arg VERSION="$TAG" \
+            -t "$IMAGE:$TAG" \
+            .
+          docker push "$IMAGE:$TAG"
+
+  deploy:
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: 调用部署 webhook
+        env:
+          DEPLOY_URL: ${{ secrets.RENDER_SERVICE_DEPLOY_URL }}
+          DEPLOY_SECRET: ${{ secrets.RENDER_SERVICE_DEPLOY_SECRET }}
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -z "$DEPLOY_URL" ] || [ -z "$DEPLOY_SECRET" ]; then
+            echo "缺少 RENDER_SERVICE_DEPLOY_URL 或 RENDER_SERVICE_DEPLOY_SECRET" >&2
+            exit 1
+          fi
+          # 部署是同步的：拉镜像可能较久，超时给足
+          curl -fsS --retry 3 --retry-delay 5 --max-time 600 \
+            -X POST "${DEPLOY_URL%/}/hooks/deploy" \
+            -H "Authorization: Bearer ${DEPLOY_SECRET}" \
+            -H 'Content-Type: application/json' \
+            -d "{\"tag\":\"${TAG}\"}"

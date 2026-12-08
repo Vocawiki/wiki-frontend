@@ -1,6 +1,7 @@
 packages:
-  - wiki-contents
   - dev-preview
+  - render-service
+  - wiki-contents
   - packages/*
 
 catalog:

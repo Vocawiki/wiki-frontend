@@ -1,6 +1,14 @@
 import type { ReactNode } from 'react'
 
-export function SiteMain({ title, children }: { title: ReactNode; children?: ReactNode }) {
+export function SiteMain({
+	title,
+	subtitle = 'Vocawiki开发预览',
+	children,
+}: {
+	title: ReactNode
+	subtitle?: ReactNode
+	children?: ReactNode
+}) {
 	return (
 		<>
 			<header className="mw-body-header citizen-page-header" id="citizen-page-header">
@@ -16,7 +24,7 @@ export function SiteMain({ title, children }: { title: ReactNode; children?: Rea
 								<span className="mw-page-title-main">{title}</span>
 							</h1>
 						</div>
-						<div id="siteSub">来自Vocawiki</div>
+						<div id="siteSub">{subtitle}</div>
 					</div>
 				</div>
 			</header>

@@ -1,0 +1,148 @@
+# 部署文档
+
+## 组成
+
+```
+GitHub Actions（打 tag render-service@1.2.3）
+        │  构建镜像、推送到 GHCR
+        ▼
+   ghcr.io/<owner>/render-service:v1.2.3
+        │  调用部署服务器的 webhook
+        ▼
+  部署服务器（拉镜像、重建容器）──▶ 容器:3000 ──▶ Redis
+                                              └──▶ MediaWiki 失效端点
+```
+
+## 环境变量
+
+| 变量                         | 默认值                    | 说明                                                            |
+| ---------------------------- | ------------------------- | --------------------------------------------------------------- |
+| `PORT`                       | `3000`                    | 监听端口                                                        |
+| `HOST`                       | `0.0.0.0`                 | 监听地址                                                        |
+| `REDIS_URL`                  | `redis://127.0.0.1:6379`  | 支持 `rediss://`（TLS）与 `redis://user:pass@host:port/1`       |
+| `REDIS_KEY_PREFIX`           | `vocawiki:render-service` | 所有 key 的前缀，同库多环境时务必区分                           |
+| `REDIS_ETAG_TTL_SECONDS`     | `2592000`（30 天）        | ETag 记录的过期时间                                             |
+| `WIKI_INVALIDATE_URL`        | 无                        | 如 `https://voca.wiki/rest.php/rawhtml-component/v0/invalidate` |
+| `WIKI_INVALIDATE_SECRET`     | 无                        | 与 `$wgRawHtmlComponentInvalidateSecret` 一致                   |
+| `WIKI_INVALIDATE_TIMEOUT_MS` | `5000`                    | 调用失效端点的超时                                              |
+| `RENDER_BUDGET_MS`           | `800`                     | 整批渲染的时间预算（MediaWiki 侧总共只有 1 秒）                 |
+| `LOG_LEVEL`                  | `info`                    | `silent`/`error`/`warn`/`info`/`debug`/`trace`                  |
+| `RENDER_SERVICE_VERSION`     | 镜像构建时的 tag          | 版本守卫用；本地开发默认取 `package.json`                       |
+
+`WIKI_INVALIDATE_URL` 与 `WIKI_INVALIDATE_SECRET` 必须**同时**给或同时留空：
+只给一个会直接启动失败（`ConfigError`），并打印是哪一个漏了。
+两个都不给时服务照常渲染，只是版本变化不会通知 wiki——生产环境必须配。
+
+## Redis
+
+- 只需要单实例；只用到 `GET`/`SET EX`/`DEL`/`SCAN`，不用集群特性。
+- 数据量很小：每个"组件 × props × 语言"一条，30 天过期。
+- 连不上不影响渲染：启动时记 `error`、切到降级模式（不记 ETag），服务继续提供服务。
+  这种情况下的代价是"没法精确失效"，`all` 失效仍然有效。
+- key 都在 `REDIS_KEY_PREFIX` 下：`…:version` 与 `…:etag:*`，`SCAN` 只扫这两类。
+
+## 构建镜像
+
+构建上下文是**仓库根目录**（需要 pnpm workspace 的清单），`.dockerignore` 已排除无关内容：
+
+```sh
+docker build -f render-service/Dockerfile \
+  --build-arg VERSION=v1.2.3 \
+  -t ghcr.io/vocawiki/render-service:v1.2.3 .
+```
+
+Dockerfile 分四段：安装构建依赖 → Rolldown 打包 → 安装生产依赖 → 运行时镜像。
+运行时只含 `node_modules` 与 `dist/`，以 `node` 用户启动，并带 `HEALTHCHECK`（打 `/healthz`）。
+
+本地跑一遍：
+
+```sh
+docker run --rm -p 3000:3000 \
+  -e REDIS_URL=redis://host.docker.internal:6379 \
+  -e WIKI_INVALIDATE_URL=http://host.docker.internal:8080/rest.php/rawhtml-component/v0/invalidate \
+  -e WIKI_INVALIDATE_SECRET=s3cret \
+  -e LOG_LEVEL=debug \
+  ghcr.io/vocawiki/render-service:v1.2.3
+
+curl -s http://127.0.0.1:3000/healthz   # {"status":"ok"}
+docker logs -f <容器名>                  # info 在 stdout，错误在 stderr
+```
+
+## 发布流程
+
+`.github/workflows/render-service.yaml` 在推送 tag `render-service@X.Y.Z` 时触发：
+
+1. 跑测试与类型检查；
+2. 构建并推送 `ghcr.io/<owner>/render-service:vX.Y.Z`；
+3. 调部署服务器的 `POST /hooks/deploy`（见 [`webhook-api.md`](webhook-api.md)），
+   请求体 `{"tag":"vX.Y.Z"}`，Bearer 密钥来自仓库 secrets。
+
+发布步骤：
+
+```sh
+# 1. 改 package.json 的 version（仅作记录，镜像版本取自 tag）
+# 2. 打 tag 并推送
+git tag render-service@1.2.3
+git push origin render-service@1.2.3
+```
+
+需要的仓库 secrets：
+
+| Secret                         | 说明                                            |
+| ------------------------------ | ----------------------------------------------- |
+| `RENDER_SERVICE_DEPLOY_URL`    | 部署服务器地址，如 `https://deploy.example.com` |
+| `RENDER_SERVICE_DEPLOY_SECRET` | webhook 的 Bearer 密钥                          |
+
+镜像推送到 GHCR 用内置的 `GITHUB_TOKEN`（workflow 里已声明 `packages: write`），无需额外 secret。
+服务器侧拉取私有镜像时需要 `read:packages` 的凭据。
+
+**回滚**：重新调用一次 webhook，把 `tag` 换成上一个版本即可（部署是幂等的，`changed: false` 表示没变）：
+
+```sh
+curl -fsS -X POST "$DEPLOY_URL/hooks/deploy" \
+  -H "Authorization: Bearer $DEPLOY_SECRET" \
+  -H 'Content-Type: application/json' \
+  -d '{"tag":"v1.2.2"}'
+```
+
+回滚后版本号变小，启动时版本守卫会判定"版本不同"，于是通知 wiki 全量 `stale` 并清空 ETag——
+这是预期行为，页面会按需重新渲染。
+
+## MediaWiki 侧配置
+
+```php
+$wgRawHtmlComponentServiceUrl = 'http://render-service:3000/api/v0/render';
+$wgRawHtmlComponentInvalidateSecret = 's3cret';   // 与 WIKI_INVALIDATE_SECRET 一致
+// 需要额外请求头（例如内网鉴权）时：
+$wgRawHtmlComponentHeaders = [ 'Authorization' => 'Bearer …' ];
+// 超时预算（秒），服务侧 RENDER_BUDGET_MS 要比它小一点
+$wgRawHtmlComponentTimeout = 1;
+```
+
+要求：
+
+- 服务与 wiki 要能**双向**连通：wiki → 服务的 `/api/v0/render`，服务 → wiki 的失效端点。
+- 作业队列必须真的在跑（`$wgJobRunRate` 或 cron 的 `runJobs.php`），否则失效只是排队不生效。
+- 首次部署后先手动验证一次渲染，再验证一次失效（见下）。
+
+## 上线检查清单
+
+- [ ] `REDIS_URL` 指向的实例可用，`REDIS_KEY_PREFIX` 与同库其他服务不冲突
+- [ ] `WIKI_INVALIDATE_*` 已配置，且密钥与 wiki 一致
+- [ ] `RENDER_BUDGET_MS` 小于 wiki 的 `$wgRawHtmlComponentTimeout`（换算成毫秒）
+- [ ] `curl /healthz` 返回 `{"status":"ok"}`
+- [ ] 手工渲染一次：`curl -X POST …/api/v0/render` 返回 200、数组、`X-Component-Protocol-Version: 1.0`
+- [ ] 手工失效一次：用一个真实 ETag 调 wiki 的失效端点，返回 `queued > 0`
+- [ ] 日志两条流都能看到：`docker logs` 有 info，错误出现在 stderr
+- [ ] 镜像里有 `RENDER_SERVICE_VERSION`（`docker inspect` 或首行启动日志）
+- [ ] 版本变化后确认 wiki 上页面确实重渲染了（抽查一页）
+
+## 排障
+
+| 现象                                | 先看什么                                                                   |
+| ----------------------------------- | -------------------------------------------------------------------------- |
+| 页面显示"组件服务不可用"            | 服务日志是否有请求；网络是否通；协议版本头是否被中间层剥掉                 |
+| 页面上的组件一直不更新              | 失效是否成功（`WIKI_INVALIDATE_*`）；wiki 的作业队列有没有在跑             |
+| 启动日志出现"Redis不可用"           | `REDIS_URL`、网络、密码；此时渲染正常，但无法精确失效                      |
+| 启动日志出现"通知MediaWiki失效失败" | 服务 → wiki 的连通性、密钥、`$wgRawHtmlComponentInvalidateSecret` 是否配置 |
+| 组件耗时接近 `RENDER_BUDGET_MS`     | 组件内部慢（看 `metrics.timeCostMs` 与 NewPP 报告的差值），而不是网络      |

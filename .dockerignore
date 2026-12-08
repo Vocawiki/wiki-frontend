@@ -1,0 +1,18 @@
+# 渲染服务的构建上下文是仓库根目录，这里排除与镜像无关的内容
+.git
+.github
+.vscode
+**/node_modules
+**/dist
+**/out
+**/.turbo
+**/.cache
+temp
+docs
+assets
+examples
+wiki-contents
+dev-preview
+packages
+render-service/docs
+render-service/test

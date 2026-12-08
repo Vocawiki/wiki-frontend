@@ -1,0 +1,42 @@
+{
+	"name": "@vocawiki/render-service",
+	"version": "0.0.0",
+	"private": true,
+	"description": "MediaWiki的外部组件渲染服务",
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./src/index.ts"
+		}
+	},
+	"scripts": {
+		"build": "rolldown -c",
+		"checktype": "tsc --noEmit",
+		"dev": "tsx watch src/main.ts",
+		"start": "node dist/main.js",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"@elysia/cors": "2.0.0-rc.1",
+		"@elysia/eden": "2.0.0-rc.1",
+		"@elysia/node": "2.0.0-rc.2",
+		"@vocawiki/utils": "workspace:*",
+		"consola": "^3.4.2",
+		"elysia": "2.0.0-rc.7",
+		"ioredis": "^6.1.1",
+		"ohash": "^2.0.12",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@types/node": "catalog:",
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"@vocawiki/tsconfig": "catalog:",
+		"rolldown": "^1.4.0",
+		"tsx": "catalog:",
+		"type-fest": "catalog:",
+		"vitest": "^5.1.2"
+	}
+}

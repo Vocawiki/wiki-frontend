@@ -26,8 +26,6 @@ export default defineConfig({
 				'*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}',
 				'wiki-contents/{lib,scripts,tools}/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}',
 				'wiki-contents/src/**/(meta).ts',
-				'dev-preview/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}',
-				'packages/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}',
 			],
 			env: {
 				browser: true,

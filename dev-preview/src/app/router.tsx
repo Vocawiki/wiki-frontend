@@ -6,8 +6,10 @@ import type { IsEqual } from 'type-fest'
 import { ExternalLink } from '~/components/external-link'
 
 import { BackButton } from './back-button'
+import { ComponentPreview } from './component-preview'
+import { RENDER_SERVICE_URL } from './config'
 import { MainPage } from './main-page'
-import { pages, type PageToPreview } from './pages'
+import { pages, type TemplatePage } from './pages'
 import { SiteMain } from './site-main'
 
 export async function Router({ url }: { url: URL }) {
@@ -34,7 +36,15 @@ export async function Router({ url }: { url: URL }) {
 		)
 	}
 
-	const Component = await getComponent(pageInfo)
+	if (pageInfo.kind === 'component') {
+		return (
+			<SiteMain title={pageInfo.fullPageName} subtitle={<>渲染服务：{RENDER_SERVICE_URL}</>}>
+				<ComponentPreview name={pageInfo.name} />
+			</SiteMain>
+		)
+	}
+
+	const Component = await getTemplateComponent(pageInfo)
 	return (
 		<SiteMain title={pageInfo.fullPageName}>
 			<Component />
@@ -42,13 +52,11 @@ export async function Router({ url }: { url: URL }) {
 	)
 }
 
-async function getComponent(page: PageToPreview) {
-	type _Check = Expect<IsEqual<(typeof page)['namespace'], 'Template'>>
+async function getTemplateComponent(page: TemplatePage) {
+	type _Check = Expect<IsEqual<(typeof page)['kind'], 'template'>>
 
 	const folder = 'templates'
-	const module = (await import(
-		`../../../wiki-contents/src/${folder}/${page.pageName}/index.tsx`
-	)) as {
+	const module = (await import(`../../../wiki-contents/src/${folder}/${page.name}/index.tsx`)) as {
 		default: unknown
 	}
 	const moduleDefault = module.default

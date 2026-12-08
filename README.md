@@ -22,7 +22,7 @@
       > [理论上](https://code.visualstudio.com/docs/configure/settings#_multiple-language-specific-editor-settings)这里的语言键是可以合并的，比如`"[javascript][typescript]": { ... }`，但目前一合并就失效。
       >
       > 另外 microsoft/vscode#40233 什么时候好啊。
-3. 修改源代码。可用`pnpm run dev`实时预览对组件的开发（目前仅支持`wiki-contents/src/templates`目录内的）。
+3. 修改源代码。可用`pnpm run dev`实时预览模板与组件（目前支持`wiki-contents/src/templates`目录内的模板，以及[`render-service`](render-service)中注册的组件）。
 4. 执行提交前的任务，确保没有报错：
 
    ```sh
@@ -64,7 +64,8 @@
 本仓库是用[Turborepo](https://turborepo.com/)与pnpm workspace管理的monorepo。所有包都在`@vocawiki` scope下，且均为`private`，不发布到npm。
 
 - [`wiki-contents/`](wiki-contents)：要部署到Vocawiki站内的内容，及其构建、部署脚本。本仓库的主体。
-- [`dev-preview/`](dev-preview)：在本地预览`wiki-contents`中模板的界面，仅供开发使用。
+- [`render-service/`](render-service)：MediaWiki`<component>`标签的外部渲染服务（Node + Elysia + Redis）。
+- [`dev-preview/`](dev-preview)：在本地预览`wiki-contents`中的模板与`render-service`中的组件的界面，仅供开发使用。
 - [`packages/`](packages)：与Vocawiki无关、可被其他包复用的包：
   - [`@vocawiki/typing`](packages/typing)：类型层面的工具类型，无运行时产物；
   - [`@vocawiki/utils`](packages/utils)：通用工具函数；
