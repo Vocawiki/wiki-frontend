@@ -84,22 +84,6 @@ div#simpleSearch button#searchButton {
 	padding-right: 0.1em;
 }
 
-.block,
-.content-box {
-	width: 100%;
-}
-
-.content-box {
-	display: flex;
-}
-
-.parallel .content-box {
-	flex-direction: row;
-}
-
-.parallel .boite {
-	flex-grow: 1;
-}
 #siteSub {
 	display: inline;
 	font-size: 90%;
