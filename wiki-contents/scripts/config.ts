@@ -12,7 +12,7 @@ export const SOURCE_DIR_GADGETS = `${SOURCE_DIR}/gadgets`
 export const SOURCE_DIR_TEMPLATES = `${SOURCE_DIR}/templates`
 export const SOURCE_PATH_TAILWIND_THEME = `${SOURCE_DIR}/theme.css`
 
-export const OUTPUT_DIR = 'out'
+export const OUTPUT_DIR = 'dist'
 
 export const PAGES_DIR_IN_OUTPUT_DIR = 'pages'
 export const PAGES_DIR = `${OUTPUT_DIR}/${PAGES_DIR_IN_OUTPUT_DIR}`

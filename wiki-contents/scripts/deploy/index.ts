@@ -250,8 +250,8 @@ async function getBuiltPages(): Promise<Page[]> {
 		const contentWithSourceMapComment = await fs.readFile(entry.path, 'utf-8')
 		const content = contentWithSourceMapComment
 			.replace(/\n\/\/# sourceMappingURL=.+/u, '')
-			// 在 ResourceLoader 模块（构建到 out/pages，从 /load.php?... 请求）中，
-			// 导入位于 Worker（构建到 out/assets，从 /assets/... 请求）中的模块时，会出现：
+			// 在 ResourceLoader 模块（构建到 dist/pages，从 /load.php?... 请求）中，
+			// 导入位于 Worker（构建到 dist/assets，从 /assets/... 请求）中的模块时，会出现：
 			//   import("../assets/xxx.js")
 			// 需要将其改写成：
 			//   import("/assets/xxx.js")

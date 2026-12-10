@@ -32,7 +32,7 @@
    此命令实际一次性完成了三个任务：
    1. 格式化代码：`pnpm run format`。
    2. 检查代码问题：`pnpm run lint`（coding agent请使用`pnpm run lint --format=agent`）。在处理lint错误之前请务必阅读《[处理lint错误](docs/处理lint错误.md)》。lint已启用TypeScript类型检查，无需另外运行`tsc --noEmit`。
-   3. 构建：`pnpm run build`，构建产物可在`wiki-contents/out/`查看。
+   3. 构建：`pnpm run build`，构建产物可在`wiki-contents/dist/`查看。
 
    其中`lint`、`format`是对全仓库一次性执行的；`build`通过Turborepo按包调度（见[`turbo.json`](turbo.json)）。
 
@@ -83,7 +83,7 @@
 - [`scripts/`](wiki-contents/scripts)：开发、构建、部署过程中需要用到的脚本，它们被[`wiki-contents/package.json`](wiki-contents/package.json)的`scripts`字段使用；
 - [`tools/`](wiki-contents/tools)：包含了一些类型定义和统计函数，使`scripts/`能够获取一些位于`src/`中的信息。例如，`src/gadgets/<gadget名>/(meta).ts`导入了其中的模块，用于定义元数据，以供`scripts/build/`读取；
 - [`lib/`](wiki-contents/lib)：用于构建环境的可复用代码，不供其他包使用；
-- `out/`：输出目录，可于此处检查构建后的页面内容，见后续小节。
+- `dist/`：输出目录，可于此处检查构建后的页面内容，见后续小节。
 
 包之间通过包名`@vocawiki/*`相互引用；`wiki-contents`内部另外使用`~/*`（指向其`src/`）与`@/*`（指向其包根目录）别名。包内部不使用别名，只使用相对路径与包名，以免引用方需要复刻别名配置。
 
@@ -163,7 +163,7 @@ import * as Wiki from '~/components/wikitext'
 
 所有受支持的wikitext见[index.ts](wiki-contents/src/components/wikitext/index.ts)。
 
-### `out/`
+### `dist/`
 
 - `assets/`：要部署到Cloudflare Worker的静态资源（CSS、JS等），名称带hash，客户端缓存一年。通过`https://voca.wiki/assets/*`访问。
 - `pages/`：要部署到MediaWiki各个页面的文件，文件名格式为`转义后的标题（含命名空间）.txt`，转义规则见[`escapePageTitle`](wiki-contents/scripts/utils/page.ts)。
