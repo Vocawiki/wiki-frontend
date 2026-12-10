@@ -62,11 +62,16 @@ jobs:
         env:
           IMAGE: ${{ steps.image.outputs.image }}
           TAG: ${{ steps.version.outputs.tag }}
+          # 镜像的 source 标签指向本仓库，GHCR 据此把包链接到仓库，
+          # 包便继承仓库的访问权限，本仓库的 workflow 也自动获得该包权限。
+          # 必须在推送（发布）时带上，事后再在包设置页连接则不会继承权限。
+          SOURCE_URL: ${{ github.server_url }}/${{ github.repository }}
         run: |
           set -euo pipefail
           docker build \
             -f render-service/Dockerfile \
             --build-arg VERSION="$TAG" \
+            --label "org.opencontainers.image.source=$SOURCE_URL" \
             -t "$IMAGE:$TAG" \
             .
           docker push "$IMAGE:$TAG"
