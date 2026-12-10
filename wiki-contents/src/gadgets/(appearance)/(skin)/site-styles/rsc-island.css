@@ -1,0 +1,4 @@
+/** 容器不该产生盒模型，否则会打断外部页面的布局 */
+div[data-rsc-id] {
+	display: contents !important;
+}

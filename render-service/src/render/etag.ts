@@ -1,6 +1,11 @@
 import { hash } from 'ohash'
 
-import type { RenderOutput } from '../component/define'
+/** etag只关心三个片段的字符串内容，不关心它们是不是可信HTML */
+export interface RenderFragments {
+	readonly inPlace?: string
+	readonly head?: string
+	readonly body?: string
+}
 
 /**
  * props的object hash，用作Redis key的一部分。
@@ -17,13 +22,28 @@ export function hashProps(contentLanguage: string, props: Record<string, unknown
  * 渲染结果字符串：三个位置按固定顺序拼接。
  * 扩展会分别插入三个位置，任一处变化都应产生新etag。
  */
-export function renderFingerprint(output: RenderOutput): string {
-	return [output.inPlace ?? '', output.head ?? '', output.body ?? ''].join('\u0000')
+export function renderFingerprint(content: RenderFragments): string {
+	return [content.inPlace ?? '', content.head ?? '', content.body ?? ''].join('\u0000')
 }
 
 /** `{组件名}:sha256:{渲染结果的SHA-256，Base64URL}` */
-export function computeEtag(componentName: string, output: RenderOutput): string {
-	return `${componentName}:sha256:${hash(renderFingerprint(output))}`
+export function computeEtag(componentName: string, content: RenderFragments): string {
+	return `${componentName}:sha256:${hash(renderFingerprint(content))}`
+}
+
+/**
+ * 岛的id：由 `(组件名, 语言, props)` 决定，因此同一份输入总是同一个id。
+ *
+ * 必须稳定——页面（以及它的解析器缓存）里存着 `data-rsc-id` 与内联payload，
+ * 两者靠同一个id对上；如果每次渲染都换id，缓存下来的页面就注不了水。
+ * 长度为45，满足 `[a-zA-Z0-9_-]{1,64}`。
+ */
+export function computeIslandId(
+	componentName: string,
+	contentLanguage: string,
+	props: Record<string, unknown>,
+): string {
+	return `i-${hash({ componentName, contentLanguage, props })}`
 }
 
 export function buildEtagKey(keyPrefix: string, componentName: string, propsHash: string): string {

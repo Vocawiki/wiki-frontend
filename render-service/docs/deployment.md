@@ -6,7 +6,7 @@
 GitHub Actions（打 tag render-service@1.2.3）
         │  构建镜像、推送到 GHCR
         ▼
-   ghcr.io/<owner>/render-service:v1.2.3
+   ghcr.io/<owner>/render-service:1.2.3
         │  调用部署服务器的 webhook
         ▼
   部署服务器（拉镜像、重建容器）──▶ 容器:3000 ──▶ Redis
@@ -26,6 +26,7 @@ GitHub Actions（打 tag render-service@1.2.3）
 | `WIKI_INVALIDATE_SECRET`     | 无                        | 与 `$wgRawHtmlComponentInvalidateSecret` 一致                   |
 | `WIKI_INVALIDATE_TIMEOUT_MS` | `5000`                    | 调用失效端点的超时                                              |
 | `RENDER_BUDGET_MS`           | `800`                     | 整批渲染的时间预算（MediaWiki 侧总共只有 1 秒）                 |
+| `ASSETS_ORIGIN`              | 空（同源）                | 岛片段里脚本/样式的origin；跨源直连时填本服务对外地址           |
 | `LOG_LEVEL`                  | `info`                    | `silent`/`error`/`warn`/`info`/`debug`/`trace`                  |
 | `RENDER_SERVICE_VERSION`     | 镜像构建时的 tag          | 版本守卫用；本地开发默认取 `package.json`                       |
 
@@ -51,14 +52,16 @@ docker build -f render-service/Dockerfile \
   -t ghcr.io/vocawiki/render-service:v1.2.3 .
 ```
 
-Dockerfile 分四段：安装构建依赖 → Rolldown 打包 → 安装生产依赖 → 运行时镜像。
-运行时只含 `node_modules` 与 `dist/`，以 `node` 用户启动，并带 `HEALTHCHECK`（打 `/healthz`）。
+Dockerfile 分四段：安装构建依赖 → Vite 打包（rsc / ssr / client 三个环境）→ 安装生产依赖 → 运行时镜像。
+运行时只含 `node_modules` 与 `dist/`，`CMD` 是 `node dist/rsc/index.js`，以 `node` 用户启动，
+并带 `HEALTHCHECK`（打 `/healthz`）。`dist/client` 里的静态资源由服务自己按 `/assets/*` 提供。
 
-本地跑一遍：
+本地跑一遍（`ASSETS_ORIGIN` 要给浏览器能访问到的地址，否则岛里的 JS 加载不出来）：
 
 ```sh
 docker run --rm -p 3000:3000 \
   -e REDIS_URL=redis://host.docker.internal:6379 \
+  -e ASSETS_ORIGIN=http://127.0.0.1:3000 \
   -e WIKI_INVALIDATE_URL=http://host.docker.internal:8080/rest.php/rawhtml-component/v0/invalidate \
   -e WIKI_INVALIDATE_SECRET=s3cret \
   -e LOG_LEVEL=debug \
@@ -73,9 +76,9 @@ docker logs -f <容器名>                  # info 在 stdout，错误在 stderr
 `.github/workflows/render-service.yaml` 在推送 tag `render-service@X.Y.Z` 时触发：
 
 1. 跑测试与类型检查；
-2. 构建并推送 `ghcr.io/<owner>/render-service:vX.Y.Z`；
+2. 构建并推送 `ghcr.io/<owner>/render-service:X.Y.Z`；
 3. 调部署服务器的 `POST /hooks/deploy`（见 [`webhook-api.md`](webhook-api.md)），
-   请求体 `{"tag":"vX.Y.Z"}`，Bearer 密钥来自仓库 secrets。
+   请求体 `{"tag":"X.Y.Z"}`，Bearer 密钥来自仓库 secrets。
 
 发布步骤：
 
@@ -108,6 +111,19 @@ curl -fsS -X POST "$DEPLOY_URL/hooks/deploy" \
 回滚后版本号变小，启动时版本守卫会判定"版本不同"，于是通知 wiki 全量 `stale` 并清空 ETag——
 这是预期行为，页面会按需重新渲染。
 
+## 静态资源与跨源
+
+岛片段里的 `<script>`、`<link>` 指向本服务的 `dist/client`，响应带 `access-control-allow-origin: *`。
+
+两种接法：
+
+1. **同源反代**（推荐）：让 wiki 侧把 `/assets/*` 反代到本服务，`ASSETS_ORIGIN` 留空，片段里是相对路径；
+2. **跨源直连**：`ASSETS_ORIGIN=https://rsc.example.com`，片段里变成绝对地址。客户端 chunk 用
+   ES module 加载，跨源必须能通过 CORS（本服务已带 `ACAO: *`）。
+
+不要把 `ASSETS_ORIGIN` 配成只有容器内部能解析的地址（如 `http://render-service:3000`）：
+片段由**读者的浏览器**加载。
+
 ## MediaWiki 侧配置
 
 ```php
@@ -130,6 +146,7 @@ $wgRawHtmlComponentTimeout = 1;
 - [ ] `REDIS_URL` 指向的实例可用，`REDIS_KEY_PREFIX` 与同库其他服务不冲突
 - [ ] `WIKI_INVALIDATE_*` 已配置，且密钥与 wiki 一致
 - [ ] `RENDER_BUDGET_MS` 小于 wiki 的 `$wgRawHtmlComponentTimeout`（换算成毫秒）
+- [ ] `ASSETS_ORIGIN` 是**浏览器**能访问到的地址（跨源直连时），或已配好 `/assets/*` 反代
 - [ ] `curl /healthz` 返回 `{"status":"ok"}`
 - [ ] 手工渲染一次：`curl -X POST …/api/v0/render` 返回 200、数组、`X-Component-Protocol-Version: 1.0`
 - [ ] 手工失效一次：用一个真实 ETag 调 wiki 的失效端点，返回 `queued > 0`

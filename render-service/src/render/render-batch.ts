@@ -1,4 +1,4 @@
-import type { ComponentRegistry } from '../component/registry'
+import type { IslandCatalog, IslandRenderer } from '../islands/types'
 import type { Logger } from '../logging'
 import type { RenderRequest } from '../protocol/schemas'
 import type { ComponentResult } from '../protocol/types'
@@ -7,7 +7,8 @@ import { renderComponent } from './render-component'
 
 export interface RenderBatchOptions {
 	readonly request: RenderRequest
-	readonly registry: ComponentRegistry
+	readonly catalog: IslandCatalog
+	readonly renderIsland: IslandRenderer
 	readonly etagStore: EtagStore
 	/**
 	 * 整批共享的时间预算。
@@ -34,7 +35,8 @@ export async function renderBatch(options: RenderBatchOptions): Promise<Componen
 			renderComponent({
 				request: componentRequest,
 				contentLanguage: request.contentLanguage,
-				registry: options.registry,
+				catalog: options.catalog,
+				renderIsland: options.renderIsland,
 				etagStore: options.etagStore,
 				signal,
 				log,

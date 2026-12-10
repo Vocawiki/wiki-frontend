@@ -1,6 +1,16 @@
-import type { TrustedHtmlString } from '~/types'
+import type { TrustedHtmlString } from '../types'
 
-import type { ComponentAssociations } from '../component/define'
+/**
+ * 组件希望页面"关联"到的其他东西。
+ * 命名空间是固定的：`categories` 的值永远被当作 `Category:` 后面的那一段，
+ * `usedFiles` 的值永远被当作 `File:` 后面的那一段，不要自己加前缀。
+ */
+export interface ComponentAssociations {
+	readonly linkedPages?: readonly string[]
+	readonly externalLinks?: readonly string[]
+	readonly categories?: readonly string[]
+	readonly usedFiles?: readonly string[]
+}
 
 /** 组件输出的三个插入位置，缺省或空字符串表示该位置不插入任何东西 */
 export interface ComponentContent {

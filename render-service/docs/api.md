@@ -4,12 +4,13 @@
 协议的权威说明见 [`specification.md`](specification.md)；本文只说**这个服务**提供什么、
 怎么调用、出错时看到什么。
 
-服务默认监听 `:3000`，对外只有两个端点。
+服务默认监听 `:3000`，对外有三个端点。
 
-| 方法 | 路径             | 鉴权 | 用途                 |
-| ---- | ---------------- | ---- | -------------------- |
-| POST | `/api/v0/render` | 无   | 渲染一页上的所有组件 |
-| GET  | `/healthz`       | 无   | 存活探针             |
+| 方法 | 路径                 | 鉴权 | 用途                   |
+| ---- | -------------------- | ---- | ---------------------- |
+| POST | `/api/v0/render`     | 无   | 渲染一页上的所有组件   |
+| GET  | `/api/v0/components` | 无   | 组件清单（名字与说明） |
+| GET  | `/healthz`           | 无   | 存活探针               |
 
 > 失效是反方向的：服务调用 **MediaWiki** 的失效端点，不是本服务的接口，见文末。
 
@@ -84,6 +85,22 @@
 **组件失败不会让整批失败**：未知组件、props 不合规、渲染抛错、超时，都变成一个
 `success: false` 的元素。只有请求本身不合法（协议版本、JSON、结构）才返回非 200。
 
+### 三段里到底是什么
+
+`content` 的三段是 RSC 岛的输出，调用方只管按位置插入，不需要理解内容：
+
+| 位置      | 内容                                                                                             |
+| --------- | ------------------------------------------------------------------------------------------------ |
+| `head`    | `<style>`（容器 `display:contents` 重置）+ `modulepreload` + 客户端入口 `<script type="module">` |
+| `inPlace` | `<div data-rsc-id="i-…">` 包着的**完整 SSR HTML**，注水前就能看能搜                              |
+| `body`    | 一段内联 `<script>`，把 Flight payload 推给 `globalThis.__RSC_ISLANDS__`                         |
+
+- 同一页多个组件会各带一份 `head`：脚本按 URL 去重、样式按 href 去重，重复插入是安全的；
+- `head` 里的脚本/样式地址可能是**绝对地址**（本服务配了 `ASSETS_ORIGIN` 时），
+  它们指向本服务上的 `dist/client`，带 `access-control-allow-origin: *`；
+- `body` 里的脚本必须在客户端入口执行**之前**出现（它就是普通的同步脚本，插在 `</body>` 前正好）；
+- 注水成功后容器会多出 `data-rsc-hydrated` 属性，可以用 CSS 做"可交互后才能点"这类处理。
+
 ### 非 200 的情况
 
 | 状态码 | 场景                                                 | 响应体                           |
@@ -119,6 +136,14 @@ curl -i -X POST http://127.0.0.1:3000/api/v0/render \
   -H 'X-Component-Protocol-Version: 1.0' \
   -d '{"contentLanguage":"zh-hans","components":[{"id":"c1","use":"ExampleCard","props":{}}]}'
 ```
+
+### GET /api/v0/components
+
+```json
+{ "components": [{ "name": "ExampleCard", "description": "示例卡片" }] }
+```
+
+排错用：确认组件名有没有写错、服务里到底装了哪些组件。
 
 `/healthz`：
 

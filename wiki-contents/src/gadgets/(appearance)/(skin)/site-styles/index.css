@@ -22,6 +22,7 @@
 }
 
 @import "./typography.css";
+@import "./rsc-island.css";
 @import "./mediawiki/change-list.css";
 @import "./heimu.css";
 @import "./tabs.css";

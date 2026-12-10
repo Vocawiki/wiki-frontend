@@ -1,4 +1,4 @@
-import { components } from '@vocawiki/render-service'
+import { islandCatalog } from '@vocawiki/render-service'
 import { globby } from 'globby'
 
 interface PageBase {
@@ -34,7 +34,7 @@ const templatePages: TemplatePage[] = templateEntries.map((entry) => ({
 	name: entry.name,
 }))
 
-const componentPages: ComponentPage[] = components.map((component) => ({
+const componentPages: ComponentPage[] = islandCatalog.list().map((component) => ({
 	fullPageName: `${COMPONENT_PAGE_PREFIX}${component.name}`,
 	kind: 'component',
 	name: component.name,

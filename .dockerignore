@@ -13,6 +13,7 @@ assets
 examples
 wiki-contents
 dev-preview
-packages
 render-service/docs
 render-service/test
+# 子模块是第三方词库，渲染服务用不到
+packages/sensitive-filter/konsheng-sensitive-lexicon

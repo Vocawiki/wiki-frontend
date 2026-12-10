@@ -3,12 +3,13 @@
 	"compilerOptions": {
 		"target": "esnext",
 		"module": "esnext",
-		"lib": ["ESNext"],
-		"types": ["node"],
+		"lib": ["ESNext", "DOM"],
+		"types": ["node", "vite/client"],
 		"resolveJsonModule": true,
 		"paths": {
 			"~/*": ["./src/*"],
 			"@/*": ["./"]
 		}
-	}
+	},
+	"include": ["src", "test", "*.ts"]
 }

@@ -14,22 +14,27 @@ WORKDIR /app
 FROM build-base AS deps-build
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
 COPY render-service/package.json render-service/package.json
+# 渲染服务用到 @vocawiki/utils（workspace依赖），安装时要能解析到
+COPY packages/utils/package.json packages/utils/package.json
 RUN pnpm install --frozen-lockfile --filter @vocawiki/render-service...
 
 # ---------------------------------------------------------------------------
-# 构建：Rolldown打包，输出到 render-service/dist
+# 构建：Vite打包（rsc / ssr / client 三个环境），输出到 render-service/dist
 # ---------------------------------------------------------------------------
 FROM deps-build AS build
-COPY render-service/tsconfig.json render-service/rolldown.config.ts render-service/
+COPY render-service/tsconfig.json render-service/vite.config.ts render-service/
 COPY render-service/src render-service/src
+COPY packages/utils packages/utils
+
 RUN pnpm --filter @vocawiki/render-service build
 
 # ---------------------------------------------------------------------------
-# 生产依赖：只要 dependencies，不含 rolldown/vitest 等
+# 生产依赖：只要 dependencies，不含 vite/vitest 等
 # ---------------------------------------------------------------------------
 FROM build-base AS deps-production
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
 COPY render-service/package.json render-service/package.json
+COPY packages/utils/package.json packages/utils/package.json
 RUN pnpm install --frozen-lockfile --prod --filter @vocawiki/render-service...
 
 # ---------------------------------------------------------------------------
@@ -59,4 +64,4 @@ WORKDIR /app/render-service
 HEALTHCHECK --interval=30s --timeout=3s --start-period=15s --retries=3 \
 	CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 
-CMD ["node", "dist/main.js"]
+CMD ["node", "dist/rsc/index.js"]

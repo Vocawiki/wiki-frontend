@@ -1,13 +1,17 @@
 import * as z from 'zod'
 
-import {
-	defineComponent,
-	type ComponentDefinition,
-	type RenderContext,
-	type RenderOutput,
-} from '../src/component/define'
+import { createIslandCatalog } from '../src/islands/catalog'
+import type {
+	IslandCatalog,
+	IslandCatalogEntry,
+	IslandRenderOptions,
+	IslandRenderResult,
+	IslandRenderer,
+	IslandReport,
+} from '../src/islands/types'
 import { createLogger } from '../src/logging'
 import type { EtagStore } from '../src/store/etag-store'
+import type { TrustedHtmlString } from '../src/types'
 
 export const silentLog = createLogger({ level: -999 })
 
@@ -100,21 +104,85 @@ export function createFakeEtagStore(initial: { version?: string | null } = {}): 
 	return store
 }
 
-/** 默认的props schema：title必填，count有默认值，用于验证解析后的props会进入渲染上下文 */
+function asText(value: unknown): string {
+	if (typeof value === 'string' || typeof value === 'number') return String(value)
+
+	return ''
+}
+
+/** 测试用的props：title必填，count有默认值，用来验证"解析后的props会交给渲染器" */
 const testPropsSchema = z.object({
 	title: z.string().min(1),
 	count: z.number().int().default(0),
 })
 
-export type TestProps = z.output<typeof testPropsSchema>
+export function createTestCatalog(
+	entries: readonly {
+		name: string
+		description?: string
+		props?: z.ZodObject<z.ZodRawShape>
+	}[] = [{ name: 'TestCard' }],
+): IslandCatalog {
+	return createIslandCatalog(
+		entries.map((entry): IslandCatalogEntry => ({
+			name: entry.name,
+			description: entry.description,
+			props: entry.props ?? testPropsSchema,
+		})),
+	)
+}
 
-export function createSchemaComponent(
-	name: string,
-	render: (context: RenderContext<TestProps>) => RenderOutput | Promise<RenderOutput>,
-): ComponentDefinition<typeof testPropsSchema.shape> {
-	return defineComponent({
-		name,
-		props: testPropsSchema,
-		render,
+export function createEmptyReport(): IslandReport {
+	return {
+		associations: { linkedPages: [], externalLinks: [], categories: [], usedFiles: [] },
+	}
+}
+
+interface FakeIslandRendererState {
+	readonly calls: IslandRenderOptions[]
+	/** 置为Error时，渲染会失败 */
+	failure: Error | undefined
+	/** 置为true时，渲染永不结束（用于测超时） */
+	hang: boolean
+}
+
+export type FakeIslandRenderer = IslandRenderer & FakeIslandRendererState
+
+/**
+ * 假的岛渲染器：不碰React，只按调用次数产出可辨识的片段。
+ * 片段里带上id与props，便于断言"渲染器收到了什么"。
+ */
+export function createFakeIslandRenderer(
+	build: (options: IslandRenderOptions) => Partial<IslandRenderResult> = () => ({}),
+): FakeIslandRenderer {
+	const calls: IslandRenderOptions[] = []
+
+	const renderer = ((options: IslandRenderOptions) => {
+		calls.push(options)
+
+		if (renderer.hang) {
+			return new Promise<IslandRenderResult>(() => {
+				// 永不resolve，用来触发截止时间
+			})
+		}
+
+		if (renderer.failure) return Promise.reject(renderer.failure)
+
+		const overrides = build(options)
+
+		return Promise.resolve<IslandRenderResult>({
+			id: options.id,
+			head: `<style>/* ${options.id} */</style>` as TrustedHtmlString,
+			html: `<p>${asText(options.props.title)}/${asText(options.props.count)}</p>` as TrustedHtmlString,
+			bodyEnd: `<script>/* ${options.id} */</script>` as TrustedHtmlString,
+			report: createEmptyReport(),
+			...overrides,
+		})
+	}) as FakeIslandRenderer
+
+	return Object.assign(renderer, {
+		calls,
+		failure: undefined as Error | undefined,
+		hang: false,
 	})
 }

@@ -6,6 +6,7 @@ import {
 	buildEtagKey,
 	buildVersionKey,
 	computeEtag,
+	computeIslandId,
 	hashProps,
 	renderFingerprint,
 } from '../src/render/etag'
@@ -64,6 +65,23 @@ describe('hashProps', () => {
 
 	it('props不同则哈希不同', () => {
 		expect(hashProps('zh-hans', { a: 1 })).not.toBe(hashProps('zh-hans', { a: 2 }))
+	})
+})
+
+describe('computeIslandId', () => {
+	it('形如 i-{43字符Base64URL}，满足data-rsc-id的字符集', () => {
+		const id = computeIslandId('ExampleCard', 'zh-hans', { title: 'hi' })
+
+		expect(id).toMatch(/^i-[\w-]{43}$/u)
+	})
+
+	it('同一份输入稳定；组件名、语言、props任一变化都会变', () => {
+		const base = computeIslandId('Card', 'zh-hans', { a: 1 })
+
+		expect(computeIslandId('Card', 'zh-hans', { a: 1 })).toBe(base)
+		expect(computeIslandId('Other', 'zh-hans', { a: 1 })).not.toBe(base)
+		expect(computeIslandId('Card', 'zh-tw', { a: 1 })).not.toBe(base)
+		expect(computeIslandId('Card', 'zh-hans', { a: 2 })).not.toBe(base)
 	})
 })
 

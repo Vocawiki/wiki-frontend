@@ -1,12 +1,12 @@
-import type { RegisteredComponent, RenderOutput } from '../component/define'
-import { escapeHtml } from '../component/html'
-import type { ComponentRegistry } from '../component/registry'
+import { escapeHtml as escapeHtmlString } from '@vocawiki/utils/html'
+
+import type { IslandCatalog, IslandRenderer, IslandReport } from '../islands/types'
 import type { Logger } from '../logging'
 import type { ComponentRequest } from '../protocol/schemas'
-import type { ComponentContent, ComponentResult } from '../protocol/types'
+import type { ComponentAssociations, ComponentContent, ComponentResult } from '../protocol/types'
 import type { EtagStore } from '../store/etag-store'
 import type { TrustedHtmlString } from '../types'
-import { computeEtag, hashProps } from './etag'
+import { computeEtag, computeIslandId, hashProps } from './etag'
 
 /** 提示与错误信息都很容易变长，截断以免塞爆页面 */
 const MAX_MESSAGE_LENGTH = 500
@@ -27,36 +27,28 @@ function timeCostSince(startedAt: number): number {
 	return Math.max(0, Math.round(performance.now() - startedAt))
 }
 
-function pickContent(output: RenderOutput): ComponentContent {
-	const content: ComponentContent = {}
-
-	if (output.inPlace !== undefined) content.inPlace = output.inPlace
-	if (output.head !== undefined) content.head = output.head
-	if (output.body !== undefined) content.body = output.body
-
-	return content
+/** 只有真正声明了内容的关联才放进响应，省得给每个组件都附四个空数组 */
+type MutableAssociations = {
+	-readonly [Key in keyof ComponentAssociations]?: readonly string[]
 }
 
-/**
- * 组件可能返回不合规的东西（尤其是JS写的组件），类型检查在运行时是无效的，
- * 这里兜底，否则一个 `undefined` 会让整批结果结构不合规、整个页面失败。
- */
-function assertOutput(output: unknown): asserts output is RenderOutput {
-	if (typeof output !== 'object' || output === null) {
-		throw new TypeError('组件没有返回对象')
+function pickAssociations(report: IslandReport): ComponentAssociations | undefined {
+	const associations: MutableAssociations = {}
+	let hasAny = false
+
+	for (const key of ['linkedPages', 'externalLinks', 'categories', 'usedFiles'] as const) {
+		const values = report.associations[key]
+		if (values.length === 0) continue
+		associations[key] = values
+		hasAny = true
 	}
 
-	for (const key of ['inPlace', 'head', 'body', 'warning'] as const) {
-		const value = (output as Record<string, unknown>)[key]
-		if (value !== undefined && typeof value !== 'string') {
-			throw new TypeError(`组件的 ${key} 不是字符串`)
-		}
-	}
+	return hasAny ? associations : undefined
 }
 
 /** 失败时也要有content：读者看到的是这一段 */
 function failureContent(componentName: string): TrustedHtmlString {
-	return `<strong class="error">组件“${escapeHtml(componentName)}”暂时不可用</strong>` as TrustedHtmlString
+	return `<strong class="error">组件“${escapeHtmlString(componentName)}”暂时不可用</strong>` as TrustedHtmlString
 }
 
 function buildFailure(
@@ -65,13 +57,13 @@ function buildFailure(
 	message: string,
 	startedAt: number,
 ): ComponentResult {
-	const inPlace = failureContent(request.use)
+	const content: ComponentContent = { inPlace: failureContent(request.use) }
 
 	return {
 		id: request.id,
-		etag: computeEtag(etagName, { inPlace }),
+		etag: computeEtag(etagName, content),
 		success: false,
-		content: { inPlace },
+		content,
 		warning: truncate(message),
 		metrics: { timeCostMs: timeCostSince(startedAt) },
 	}
@@ -108,7 +100,8 @@ function withDeadline<T>(task: Promise<T>, signal: AbortSignal): Promise<T> {
 export interface RenderComponentOptions {
 	readonly request: ComponentRequest
 	readonly contentLanguage: string
-	readonly registry: ComponentRegistry
+	readonly catalog: IslandCatalog
+	readonly renderIsland: IslandRenderer
 	readonly etagStore: EtagStore
 	/** 批次共享的截止信号 */
 	readonly signal: AbortSignal
@@ -117,17 +110,17 @@ export interface RenderComponentOptions {
 
 async function storeEtag(
 	options: RenderComponentOptions,
-	definition: RegisteredComponent,
+	componentName: string,
 	props: Record<string, unknown>,
 	etag: string,
 ): Promise<void> {
 	const propsHash = hashProps(options.contentLanguage, props)
 
 	try {
-		await options.etagStore.setEtag(definition.name, propsHash, etag)
+		await options.etagStore.setEtag(componentName, propsHash, etag)
 	} catch (error) {
 		// 记不住etag不影响本次渲染，但之后就没法精确失效这一份结果了
-		options.log.error(`组件“${definition.name}”的etag写入Redis失败`, error)
+		options.log.error(`组件“${componentName}”的etag写入Redis失败`, error)
 	}
 }
 
@@ -137,68 +130,73 @@ async function storeEtag(
  */
 export async function renderComponent(options: RenderComponentOptions): Promise<ComponentResult> {
 	const startedAt = performance.now()
-	const { request, registry, log } = options
+	const { request, catalog, log } = options
 
-	const definition = registry.get(request.use)
-	if (!definition) {
+	const entry = catalog.get(request.use)
+	if (!entry) {
 		log.warn(`未知组件：${request.use}`)
 
 		return buildFailure(request, 'unknown', `未知组件“${request.use}”`, startedAt)
 	}
 
-	const parsed = definition.props.safeParse(request.props)
+	// props来自wiki编辑者，先过schema：不合规的字段丢弃、类型不对就整份拒绝
+	const parsed = entry.props.safeParse(request.props)
 	if (!parsed.success) {
 		const issues = parsed.error.issues
 			.map((issue) => `${issue.path.join('.') || '(根)'}: ${issue.message}`)
 			.join('；')
-		log.warn(`组件“${definition.name}”的props不合法`, issues)
+		log.warn(`组件“${entry.name}”的props不合法`, issues)
 
-		return buildFailure(request, definition.name, `props不合法：${issues}`, startedAt)
+		return buildFailure(request, entry.name, `props不合法：${issues}`, startedAt)
 	}
 
-	const componentLog = log.withTag(definition.name)
+	const componentLog = log.withTag(entry.name)
+	const islandId = computeIslandId(entry.name, options.contentLanguage, parsed.data)
 
-	let output: RenderOutput
+	let island
 	try {
-		const rendered = await withDeadline(
-			Promise.resolve(
-				definition.render({
-					props: parsed.data,
-					contentLanguage: options.contentLanguage,
-					signal: options.signal,
-					log: componentLog,
-				}),
-			),
+		island = await withDeadline(
+			options.renderIsland({
+				component: entry.name,
+				props: parsed.data,
+				contentLanguage: options.contentLanguage,
+				id: islandId,
+			}),
 			options.signal,
 		)
-		assertOutput(rendered)
-		output = rendered
 	} catch (error) {
-		// 截止信号触发时组件往往抛出的是DOMException，换成对编辑者更有意义的说法
+		// 截止信号触发时，React往往抛出的是DOMException，换成对编辑者更有意义的说法
 		if (options.signal.aborted) {
 			componentLog.error('渲染超时，已放弃')
 
-			return buildFailure(request, definition.name, '渲染超时', startedAt)
+			return buildFailure(request, entry.name, '渲染超时', startedAt)
 		}
 
 		const message = error instanceof Error ? error.message : String(error)
 		componentLog.error('渲染失败', error)
 
-		return buildFailure(request, definition.name, `渲染失败：${message}`, startedAt)
+		return buildFailure(request, entry.name, `渲染失败：${message}`, startedAt)
 	}
 
-	const etag = computeEtag(definition.name, output)
-	await storeEtag(options, definition, parsed.data, etag)
+	const content: ComponentContent = {
+		inPlace: island.html,
+		head: island.head,
+		body: island.bodyEnd,
+	}
+	const etag = computeEtag(entry.name, content)
+	await storeEtag(options, entry.name, parsed.data, etag)
 
-	componentLog.debug(`渲染完成，etag=${etag}，耗时${timeCostSince(startedAt)}ms`)
+	componentLog.debug(`渲染完成，etag=${etag}，岛id=${islandId}，耗时${timeCostSince(startedAt)}ms`)
+
+	const associations = pickAssociations(island.report)
 
 	return {
 		id: request.id,
 		etag,
 		success: true,
-		content: pickContent(output),
-		...(output.warning ? { warning: output.warning } : {}),
-		...(output.associations ? { associations: output.associations } : {}),
+		content,
+		...(island.report.warning ? { warning: island.report.warning } : {}),
+		...(associations ? { associations } : {}),
 		metrics: { timeCostMs: timeCostSince(startedAt) },
 	}
 }

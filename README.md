@@ -64,7 +64,7 @@
 本仓库是用[Turborepo](https://turborepo.com/)与pnpm workspace管理的monorepo。所有包都在`@vocawiki` scope下，且均为`private`，不发布到npm。
 
 - [`wiki-contents/`](wiki-contents)：要部署到Vocawiki站内的内容，及其构建、部署脚本。本仓库的主体。
-- [`render-service/`](render-service)：MediaWiki`<component>`标签的外部渲染服务（Node + Elysia + Redis）。
+- [`render-service/`](render-service)：MediaWiki`<component>`标签的外部渲染服务（Vite + React Server Components 的“岛”模式 + Elysia + Redis）。
 - [`dev-preview/`](dev-preview)：在本地预览`wiki-contents`中的模板与`render-service`中的组件的界面，仅供开发使用。
 - [`packages/`](packages)：与Vocawiki无关、可被其他包复用的包：
   - [`@vocawiki/typing`](packages/typing)：类型层面的工具类型，无运行时产物；

@@ -1,17 +1,20 @@
 import { describe, expect, it } from 'vitest'
 
 import { createApp } from '../src/app'
-import { createComponentRegistry } from '../src/component/registry'
 import { loadConfig } from '../src/config'
-import { createSchemaComponent, createFakeEtagStore, silentLog } from './helpers'
+import {
+	createFakeEtagStore,
+	createFakeIslandRenderer,
+	createTestCatalog,
+	silentLog,
+} from './helpers'
 
 function createTestApp() {
 	const store = createFakeEtagStore()
 	const app = createApp({
 		config: { ...loadConfig({}), renderBudgetMs: 500 },
-		registry: createComponentRegistry([
-			createSchemaComponent('TestCard', ({ props }) => ({ inPlace: `<p>${props.title}</p>` })),
-		]),
+		catalog: createTestCatalog(),
+		renderIsland: createFakeIslandRenderer(),
 		etagStore: store,
 		log: silentLog,
 	})
@@ -52,6 +55,18 @@ describe('POST /api/v0/render', () => {
 		expect(body[0]?.etag).toMatch(/^TestCard:sha256:/u)
 	})
 
+	it('三个位置对应岛的 head/html/bodyEnd', async () => {
+		const { app } = createTestApp()
+		const response = await app.fetch(renderRequest(oneComponent))
+		const [first] = (await response.json()) as {
+			content: { inPlace?: string; head?: string; body?: string }
+		}[]
+
+		expect(first?.content.inPlace).toContain('<p>hello/0</p>')
+		expect(first?.content.head).toContain('<style>')
+		expect(first?.content.body).toContain('<script>')
+	})
+
 	it('一次多个组件，结果按id对回', async () => {
 		const { app } = createTestApp()
 		const response = await app.fetch(
@@ -75,7 +90,9 @@ describe('POST /api/v0/render', () => {
 		expect(body.map((item) => item.id)).toEqual(['c1', 'c2', 'c3'])
 		expect(body[2]?.success).toBe(false)
 	})
+})
 
+describe('POST /api/v0/render：协议版本', () => {
 	it('缺少协议版本头时返回400', async () => {
 		const { app } = createTestApp()
 		const response = await app.fetch(
@@ -155,6 +172,18 @@ describe('GET /healthz', () => {
 
 		expect(response.status).toBe(200)
 		expect(await response.json()).toEqual({ status: 'ok' })
+	})
+})
+
+describe('GET /api/v0/components', () => {
+	it('列出组件名与说明', async () => {
+		const { app } = createTestApp()
+		const response = await app.fetch(new Request('http://localhost/api/v0/components'))
+
+		expect(response.status).toBe(200)
+		expect(await response.json()).toEqual({
+			components: [{ name: 'TestCard', description: undefined }],
+		})
 	})
 })
 

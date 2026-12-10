@@ -24,6 +24,8 @@ const environmentSchema = z.object({
 	 * 所有组件共享这个预算，而不是每个组件各1秒。
 	 */
 	RENDER_BUDGET_MS: z.coerce.number().int().min(50).max(1000).default(800),
+	/** 岛片段里资源地址的origin；留空表示与页面同源（由反代提供 `/_assets`） */
+	ASSETS_ORIGIN: optionalString,
 	LOG_LEVEL: z
 		.enum(['silent', 'error', 'warn', 'info', 'debug', 'trace'] satisfies LogLevelName[])
 		.default('info'),
@@ -44,6 +46,8 @@ export interface Config {
 	/** 未配置时启动不了失效通知，服务仍可运行，只是无法让wiki刷新页面 */
 	readonly wikiInvalidate: WikiInvalidateConfig | null
 	readonly renderBudgetMs: number
+	/** 岛片段里资源地址的origin，空字符串表示同源 */
+	readonly assetsOrigin: string
 	readonly logLevel: LogLevelName
 }
 
@@ -103,6 +107,7 @@ export function loadConfig(environment: NodeJS.ProcessEnv = process.env): Config
 					}
 				: null,
 		renderBudgetMs: env.RENDER_BUDGET_MS,
+		assetsOrigin: env.ASSETS_ORIGIN ?? '',
 		logLevel: env.LOG_LEVEL,
 	}
 }
@@ -116,6 +121,7 @@ export function describeConfig(config: Config): Record<string, unknown> {
 		redisKeyPrefix: config.redisKeyPrefix,
 		redisEtagTtlSeconds: config.redisEtagTtlSeconds,
 		renderBudgetMs: config.renderBudgetMs,
+		assetsOrigin: config.assetsOrigin || '(同源)',
 		logLevel: config.logLevel,
 		wikiInvalidate: config.wikiInvalidate
 			? { url: config.wikiInvalidate.url, secretLength: config.wikiInvalidate.secret.length }

@@ -22,6 +22,14 @@ export default defineConfig({
 	} satisfies KnownRuleMap,
 	overrides: [
 		{
+			// 测试里的假实现常常只是为了满足"返回Promise"的接口，没有真正的异步操作
+			files: ['render-service/test/**/*.ts'],
+			rules: {
+				'require-await': 'off',
+				'typescript/require-await': 'off',
+			},
+		},
+		{
 			files: [
 				'*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}',
 				'wiki-contents/{lib,scripts,tools}/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}',

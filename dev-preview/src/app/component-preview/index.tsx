@@ -2,10 +2,10 @@
 
 import { ZodProvider } from '@autoform/zod'
 import {
-	components,
 	createRenderClient,
+	islandCatalog,
 	type ComponentResult,
-	type RegisteredComponent,
+	type IslandCatalogEntry,
 } from '@vocawiki/render-service'
 import { cn } from 'cn'
 import { useState } from 'react'
@@ -13,11 +13,12 @@ import { useState } from 'react'
 import { AutoForm } from '../../components/autoform'
 import { Caption } from '../../components/caption'
 import { RENDER_SERVICE_URL } from '../config'
+import { IslandAssets } from './island-assets'
 import { JsonPropsField } from './json-props-field'
 import { LanguageField } from './language-field'
 
 export function ComponentPreview({ name }: { name: string }) {
-	const definition = components.find((component) => component.name === name)
+	const definition = islandCatalog.get(name)
 
 	if (!definition) {
 		return <p>渲染服务没有注册组件“{name}”。</p>
@@ -26,7 +27,7 @@ export function ComponentPreview({ name }: { name: string }) {
 	return <PreviewPanel definition={definition} />
 }
 
-function PreviewPanel({ definition }: { definition: RegisteredComponent }) {
+function PreviewPanel({ definition }: { definition: IslandCatalogEntry }) {
 	// 客户端由渲染服务包创建：Elysia的类型副本跨包不兼容，类型必须在它那边实例化
 	const client = createRenderClient(RENDER_SERVICE_URL)
 	// 表单控件只能给字符串，所以先把数字、日期换成coerce版本
@@ -172,11 +173,8 @@ function RenderResult({ result }: { result: ComponentResult }) {
 				</details>
 			)}
 
-			{/* 把head/body也插进DOM，样式与脚本的效果才和站内一致 */}
-			<div
-				hidden
-				dangerouslySetInnerHTML={{ __html: `${content.head ?? ''}${content.body ?? ''}` }}
-			/>
+			{/* 真正插入head/body：脚本要执行才能注水，所以走DOM API而不是innerHTML */}
+			<IslandAssets head={content.head} body={content.body} />
 
 			{result.associations ? (
 				<details className="af-output">
