@@ -69,11 +69,12 @@ pre, code, tt, kbd, samp, .mw-code,
 	border-bottom-width: 2px;
 }
 
+body:not(.skin--responsive) .mobileonly,
 body.main-lg .mobileonly {
-	display: none !important;
+    display: none !important;
 }
-body:not(.main-lg) .nomobile {
-	display: none !important;
+body.skin--responsive:not(.main-lg) .nomobile {
+    display: none !important;
 }
 
 /* header logo */
