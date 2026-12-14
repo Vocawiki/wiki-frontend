@@ -111,3 +111,10 @@ body.page-Main_Page.action-view #siteSub {
 .cdx-card__text__description {
 	@apply line-clamp-1;
 }
+
+/* 修复窄屏Navbox布局 */
+@media (max-width: 639px) {
+    .mw-parser-output .navbox {
+        display: table;
+    }
+}
