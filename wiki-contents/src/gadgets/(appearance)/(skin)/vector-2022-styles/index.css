@@ -70,10 +70,10 @@ pre, code, tt, kbd, samp, .mw-code,
 }
 
 body:not(.skin--responsive) .mobileonly,
-body.main-lg .mobileonly {
+body.main-sm .mobileonly {
     display: none !important;
 }
-body.skin--responsive:not(.main-lg) .nomobile {
+body.skin--responsive:not(.main-sm) .nomobile {
     display: none !important;
 }
 
