@@ -69,7 +69,10 @@ pre, code, tt, kbd, samp, .mw-code,
 	border-bottom-width: 2px;
 }
 
-.mobileonly {
+body.main-lg .mobileonly {
+	display: none !important;
+}
+body:not(.main-lg) .nomobile {
 	display: none !important;
 }
 
