@@ -112,6 +112,21 @@ export type PageAction =
 	| 'credits'
 	| 'info'
 	| 'revisiondelete'
+/**
+ * 支持的内容模型
+ */
+export type ContentModel =
+	| 'Scribunto'
+	| 'bodyhtml'
+	| 'css'
+	| 'headhtml'
+	| 'html'
+	| 'javascript'
+	| 'json'
+	| 'sanitized-css'
+	| 'text'
+	| 'vue'
+	| 'wikitext'
 
 export type Skin = 'citizen' | 'vector' | 'vector-2022'
 
@@ -269,7 +284,7 @@ export interface GadgetMeta {
 		 * 仅在具有指定内容模型的页面上可用
 		 * @example ['wikitext']
 		 */
-		contentModels?: NonEmptyTuple<PageAction>
+		contentModels?: NonEmptyTuple<ContentModel>
 		/**
 		 * 为小工具设置 ResourceLoader 目标
 		 * @deprecated 已在 1.42 移除。不要使用`targets`，而是在绝对必要时使用{@linkcode availableFor['skins']}

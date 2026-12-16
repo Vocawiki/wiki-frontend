@@ -69,8 +69,12 @@ pre, code, tt, kbd, samp, .mw-code,
 	border-bottom-width: 2px;
 }
 
-.mobileonly {
-	display: none !important;
+body:not(.skin--responsive) .mobileonly,
+body.main-sm .mobileonly {
+    display: none !important;
+}
+body.skin--responsive:not(.main-sm) .nomobile {
+    display: none !important;
 }
 
 /* header logo */
@@ -107,4 +111,11 @@ body.page-Main_Page.action-view #siteSub {
 /* 相关条目描述 */
 .cdx-card__text__description {
 	@apply line-clamp-1;
+}
+
+/* 修复窄屏Navbox布局 */
+@media (max-width: 639px) {
+    .mw-parser-output .navbox {
+        display: table;
+    }
 }
