@@ -1,9 +1,9 @@
 .newpage {
-	color: var(--color-content-added, #006400);
+	color: var(--color-content-added);
 }
 
 .minoredit {
-	color: var(--color-placeholder, #72777d);
+	color: var(--color-placeholder);
 }
 
 .botedit {

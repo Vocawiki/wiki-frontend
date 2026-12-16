@@ -71,12 +71,6 @@ body .mw-mmv-wrapper {
 .errorbox ul {
 	list-style: none;
 }
-body .ajaxpoll {
-	width: -moz-max-content;
-	width: max-content;
-	max-width: 100%;
-	min-width: 400px;
-}
 
 div#simpleSearch button#searchButton {
 	padding-top: 0.1em;
