@@ -10,7 +10,7 @@ const ESCAPE_MAPPING: Record<string, string> = {
 	'?': 'q',
 	'"': 'Q',
 }
-const EXTENSION = '.txt'
+export const EXTENSION = '.txt'
 
 if (FORBIDDEN_CHARS.includes(ESCAPE_PREFIX)) {
 	throw new Error('程序设计错误，ESCAPE_PREFIX_CHAR不应在FORBIDDEN_CHARS中出现')
@@ -44,7 +44,7 @@ export function wikiTitleToFileName(title: string): string {
 	return `${escapedTitle}${EXTENSION}`
 }
 
-const extensionLength = EXTENSION.length
+const fileNameSliceEnd = -EXTENSION.length
 const escapedCharsRegex = new RegExp(`${escapePrefixPattern}(.)`, 'gu')
 const unescapeMapping = invert(ESCAPE_MAPPING)
 
@@ -53,7 +53,7 @@ export function fileNameToWikiTitle(fileName: string): string {
 		throw new Error(`文件名不是以“${EXTENSION}”结尾的：${fileName}`)
 	}
 
-	const escapedTitle = fileName.slice(extensionLength)
+	const escapedTitle = fileName.slice(0, fileNameSliceEnd)
 	return escapedTitle.replaceAll(escapedCharsRegex, (_, char: string) => {
 		const unescaped = unescapeMapping[char]
 		if (unescaped === undefined) {

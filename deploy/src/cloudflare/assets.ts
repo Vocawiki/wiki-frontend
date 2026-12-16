@@ -1,5 +1,6 @@
 import path from 'node:path'
 
+import { ASSETS_ROUTE_PATH } from '@vocawiki/constants'
 import {
 	baseDir as renderServiceAssetsBaseDir,
 	getRelativeFilePaths as getRenderServiceRelativeFilePaths,
@@ -9,7 +10,7 @@ import {
 	getRelativeFilePaths as getWikiContentsRelativeFilePaths,
 } from '@vocawiki/wiki-contents/assets'
 
-/** 从目标路径到本地文件绝对路径的映射 */
+/** 从目标路径（含route path prefix）到本地文件绝对路径的映射 */
 export type AssetPaths = Map<string, string>
 
 const assetPaths: AssetPaths = new Map()
@@ -22,7 +23,7 @@ async function addAssets(baseDir: string, getRelativePaths: () => Promise<string
 			throw new Error(`有多个不同的asset源包含${relativePath}`)
 		}
 		const localAbsolutePath = path.join(baseDir, relativePath)
-		assetPaths.set(relativePath, localAbsolutePath)
+		assetPaths.set(`${ASSETS_ROUTE_PATH}/${relativePath}`, localAbsolutePath)
 	}
 }
 

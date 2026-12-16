@@ -1,8 +1,8 @@
 import path from 'node:path'
 
-import { globby } from 'globby'
+import { globby, convertPathToPattern } from 'globby'
 
-import { fileNameToWikiTitle } from '@vocawiki/wiki/file-system'
+import { EXTENSION, fileNameToWikiTitle } from '@vocawiki/wiki/file-system'
 
 import { PAGES_DIR } from '../scripts/config'
 
@@ -12,7 +12,7 @@ export const baseDir = path.resolve(import.meta.dirname, '..', PAGES_DIR)
 export async function getWikiPagesFilePaths(): Promise<
 	[wikiTitle: string, absolutePath: string][]
 > {
-	const fileNames = await globby('*', {
+	const fileNames = await globby(`*${convertPathToPattern(EXTENSION)}`, {
 		cwd: baseDir,
 	})
 
