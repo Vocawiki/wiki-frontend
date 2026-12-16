@@ -35,7 +35,7 @@ Authorization: Bearer <WEBHOOK_SECRETS 中的任意一个>
 ```json
 {
 	"tag": "2026.1213.1400",
-	"image": "ghcr.io/Vocawiki/app:2026.1213.1400",
+	"image": "ghcr.io/vocawiki/app:2026.1213.1400",
 	"imageId": "sha256:9f2c…",
 	"container": { "id": "3b1e…", "name": "app" },
 	"changed": true

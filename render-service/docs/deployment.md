@@ -49,7 +49,7 @@ GitHub Actions（打 tag v2026.1213.1400）
 ```sh
 docker build -f render-service/Dockerfile \
   --build-arg VERSION=2026.1213.1400 \
-  -t ghcr.io/Vocawiki/render-service:2026.1213.1400 .
+  -t ghcr.io/vocawiki/render-service:2026.1213.1400 .
 ```
 
 Dockerfile 分四段：安装构建依赖 → Vite 打包（rsc / ssr / client 三个环境）→ 安装生产依赖 → 运行时镜像。
@@ -65,7 +65,7 @@ docker run --rm -p 3000:3000 \
   -e WIKI_INVALIDATE_URL=http://host.docker.internal:8080/rest.php/rawhtml-component/v0/invalidate \
   -e WIKI_INVALIDATE_SECRET=s3cret \
   -e LOG_LEVEL=debug \
-  ghcr.io/Vocawiki/render-service:2026.1213.1400
+  ghcr.io/vocawiki/render-service:2026.1213.1400
 
 curl -s http://127.0.0.1:3000/healthz   # {"status":"ok"}
 docker logs -f <容器名>                  # info 在 stdout，错误在 stderr
