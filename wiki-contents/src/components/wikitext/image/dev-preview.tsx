@@ -1,4 +1,4 @@
-import { TokenList } from '@/lib/utils'
+import { sift } from 'radashi'
 
 import { WikiImageServerOnly } from '../../wiki-image/server'
 import { DevPreviewImageLink } from './dev-preview-image-link'
@@ -35,11 +35,11 @@ export function WikitextImageDevPreview({
 	}
 
 	const sizeIsUnset = width === undefined && height === undefined
-	const classList = new TokenList(sizeIsUnset ? 'mw-default-size' : undefined, className)
+	const classes = sift([sizeIsUnset && 'mw-default-size', className])
 
 	return (
 		// oxlint-disable-next-line react/no-unknown-property
-		<span className={classList.length > 0 ? classList.toString() : undefined} typeof="mw:File">
+		<span className={classes.length > 0 ? classes.join(' ') : undefined} typeof="mw:File">
 			{wrapper}
 		</span>
 	)
