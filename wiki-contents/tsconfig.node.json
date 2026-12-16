@@ -4,6 +4,7 @@
 		"target": "esnext",
 		"module": "esnext",
 		"lib": ["ESNext", "DOM"],
+		"resolveJsonModule": true,
 		"paths": {
 			"~/*": ["./src/*"],
 			"@/*": ["./*"]
@@ -11,12 +12,13 @@
 	},
 	"include": [
 		"*",
+		"exports",
 		"lib",
 		"scripts",
-		"tools",
 		"src/components",
 		"src/templates",
 		"src/**/(meta).ts",
-		"src/**/*.tsx"
+		"src/**/*.tsx",
+		"tools"
 	]
 }

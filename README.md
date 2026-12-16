@@ -1,6 +1,6 @@
 # Vocawiki前端代码库
 
-[**Vocawiki**](https://voca.wiki)是一个基于[MediaWiki](https://www.mediawiki.org/wiki/MediaWiki)的百科网站。提交至本项目中的代码将会部署至Vocawiki站内或Cloudflare Worker，部署状态可见[MediaWiki:Deployment.json](https://voca.wiki/MediaWiki:Deployment.json)。
+[**Vocawiki**](https://voca.wiki)是一个基于[MediaWiki](https://www.mediawiki.org/wiki/MediaWiki)的百科网站。本项目构建的内容会部署至Vocawiki站内、Cloudflare Worker与渲染服务的容器——**推送形如`v2026.1213.1400`的标签时才会部署**，日常提交只跑检查，详见《[部署](docs/部署.md)》。部署状态可见[MediaWiki:Deployment.json](https://voca.wiki/MediaWiki:Deployment.json)。
 
 ## 开发步骤
 
@@ -36,6 +36,8 @@
 
    其中`lint`、`format`是对全仓库一次性执行的；`build`通过Turborepo按包调度（见[`turbo.json`](turbo.json)）。
 
+   测试用`pnpm run test`，同样是按包调度（目前只有`render-service`有测试）。CI会连同上面三项一起跑。
+
 5. 提交（commit）、推送（push）更改。提交前须确保完成第4步。
 
 > [!TIP]
@@ -63,14 +65,15 @@
 
 本仓库是用[Turborepo](https://turborepo.com/)与pnpm workspace管理的monorepo。所有包都在`@vocawiki` scope下，且均为`private`，不发布到npm。
 
-- [`wiki-contents/`](wiki-contents)：要部署到Vocawiki站内的内容，及其构建、部署脚本。本仓库的主体。
+- [`wiki-contents/`](wiki-contents)：要部署到Vocawiki站内的内容，及其构建脚本。本仓库的主体。
 - [`render-service/`](render-service)：MediaWiki`<component>`标签的外部渲染服务（Vite + React Server Components 的“岛”模式 + Elysia + Redis）。
+- [`deploy/`](deploy)：把两个包的构建产物部署到MediaWiki、Cloudflare Worker与渲染服务的容器。见《[部署](docs/部署.md)》。
 - [`dev-preview/`](dev-preview)：在本地预览`wiki-contents`中的模板与`render-service`中的组件的界面，仅供开发使用。
-- [`packages/`](packages)：与Vocawiki无关、可被其他包复用的包：
+- [`packages/`](packages)：可被其他包复用的包：
   - [`@vocawiki/typing`](packages/typing)：类型层面的工具类型，无运行时产物；
   - [`@vocawiki/utils`](packages/utils)：通用工具函数；
   - [`@vocawiki/format`](packages/format)：数字等内容的格式化；
-  - [`@vocawiki/wiki`](packages/wiki)：MediaWiki标题、URL等与wiki相关的工具函数；
+  - [`@vocawiki/wiki`](packages/wiki)：MediaWiki标题、URL等与wiki相关的工具函数与类型；
   - [`@vocawiki/sensitive-filter`](packages/sensitive-filter)：敏感内容判断（仅构建环境可用）。
 
 `wiki-contents/`的内部结构：
@@ -80,7 +83,7 @@
 > 下文圆括号`( )`是真实存在于目录和文件名称中的，不可省略。
 
 - [`src/`](wiki-contents/src)：用于站内的代码，详细结构见后续小节；
-- [`scripts/`](wiki-contents/scripts)：开发、构建、部署过程中需要用到的脚本，它们被[`wiki-contents/package.json`](wiki-contents/package.json)的`scripts`字段使用；
+- [`scripts/`](wiki-contents/scripts)：开发、构建过程中需要用到的脚本，它们被[`wiki-contents/package.json`](wiki-contents/package.json)的`scripts`字段使用；
 - [`tools/`](wiki-contents/tools)：包含了一些类型定义和统计函数，使`scripts/`能够获取一些位于`src/`中的信息。例如，`src/gadgets/<gadget名>/(meta).ts`导入了其中的模块，用于定义元数据，以供`scripts/build/`读取；
 - [`lib/`](wiki-contents/lib)：用于构建环境的可复用代码，不供其他包使用；
 - `dist/`：输出目录，可于此处检查构建后的页面内容，见后续小节。
@@ -165,10 +168,10 @@ import * as Wiki from '~/components/wikitext'
 
 ### `dist/`
 
-- `assets/`：要部署到Cloudflare Worker的静态资源（CSS、JS等），名称带hash，客户端缓存一年。通过`https://voca.wiki/assets/*`访问。
+- `assets/`：要部署到Cloudflare Worker的静态资源（CSS、JS等），名称带hash，客户端缓存一年。通过`https://voca.wiki/assets/*`访问。`render-service`的客户端资源（`render-service/dist/client/assets`）也部署到同一个Worker的同一路径下，见《[部署](docs/部署.md)》。
 - `pages/`：要部署到MediaWiki各个页面的文件，文件名格式为`转义后的标题（含命名空间）.txt`，转义规则见[`escapePageTitle`](wiki-contents/scripts/utils/page.ts)。
 - `nondefault-content-models.json`：不采用默认内容模型的页面。
-- `referenced-files.txt`：通过`[[File:文件名]]`之外的方式用到的文件，以供追踪。
+- `referenced-files.json`：通过`[[File:文件名]]`之外的方式用到的文件（JSON数组），以供追踪。
 
 #### 设计细节
 

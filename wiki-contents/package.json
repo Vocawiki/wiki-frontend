@@ -2,15 +2,27 @@
 	"name": "@vocawiki/wiki-contents",
 	"version": "0.0.0",
 	"private": true,
-	"description": "Vocawiki站内的gadget、模板、可嵌入HTML等内容及其构建、部署脚本",
+	"description": "Vocawiki站内的gadget、模板、可嵌入HTML等内容及其构建脚本",
 	"type": "module",
+	"exports": {
+		"./assets": "./exports/assets.ts",
+		"./nondefault-content-models.json": {
+			"types": "./exports/nondefault-content-models.d.ts",
+			"default": "./dist/nondefault-content-models.json"
+		},
+		"./referenced-files.json": {
+			"types": "./exports/referenced-files.d.ts",
+			"default": "./dist/referenced-files.json"
+		},
+		"./wiki-pages": "./exports/wiki-pages.ts"
+	},
 	"scripts": {
 		"build": "tsx --tsconfig tsconfig.node.json scripts/build/index.ts",
-		"deploy": "tsx --tsconfig tsconfig.node.json scripts/deploy/index.ts",
 		"checktype": "tsc --project tsconfig.app.json --noEmit && tsc --project tsconfig.node.json --noEmit"
 	},
 	"dependencies": {
 		"@base-ui/react": "^1.9.0",
+		"@vocawiki/constants": "workspace:*",
 		"@vocawiki/format": "workspace:*",
 		"@vocawiki/sensitive-filter": "workspace:*",
 		"@vocawiki/typing": "workspace:*",
@@ -29,10 +41,8 @@
 		"react-dom": "catalog:",
 		"ts-extras": "^3.0.0",
 		"ts-md5": "^2.0.1",
-		"wiki-saikou": "^7.8.1",
 		"wikiplus-core": "^4.1.0",
-		"wikiplus-highlight": "^3.6.1",
-		"zod": "catalog:"
+		"wikiplus-highlight": "^3.6.1"
 	},
 	"devDependencies": {
 		"@rolldown/plugin-babel": "^0.3.2",
@@ -45,7 +55,6 @@
 		"@wikimedia/codex": "^2.8.0",
 		"@wikimedia/codex-icons": "^2.8.0",
 		"babel-plugin-react-compiler": "^1.0.0",
-		"cloudflare": "^7.5.0",
 		"fs-extra": "^11.4.1",
 		"globby": "catalog:",
 		"lightningcss": "^1.33.0",

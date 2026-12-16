@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 
 import babel from '@rolldown/plugin-babel'
+import { ASSETS_ROUTE_PATH } from '@vocawiki/constants'
 import PQueue from 'p-queue'
 import {
 	rolldown,
@@ -13,12 +14,7 @@ import { objectEntries } from 'ts-extras'
 import type { Promisable } from 'type-fest'
 
 import { IS_PRODUCTION } from '@/lib/config'
-import {
-	ASSETS_BASE_URL_IMPLICIT_ORIGIN,
-	ASSETS_DIR_IN_OUTPUT_DIR,
-	OUTPUT_DIR,
-	PAGES_DIR_IN_OUTPUT_DIR,
-} from '@/scripts/config'
+import { ASSETS_DIR_IN_OUTPUT_DIR, OUTPUT_DIR, PAGES_DIR_IN_OUTPUT_DIR } from '@/scripts/config'
 
 import { JS_BROWSER_TARGETS } from '../browser-target'
 
@@ -152,7 +148,7 @@ export async function buildJsEntries(
 						if (!handler) return
 						void postBuildQueue.add(async () => {
 							await handler(
-								`${ASSETS_BASE_URL_IMPLICIT_ORIGIN}/${chunk.fileName.slice(ASSETS_DIR_IN_OUTPUT_DIR.length + 1)}`,
+								`${ASSETS_ROUTE_PATH}/${chunk.fileName.slice(ASSETS_DIR_IN_OUTPUT_DIR.length + 1)}`,
 							)
 							calledPostBuildHandlers.add(name)
 						})

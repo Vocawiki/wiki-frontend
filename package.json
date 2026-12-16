@@ -4,13 +4,15 @@
 	"type": "module",
 	"scripts": {
 		"fmt": "oxfmt --disable-nested-config",
+		"fmt:check": "oxfmt --disable-nested-config --check",
 		"format": "oxfmt --disable-nested-config",
 		"lint": "oxlint --disable-nested-config",
 		"checktype": "turbo run checktype",
 		"dev": "turbo run dev",
 		"build": "turbo run build",
+		"test": "turbo run test",
 		"deploy": "turbo run deploy --",
-		"preflight": "pnpm run fmt && pnpm run lint && pnpm run build",
+		"preflight": "pnpm run fmt && pnpm run lint && pnpm run build && pnpm run test",
 		"knip": "knip"
 	},
 	"devDependencies": {
@@ -19,7 +21,7 @@
 		"@vocawiki/oxfmt-config": "catalog:",
 		"@vocawiki/oxlint-config": "catalog:",
 		"@vocawiki/tsconfig": "catalog:",
-		"knip": "^6.52.0",
+		"knip": "^6.56.0",
 		"oxfmt": "catalog:",
 		"oxlint": "catalog:",
 		"oxlint-tsgolint": "catalog:",

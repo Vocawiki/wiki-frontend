@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # 构建上下文是仓库根目录：
-#   docker build -f render-service/Dockerfile -t vocawiki/render-service .
+#   docker build -f render-service/Dockerfile -t render-service:1.2.3 .
 
 FROM node:26-alpine AS build-base
 # Node 26不再自带corepack，需要单独安装；corepack会按 package.json 的 packageManager 准备pnpm

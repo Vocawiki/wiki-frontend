@@ -1,4 +1,6 @@
-import { BRANCH_NAME, PACKAGE_DIR_IN_REPO, REPO_URL } from '@/scripts/config'
+import { BRANCH_NAME, REPO_URL } from '@vocawiki/constants'
+
+import { PACKAGE_DIR_IN_REPO } from '@/scripts/config'
 
 function sourceFileURL(path: string) {
 	const repoRelativePath = `${PACKAGE_DIR_IN_REPO}/${path.replaceAll('\\', '/')}`

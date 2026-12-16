@@ -1,4 +1,5 @@
 import type { Expect } from '@vocawiki/typing'
+import { wikiTitleToFileName } from '@vocawiki/wiki/file-system'
 import { emptyDir, outputJson } from 'fs-extra/esm'
 import { noop } from 'radashi'
 import type { IsEqual, Promisable } from 'type-fest'
@@ -6,7 +7,6 @@ import type { IsEqual, Promisable } from 'type-fest'
 import { saveReferencedFiles } from '@/tools/file-usage'
 
 import { NONDEFAULT_CONTENT_MODELS_PATH, OUTPUT_DIR, PAGES_DIR_IN_OUTPUT_DIR } from '../config'
-import { escapePageTitle } from '../utils/page'
 import { buildJsEntries, type EntriesAdditionalInfo } from './compilers/js-compiler'
 import {
 	BuildContextForScheduler,
@@ -38,7 +38,7 @@ export const buildStages = {
 				}
 				type _Check = Expect<IsEqual<typeof entry.type, 'mw-page'>>
 
-				const rolldownEntryName = `${PAGES_DIR_IN_OUTPUT_DIR}/${escapePageTitle(entry.title)}.txt`
+				const rolldownEntryName = `${PAGES_DIR_IN_OUTPUT_DIR}/${wikiTitleToFileName(entry.title)}`
 				input[rolldownEntryName] = entry.meta.path
 				entriesAdditionalInfo.set(rolldownEntryName, entry.meta)
 			})

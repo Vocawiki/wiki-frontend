@@ -1,13 +1,17 @@
+import { comparePath } from '@vocawiki/utils/path'
+import { contentModelSchema, type ContentModel } from '@vocawiki/wiki/types'
 import * as z from 'zod'
 
-import { isoDatetimeToInstant } from '@/lib/zod'
-
-import { contentModelSchema, type ContentModel } from '../types'
-import { comparePath } from '../utils/sorter'
+const isoDatetimeToInstant = z.codec(z.iso.datetime(), z.instanceof(Temporal.Instant), {
+	decode: (isoString) => Temporal.Instant.from(isoString),
+	encode: (instant) => instant.toString(),
+})
 
 export interface DeploymentContext {
 	summary: string
 	commitSha: string
+	/** 发布标签，如`v2026.1213.1400`；手动部署时可能没有 */
+	releaseTag: string | undefined
 	runId: string | undefined
 }
 
@@ -102,7 +106,6 @@ export const deploymentStateSchemaV3 = z.object({
 	deployFinishedAt: isoDatetimeToInstant,
 	cleanFinishedAt: isoDatetimeToInstant,
 })
-export type DeploymentStateV3 = z.output<typeof deploymentStateSchemaV3>
 
 export const deploymentStateSchema = z.object({
 	version: z.literal(4),

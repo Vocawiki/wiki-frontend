@@ -1,27 +1,12 @@
 import assert from 'node:assert/strict'
-import fs from 'node:fs/promises'
 import { parseArgs } from 'node:util'
 
+import { comparePath } from '@vocawiki/utils/path'
 import { toSorted } from '@vocawiki/utils/record'
 import { getWikiTitleInfo, type NamespaceName } from '@vocawiki/wiki'
-import { readJson } from 'fs-extra/esm'
-import { convertPathToPattern, globby } from 'globby'
-import pMap from 'p-map'
-import pProps from 'p-props'
 import PQueue from 'p-queue'
 import type { MediaWikiApi } from 'wiki-saikou'
 
-import { loadReferencedFiles } from '@/tools/file-usage'
-
-import {
-	ASSETS_BASE_URL_IMPLICIT_ORIGIN,
-	ASSETS_DIR_IN_OUTPUT_DIR,
-	PAGES_DIR,
-	NONDEFAULT_CONTENT_MODELS_PATH,
-} from '../config'
-import type { ContentModel } from '../types'
-import { getPageTitleFromFileName } from '../utils/page'
-import { comparePath } from '../utils/sorter'
 import {
 	deletePage,
 	deployPage,
@@ -33,6 +18,7 @@ import {
 import { deployCloudflareWorker } from './cloudflare'
 import { DEPLOYMENT_STATE_PAGE_TITLE } from './config'
 import { deploymentSpecifier } from './message'
+import { assertReleaseTag } from './release-tag'
 import {
 	deploymentStateSchema,
 	type DeploymentContext,
@@ -42,19 +28,17 @@ import {
 } from './types'
 
 const namespacePrecedence: NamespaceName[] = ['HTML', 'MediaWiki', 'Template']
-const siblingAssetsPathPattern = new RegExp(
-	`(?<=['"\`])${RegExp.escape(`../${ASSETS_DIR_IN_OUTPUT_DIR}`)}(?=/)`,
-	'gu',
-)
 
 const { values: args } = parseArgs({
 	args: process.argv,
 	options: {
 		summary: {
 			type: 'string',
-			default: '推送构建后的代码',
 		},
 		'commit-sha': {
+			type: 'string',
+		},
+		tag: {
 			type: 'string',
 		},
 		help: {
@@ -69,16 +53,34 @@ const { values: args } = parseArgs({
 if (args.help) {
 	console.log('参数:')
 	console.log('      --summary <val>     编辑摘要')
-	console.log('      --commit-sha <val>  commit SHA')
+	console.log('      --commit-sha <val>  commit SHA，默认取GITHUB_SHA')
+	console.log('      --tag <val>         发布标签（如v2026.1213.1400），只用于生成编辑摘要')
 	console.log('  -h, --help              显示帮助')
 } else {
 	const commitSha = args['commit-sha'] ?? process.env.GITHUB_SHA
-	assert(commitSha, '必须提供 commit SHA')
+	assert(commitSha, '必须提供commit SHA')
+	if (args.tag !== undefined) {
+		// 标签同时被渲染服务的发布使用，格式错了就别开始部署了
+		assertReleaseTag(args.tag)
+	}
 
-	await deploy(await getBuiltPages(), { ...args, commitSha, runId: process.env.GITHUB_RUN_ID })
+	// 读构建产物的模块会import两份JSON，按需加载：`--help`不该要求先构建
+	const { getBuiltPages, getReferencedFiles } = await import('./pages')
+	await deploy(
+		{ pages: await getBuiltPages(), referencedFiles: getReferencedFiles() },
+		{
+			summary: args.summary ?? (args.tag ? `部署${args.tag}` : '推送构建后的代码'),
+			commitSha,
+			releaseTag: args.tag,
+			runId: process.env.GITHUB_RUN_ID,
+		},
+	)
 }
 
-async function deploy(pages: Page[], ctx: DeploymentContext) {
+async function deploy(
+	{ pages, referencedFiles }: { pages: Page[]; referencedFiles: Set<string> },
+	ctx: DeploymentContext,
+) {
 	const deployStartedAt = Temporal.Now.instant()
 	const api = await getApi()
 	const previousDeploymentState = await getDeployState(api)
@@ -89,7 +91,7 @@ async function deploy(pages: Page[], ctx: DeploymentContext) {
 	await lockDeploymentState(api, ctx, previousDeploymentState)
 
 	try {
-		const assetsState = await deployCloudflareWorker(ctx, previousDeploymentState)
+		const assetsState = await deployCloudflareWorker(previousDeploymentState.assets)
 		const workerDeployFinishedAt = Temporal.Now.instant()
 		await deployWikiPages(api, ctx, previousDeploymentState, pages)
 		const deployFinishedAt = Temporal.Now.instant()
@@ -122,7 +124,7 @@ async function deploy(pages: Page[], ctx: DeploymentContext) {
 				),
 			},
 			workerDeployFinishedAt,
-			referencedFiles: await loadReferencedFiles(),
+			referencedFiles,
 			trash: newTrashState,
 			commitSha: ctx.commitSha,
 			runId: ctx.runId,
@@ -228,39 +230,4 @@ function toNewTrashState(
 		newTrashState: trash,
 		pagesToDelete,
 	}
-}
-
-async function getPageContentSha1(content: string): Promise<string> {
-	const bytes = new TextEncoder().encode(content)
-	const hashBuffer = await crypto.subtle.digest('SHA-1', bytes)
-	const hashHex = new Uint8Array(hashBuffer).toHex()
-	return hashHex
-}
-
-async function getBuiltPages(): Promise<Page[]> {
-	const directory = convertPathToPattern(PAGES_DIR)
-	const { entries, nondefaultContentModels } = await pProps({
-		entries: globby([`${directory}/*`, `!${directory}/*.map`], { stats: true }),
-		nondefaultContentModels: readJson(NONDEFAULT_CONTENT_MODELS_PATH, 'utf-8') as Promise<
-			Record<string, ContentModel>
-		>,
-	})
-	return pMap(entries, async (entry): Promise<Page> => {
-		const title = getPageTitleFromFileName(entry.name)
-		const contentWithSourceMapComment = await fs.readFile(entry.path, 'utf-8')
-		const content = contentWithSourceMapComment
-			.replace(/\n\/\/# sourceMappingURL=.+/u, '')
-			// 在 ResourceLoader 模块（构建到 dist/pages，从 /load.php?... 请求）中，
-			// 导入位于 Worker（构建到 dist/assets，从 /assets/... 请求）中的模块时，会出现：
-			//   import("../assets/xxx.js")
-			// 需要将其改写成：
-			//   import("/assets/xxx.js")
-			.replaceAll(siblingAssetsPathPattern, ASSETS_BASE_URL_IMPLICIT_ORIGIN)
-		return {
-			title,
-			content,
-			hash: await getPageContentSha1(content),
-			contentModel: nondefaultContentModels[title],
-		}
-	})
 }

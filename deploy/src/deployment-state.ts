@@ -1,5 +1,3 @@
-// throw new Error('暂无迁移逻辑')
-
 import { mapValues } from 'radashi'
 
 import { type DeploymentState, deploymentStateSchema, deploymentStateSchemaV3 } from './types'

@@ -3,10 +3,10 @@
 ## 组成
 
 ```
-GitHub Actions（打 tag render-service@1.2.3）
+GitHub Actions（打 tag v2026.1213.1400）
         │  构建镜像、推送到 GHCR
         ▼
-   ghcr.io/<owner>/render-service:1.2.3
+   ghcr.io/<owner>/render-service:2026.1213.1400
         │  调用部署服务器的 webhook
         ▼
   部署服务器（拉镜像、重建容器）──▶ 容器:3000 ──▶ Redis
@@ -48,8 +48,8 @@ GitHub Actions（打 tag render-service@1.2.3）
 
 ```sh
 docker build -f render-service/Dockerfile \
-  --build-arg VERSION=v1.2.3 \
-  -t ghcr.io/vocawiki/render-service:v1.2.3 .
+  --build-arg VERSION=2026.1213.1400 \
+  -t ghcr.io/Vocawiki/render-service:2026.1213.1400 .
 ```
 
 Dockerfile 分四段：安装构建依赖 → Vite 打包（rsc / ssr / client 三个环境）→ 安装生产依赖 → 运行时镜像。
@@ -65,7 +65,7 @@ docker run --rm -p 3000:3000 \
   -e WIKI_INVALIDATE_URL=http://host.docker.internal:8080/rest.php/rawhtml-component/v0/invalidate \
   -e WIKI_INVALIDATE_SECRET=s3cret \
   -e LOG_LEVEL=debug \
-  ghcr.io/vocawiki/render-service:v1.2.3
+  ghcr.io/Vocawiki/render-service:2026.1213.1400
 
 curl -s http://127.0.0.1:3000/healthz   # {"status":"ok"}
 docker logs -f <容器名>                  # info 在 stdout，错误在 stderr
@@ -73,20 +73,24 @@ docker logs -f <容器名>                  # info 在 stdout，错误在 stderr
 
 ## 发布流程
 
-`.github/workflows/render-service.yaml` 在推送 tag `render-service@X.Y.Z` 时触发：
+容器与站内内容、Worker静态资源听**同一个**发布标签。`.github/workflows/deploy.yaml`在推送
+`v<年>.<月日>.<时分>`（如`v2026.1213.1400`）时触发，其中的`deploy-container` job依次做：
 
-1. 跑测试与类型检查；
-2. 构建并推送 `ghcr.io/<owner>/render-service:X.Y.Z`；
-3. 调部署服务器的 `POST /hooks/deploy`（见 [`webhook-api.md`](webhook-api.md)），
-   请求体 `{"tag":"X.Y.Z"}`，Bearer 密钥来自仓库 secrets。
+1. 构建镜像并推送 `ghcr.io/<owner>/render-service:2026.1213.1400`（标签去掉`v`）；
+2. 调部署服务器的 `POST /hooks/deploy`（见 [`webhook-api.md`](webhook-api.md)），
+   请求体 `{"tag":"2026.1213.1400"}`，Bearer 密钥来自仓库 secrets。
+
+具体步骤写在 [`deploy/src/render-service.ts`](../../deploy/src/render-service.ts)（部署包里的TypeScript脚本），
+不再是一串内联bash。
+
+`deploy-container`依赖`build`与`deploy-wiki`两个job：格式、lint、测试都跑过，
+且新的客户端chunk已经在Worker上，容器才会上线。
 
 发布步骤：
 
 ```sh
-# 1. 改 package.json 的 version（仅作记录，镜像版本取自 tag）
-# 2. 打 tag 并推送
-git tag render-service@1.2.3
-git push origin render-service@1.2.3
+git tag v2026.1213.1400
+git push origin v2026.1213.1400
 ```
 
 需要的仓库 secrets：
@@ -96,28 +100,33 @@ git push origin render-service@1.2.3
 | `RENDER_SERVICE_DEPLOY_URL`    | 部署服务器地址，如 `https://deploy.example.com` |
 | `RENDER_SERVICE_DEPLOY_SECRET` | webhook 的 Bearer 密钥                          |
 
-镜像推送到 GHCR 用内置的 `GITHUB_TOKEN`（workflow 里已声明 `packages: write`），无需额外 secret。
+镜像推送到 GHCR 用内置的 `GITHUB_TOKEN`（job 里已声明 `packages: write`），无需额外 secret。
 服务器侧拉取私有镜像时需要 `read:packages` 的凭据。
 
-**回滚**：重新调用一次 webhook，把 `tag` 换成上一个版本即可（部署是幂等的，`changed: false` 表示没变）：
+**回滚**：重新调用一次 webhook，把 `tag` 换成上一个版本号即可（部署是幂等的，`changed: false` 表示没变）：
 
 ```sh
 curl -fsS -X POST "$DEPLOY_URL/hooks/deploy" \
   -H "Authorization: Bearer $DEPLOY_SECRET" \
   -H 'Content-Type: application/json' \
-  -d '{"tag":"v1.2.2"}'
+  -d '{"tag":"2026.1213.1200"}'
 ```
 
-回滚后版本号变小，启动时版本守卫会判定"版本不同"，于是通知 wiki 全量 `stale` 并清空 ETag——
+回滚后容器版本与Redis里记录的不同，启动时版本守卫会通知wiki全量`stale`并清空ETag——
 这是预期行为，页面会按需重新渲染。
 
 ## 静态资源与跨源
 
-岛片段里的 `<script>`、`<link>` 指向本服务的 `dist/client`，响应带 `access-control-allow-origin: *`。
+岛片段里的 `<script>`、`<link>` 指向 `/assets/…`（构建时是根相对地址）。
 
-两种接法：
+**生产环境**：这些文件随站内资源一起部署到 Cloudflare Worker（见
+[部署文档](../../docs/部署.md)），由 `https://voca.wiki/assets/*` 提供，与页面同源，
+`ASSETS_ORIGIN` 留空即可。本服务自己也仍按 `/assets/*` 提供 `dist/client`，但那只在
+`ASSETS_ORIGIN` 指向本服务时才会被用到。
 
-1. **同源反代**（推荐）：让 wiki 侧把 `/assets/*` 反代到本服务，`ASSETS_ORIGIN` 留空，片段里是相对路径；
+其它接法：
+
+1. **同源反代**：让 wiki 侧把 `/assets/*` 反代到本服务，`ASSETS_ORIGIN` 留空，片段里是相对路径；
 2. **跨源直连**：`ASSETS_ORIGIN=https://rsc.example.com`，片段里变成绝对地址。客户端 chunk 用
    ES module 加载，跨源必须能通过 CORS（本服务已带 `ACAO: *`）。
 

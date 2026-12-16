@@ -11,13 +11,12 @@ import path from 'node:path'
 import { objectify } from '@vocawiki/utils/array'
 import type { Base64String } from '@vocawiki/utils/string'
 import Cloudflare, { type Uploadable } from 'cloudflare'
-import { globby } from 'globby'
 import pMap from 'p-map'
 import { pick } from 'radashi'
 
-import { ASSETS_DIR, ASSETS_ROUT_PATH } from '../../config'
-import { cfDeployConfig as config } from '../config'
+import { getCfDeployConfig } from '../config'
 import type { AssetsState } from '../types'
+import { assetPaths, type AssetPaths } from './assets'
 import * as headerFile from './header-file'
 import type { CfAssetManifest, CfManifestFileInfo, CfUploadPayload } from './types'
 import {
@@ -35,11 +34,11 @@ export async function deployWorker({
 	client: Cloudflare
 	previousAssetsState: AssetsState
 }): Promise<AssetsState> {
+	const config = getCfDeployConfig()
 	console.log('🚀 Starting Worker creation and deployment with static assets...')
-	console.log(`📁 Assets directory: ${ASSETS_DIR}`)
 
 	console.log('📝 Creating asset manifest...')
-	const { cfManifest, hashToFileInfo, newAssetsState } = await createCfManifest(ASSETS_DIR, {
+	const { cfManifest, hashToFileInfo, newAssetsState } = await createCfManifest(assetPaths, {
 		previousAssetsState,
 	})
 	try {
@@ -154,11 +153,11 @@ type HashToFileInfoMap = Map<string, HashToFileInfoMapValue>
 const getPath = (x: { path: string }) => x.path
 
 /**
- * Recursively reads all files from a directory and creates a manifest
- * mapping file paths to their hash and size.
+ * Reads all files of all asset sources and creates a manifest
+ * mapping their site paths to hash and size.
  */
 async function createCfManifest(
-	rootDir: string,
+	assetPaths: AssetPaths,
 	{
 		previousAssetsState,
 	}: {
@@ -169,26 +168,20 @@ async function createCfManifest(
 	hashToFileInfo: HashToFileInfoMap
 	newAssetsState: AssetsState
 }> {
-	const relativeFilePaths = await globby('**', { cwd: rootDir })
-	if (relativeFilePaths.length === 0) {
-		throw new Error(`No files found in assets directory: ${rootDir}`)
-	}
-
 	const hashToFileInfo = new Map<string, HashToFileInfoMapValue>()
 
 	// 正在使用的文件
 	const activeFiles = await pMap(
-		relativeFilePaths,
-		async (relativePath) => {
-			const localPath = path.join(rootDir, relativePath)
+		assetPaths.entries(),
+		async ([destinationUrlPath, localPath]) => {
 			const content = await fs.readFile(localPath)
-			const extension = path.extname(relativePath).slice(1)
+			const extension = path.extname(localPath).slice(1)
 			const hash = await getCfFileHash(content.toBase64() as Base64String, extension)
 			const mime = getMimeFromExtension(extension)
 
 			hashToFileInfo.set(hash, { type: 'active', localPath, mime })
 			return {
-				path: `${ASSETS_ROUT_PATH}/${relativePath}`,
+				path: destinationUrlPath,
 				hash,
 				size: content.length,
 				localPath,

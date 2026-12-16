@@ -1,0 +1,11 @@
+{
+	"extends": "@vocawiki/tsconfig/base",
+	"compilerOptions": {
+		"target": "esnext",
+		"module": "esnext",
+		"lib": ["ESNext", "DOM"],
+		// `pages.ts`要从`@vocawiki/wiki-contents`的exports里import两份JSON产物
+		"resolveJsonModule": true
+	},
+	"include": ["src"]
+}

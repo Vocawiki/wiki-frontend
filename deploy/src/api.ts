@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 
+import { REPO_NAME, WIKI_API_URL } from '@vocawiki/constants'
 import {
 	MediaWikiApi,
 	MediaWikiApiError,
@@ -7,7 +8,6 @@ import {
 	type MwApiResponse,
 } from 'wiki-saikou'
 
-import { REPO_NAME, WIKI_API_URL } from '../config'
 import { DEPLOYMENT_STATE_PAGE_TITLE } from './config'
 import { parseDeploymentStateString } from './deployment-state'
 import { deploymentSpecifier } from './message'

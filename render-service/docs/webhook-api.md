@@ -21,7 +21,7 @@ Authorization: Bearer <WEBHOOK_SECRETS 中的任意一个>
 请求体（`Content-Type: application/json`，不允许未知字段）：
 
 ```json
-{ "tag": "v1.2.3" }
+{ "tag": "2026.1213.1400" }
 ```
 
 | 字段  | 类型   | 必填 | 说明                                                                                                          |
@@ -34,8 +34,8 @@ Authorization: Bearer <WEBHOOK_SECRETS 中的任意一个>
 
 ```json
 {
-	"tag": "v1.2.3",
-	"image": "ghcr.io/vocawiki/app:v1.2.3",
+	"tag": "2026.1213.1400",
+	"image": "ghcr.io/Vocawiki/app:2026.1213.1400",
 	"imageId": "sha256:9f2c…",
 	"container": { "id": "3b1e…", "name": "app" },
 	"changed": true
@@ -86,8 +86,12 @@ Authorization: Bearer <WEBHOOK_SECRETS 中的任意一个>
 curl -fsS -X POST "https://deploy.example.com/hooks/deploy" \
   -H "Authorization: Bearer $DEPLOY_SECRET" \
   -H 'Content-Type: application/json' \
-  -d '{"tag":"'"$GITHUB_SHA"'"}'
+  -d '{"tag":"'"$VERSION"'"}'
 ```
+
+`VERSION` 是镜像标签；本仓库的发布流程由
+[`deploy/src/render-service.ts`](../../deploy/src/render-service.ts) 负责，用的是去掉 `v` 的发布标签
+（`v2026.1213.1400` → `2026.1213.1400`）。
 
 GitHub Actions：
 
@@ -97,7 +101,7 @@ GitHub Actions：
     curl -fsS -X POST "${{ secrets.DEPLOY_URL }}/hooks/deploy" \
       -H "Authorization: Bearer ${{ secrets.DEPLOY_SECRET }}" \
       -H 'Content-Type: application/json' \
-      -d "{\"tag\":\"${{ github.sha }}}\"}"
+      -d "{\"tag\":\"$VERSION\"}"
 ```
 
 GitLab CI：
@@ -108,7 +112,7 @@ deploy:
     - curl -fsS -X POST "$DEPLOY_URL/hooks/deploy"
         -H "Authorization: Bearer $DEPLOY_SECRET"
         -H 'Content-Type: application/json'
-        -d "{\"tag\":\"$CI_COMMIT_SHORT_SHA\"}"
+        -d "{\"tag\":\"$VERSION\"}"
 ```
 
 `-f` 让 `curl` 在 4xx/5xx 时以非零码退出，部署失败能直接让流水线失败。需要排查失败原因时看服务端日志：`docker logs <webhook 容器名>`。

@@ -1,8 +1,7 @@
-import fs from 'node:fs/promises'
+import { comparePath } from '@vocawiki/utils/path'
+import { outputJson } from 'fs-extra/esm'
 
-import { outputFile } from 'fs-extra/esm'
-
-import { REFERENCED_FILES_PATH } from '@/scripts/config'
+import { REFERENCED_FILES_PATH } from '../../scripts/config'
 
 const referencedFiles = new Set<string>()
 
@@ -10,20 +9,8 @@ export function referenceFile(normalizedFileName: string): void {
 	referencedFiles.add(normalizedFileName)
 }
 
-export function getReferencedFiles(): Set<string> {
-	return referencedFiles
-}
-
+/** 写成JSON数组，供`@vocawiki/deploy`直接import（见本包的`exports`） */
 export async function saveReferencedFiles(): Promise<void> {
-	const content = [...referencedFiles].join('\n')
-	await outputFile(REFERENCED_FILES_PATH, content, 'utf-8')
-}
-
-export async function loadReferencedFiles(): Promise<Set<string>> {
-	const content = await fs.readFile(REFERENCED_FILES_PATH, 'utf-8')
-	const lines = content.trim().split('\n')
-	for (const line of lines) {
-		referencedFiles.add(line)
-	}
-	return referencedFiles
+	// 排序，产物才稳定
+	await outputJson(REFERENCED_FILES_PATH, [...referencedFiles].toSorted(comparePath))
 }

@@ -5,7 +5,9 @@
 	"description": "MediaWiki标题、URL等与Vocawiki相关的工具函数",
 	"type": "module",
 	"exports": {
-		".": "./index.ts"
+		".": "./index.ts",
+		"./file-system": "./file-system.ts",
+		"./types": "./types.ts"
 	},
 	"scripts": {
 		"checktype": "tsc --noEmit"
@@ -13,7 +15,8 @@
 	"dependencies": {
 		"@vocawiki/utils": "workspace:*",
 		"radashi": "catalog:",
-		"type-fest": "catalog:"
+		"type-fest": "catalog:",
+		"zod": "catalog:"
 	},
 	"devDependencies": {
 		"@typescript/native": "catalog:",

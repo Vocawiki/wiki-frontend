@@ -43,6 +43,11 @@ Vocawiki的API端点为<https://voca.wiki/api.php>，使用API之外的方式访
 
 使用方法与任一基于MediaWiki的站点一致，API文档见<https://voca.wiki/api.php?action=help>。
 
+## 部署
+
+部署脚本是独立的 [`deploy`](deploy) 包：把 `wiki-contents` 的页面部署到MediaWiki、把两个包的静态资源
+一起部署到Cloudflare Worker、把渲染服务打成镜像发到GHCR并换容器。详见《[部署](docs/部署.md)》。
+
 ## 临时目录
 
 在`temp`目录存放临时文件。

@@ -1,0 +1,17 @@
+{
+	"name": "@vocawiki/constants",
+	"version": "0.0.0",
+	"private": true,
+	"description": "共用常量",
+	"type": "module",
+	"exports": {
+		".": "./index.ts"
+	},
+	"scripts": {
+		"checktype": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@typescript/native": "catalog:",
+		"@vocawiki/tsconfig": "catalog:"
+	}
+}

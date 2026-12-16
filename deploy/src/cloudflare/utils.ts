@@ -1,7 +1,7 @@
+import { ASSETS_ORIGIN } from '@vocawiki/constants'
 import { stringHash } from '@vocawiki/utils/hash'
 import type { Base64String } from '@vocawiki/utils/string'
 
-import { ASSETS_BASE_URL_WITHOUT_ROUTE_PATH } from '../../config'
 import type { AssetsState } from '../types'
 
 export function getCfFileHash(fileContentBase64: Base64String, extension: string): Promise<string> {
@@ -50,7 +50,7 @@ export function getFilesWillBeObsoleteAfterDeploy(
 export async function fetchObsoleteFile(
 	path: string,
 ): Promise<{ base64: Base64String; mime?: string }> {
-	const url = `${ASSETS_BASE_URL_WITHOUT_ROUTE_PATH}${path}`
+	const url = `${ASSETS_ORIGIN}${path}`
 	const resp = await fetch(url)
 	if (!resp.ok) {
 		throw new Error(`请求 ${url} 失败，状态码：${resp.status}`)
