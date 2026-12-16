@@ -54,7 +54,7 @@ export default function ExampleCard({ title, body, count, highlighted, tone, isl
 			{body ? <p>{body}</p> : null}
 			<p className="example-card__meta">计数：{count}</p>
 			<footer className="example-card__footer">
-				<span>下面这个按钮是客户端组件：</span>
+				<span className="text-[#123456]">下面这个按钮是客户端组件：</span>
 				<LikeButton label="赞" />
 			</footer>
 		</article>

@@ -9,33 +9,24 @@ import {
 	type OutputOptions as RolldownOutputOptions,
 	type AddonFunction,
 } from 'rolldown'
-import { objectEntries } from 'ts-extras'
 import type { Promisable } from 'type-fest'
 
+import {
+	baseInputOptions,
+	baseOutputOptions,
+	codeSplittingOptions,
+} from '@vocawiki/bundler-config/rolldown'
 import { ASSETS_ROUTE_PATH } from '@vocawiki/constants'
 import { IS_PRODUCTION } from '@/lib/config'
 import { ASSETS_DIR_IN_OUTPUT_DIR, OUTPUT_DIR, PAGES_DIR_IN_OUTPUT_DIR } from '@/scripts/config'
 
-import { JS_BROWSER_TARGETS } from '../browser-target'
-
 const commonInputOptions: RolldownInputOptions = {
+	...baseInputOptions,
 	plugins: [
 		babel({
 			plugins: ['babel-plugin-react-compiler'],
 		}),
 	],
-	transform: {
-		target: objectEntries(JS_BROWSER_TARGETS).map(
-			([browser, version]) => `${browser}${version.join('.')}`,
-		),
-	},
-	// 虽然`treeshake: { propertyReadSideEffects: false }`能使代码体积更小，但是一旦出问题将会debug很久，得不偿失
-	treeshake: true,
-	platform: 'browser',
-}
-const commonOutputOptions: RolldownOutputOptions = {
-	minify: IS_PRODUCTION,
-	generatedCode: { preset: 'es2015' },
 }
 
 export async function compileJS(
@@ -48,7 +39,7 @@ export async function compileJS(
 	})
 
 	const { output } = await bundle.generate({
-		...commonOutputOptions,
+		...baseOutputOptions,
 		...outputOptions,
 	})
 	if (output.length !== 1) {
@@ -159,7 +150,7 @@ export async function buildJsEntries(
 		input,
 	})
 	const outputOptions: RolldownOutputOptions = {
-		...commonOutputOptions,
+		...baseOutputOptions,
 		dir: OUTPUT_DIR,
 		entryFileNames: ({ name }) => {
 			if (name.startsWith(`${PAGES_DIR_IN_OUTPUT_DIR}/`)) {
@@ -179,24 +170,7 @@ export async function buildJsEntries(
 			}
 			return sanitized
 		},
-		codeSplitting: {
-			minSize: 100_000,
-			maxSize: 500_000,
-			groups: [
-				{
-					name: 'react',
-					test: /node_modules[/\\]react(?:-dom)?[/\\]/u,
-					maxSize: Infinity,
-				},
-				{
-					name: 'lib',
-					test: /node_modules[/\\]/u,
-					entriesAware: true,
-					// https://github.com/rolldown/rolldown/issues/11161
-					// entriesAwareMergeThreshold: 100_000,
-				},
-			],
-		},
+		codeSplitting: codeSplittingOptions,
 		async postBanner(chunk) {
 			const meta = entriesAdditionalInfo.get(chunk.name)
 			if (!meta) return ''

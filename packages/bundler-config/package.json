@@ -1,0 +1,25 @@
+{
+	"name": "@vocawiki/bundler-config",
+	"version": "0.0.0",
+	"private": true,
+	"description": "打包器设置",
+	"type": "module",
+	"exports": {
+		"./browser-target": "./browser-target.ts",
+		"./lightningcss": "./lightningcss.ts",
+		"./rolldown": "./rolldown.ts"
+	},
+	"scripts": {
+		"checktype": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@types/node": "catalog:",
+		"@typescript/native": "catalog:",
+		"@vocawiki/tsconfig": "catalog:",
+		"radashi": "catalog:"
+	},
+	"peerDependencies": {
+		"lightningcss": "catalog:",
+		"rolldown": "catalog:"
+	}
+}

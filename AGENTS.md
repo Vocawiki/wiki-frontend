@@ -9,13 +9,13 @@
 优先使用以下包或项目提供的功能，避免造轮子：
 
 - TypeScript类型：
-  - `type-fest`：[文档](node_modules/type-fest/readme.md)。
+  - `type-fest`：[文档](https://github.com/sindresorhus/type-fest)。
 - 工具函数（utilities/helpers）：
   - `radashi`：无一览文档，可查看模块导出与文档注释。
 
     虽然`radashi`提供了`isArray`、`isBoolean`等判断类型的函数，不过本项目更倾向于直接使用`Array.isArray`、`typeof value === 'boolean'`等原生方式判断类型，这样更加透明。`isXxx`可用作回调函数，如`array.filter(isBoolean)`，避免重复定义。
 
-  - `ts-extras`：[文档](node_modules/ts-extras/readme.md)。
+  - `ts-extras`：[文档](https://github.com/sindresorhus/ts-extras)。
 - 校验库：`zod`。
 - Tailwind CSS：
   - `cn`（与shadcn/ui的`cn`完全相同，`import { cn } from 'cn'`）。

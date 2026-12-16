@@ -2,7 +2,7 @@
 
 @import "tailwindcss/theme.css" layer(theme);
 
-@source not inline("container");
+@source "../../render-service/src";
 /* [[Help:CSS工具类、变量]]中明确提及的 */
 @source inline(
 	"select-none hidden font-main font-mono text-xs text-sm text-base text-lg text-xl visually-hidden image-pixelated image-rendering-auto"

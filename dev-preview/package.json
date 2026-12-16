@@ -24,17 +24,17 @@
 		"zod": "catalog:"
 	},
 	"devDependencies": {
-		"@rolldown/plugin-babel": "^0.3.2",
+		"@rolldown/plugin-babel": "catalog:",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/fs-extra": "catalog:",
 		"@types/react": "catalog:",
 		"@types/react-dom": "catalog:",
 		"@typescript/native": "catalog:",
-		"@vitejs/plugin-react": "^6.3.1",
-		"@vitejs/plugin-rsc": "^0.5.41",
+		"@vitejs/plugin-react": "catalog:",
+		"@vitejs/plugin-rsc": "catalog:",
+		"@vocawiki/bundler-config": "workspace:*",
 		"@vocawiki/tsconfig": "catalog:",
 		"@vocawiki/typing": "workspace:*",
-		"babel-plugin-react-compiler": "^1.0.0",
 		"tsx": "catalog:",
 		"type-fest": "catalog:",
 		"vite": "catalog:"

@@ -1,4 +1,3 @@
-// oxlint-disable import/extensions -- vite.config.ts需要始终写后缀
 import { fileURLToPath } from 'node:url'
 
 import babel from '@rolldown/plugin-babel'
@@ -7,8 +6,7 @@ import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import rsc from '@vitejs/plugin-rsc'
 import { defineConfig } from 'vite'
 
-import { IS_DEVELOPMENT } from '../wiki-contents/lib/config.ts'
-import { lightningCSSOptions } from '../wiki-contents/scripts/build/compilers/css-compiler.ts'
+import { lightningCSSOptions } from '@vocawiki/bundler-config/lightningcss'
 
 /** 转换为Vite惯用的路径写法（正斜杠、以斜杠结尾） */
 function toViteDir(url: URL): string {
@@ -43,7 +41,7 @@ export default defineConfig({
 		transformer: 'lightningcss',
 		lightningcss: {
 			...lightningCSSOptions,
-			errorRecovery: IS_DEVELOPMENT,
+			errorRecovery: process.env.NODE_ENV !== 'production',
 		},
 	},
 

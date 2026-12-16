@@ -1,6 +1,12 @@
-import react from '@vitejs/plugin-react'
+import babel from '@rolldown/plugin-babel'
+import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import rsc from '@vitejs/plugin-rsc'
 import { defineConfig } from 'vite'
+
+import { lightningCSSOptions } from '@vocawiki/bundler-config/lightningcss'
+import { baseOutputOptions, codeSplittingOptions } from '@vocawiki/bundler-config/rolldown'
+
+const IS_PRODUCTION = process.env.NODE_ENV !== 'production'
 
 /**
  * 三个环境：
@@ -28,7 +34,18 @@ export default defineConfig(({ command }) => ({
 		// 也就是我们的 Elysia 应用。
 		rsc(),
 		react(),
+		babel({
+			presets: [reactCompilerPreset()],
+		}),
 	],
+
+	css: {
+		transformer: 'lightningcss',
+		lightningcss: {
+			...lightningCSSOptions,
+			errorRecovery: !IS_PRODUCTION,
+		},
+	},
 
 	environments: {
 		rsc: {
@@ -56,6 +73,12 @@ export default defineConfig(({ command }) => ({
 				rolldownOptions: {
 					input: {
 						index: './src/framework/entry.browser.ts',
+					},
+					output: {
+						...baseOutputOptions,
+						codeSplitting: codeSplittingOptions,
+						entryFileNames: '[name]-[hash].js',
+						chunkFileNames: IS_PRODUCTION ? 'chunk-[hash].js' : '[name]-[hash].js',
 					},
 				},
 			},
