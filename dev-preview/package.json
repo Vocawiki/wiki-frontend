@@ -34,9 +34,7 @@
 		"@vitejs/plugin-rsc": "^0.5.41",
 		"@vocawiki/tsconfig": "catalog:",
 		"@vocawiki/typing": "workspace:*",
-		"@vocawiki/wiki-contents": "workspace:*",
 		"babel-plugin-react-compiler": "^1.0.0",
-		"lightningcss": "^1.33.0",
 		"tsx": "catalog:",
 		"type-fest": "catalog:",
 		"vite": "catalog:"

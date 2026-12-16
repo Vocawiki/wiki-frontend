@@ -1,7 +1,7 @@
 import type { LicenseField, LicenseGroup } from './types'
 import { escapeTemplateParam } from './utils'
 
-export const CC_VERSIONS = ['4.0', '3.0', '2.5', '2.0', '1.0']
+const CC_VERSIONS = ['4.0', '3.0', '2.5', '2.0', '1.0']
 
 const ccFields = (): LicenseField[] => [
 	{ key: 'ver', label: '版本', type: 'select', options: CC_VERSIONS, def: '4.0' },

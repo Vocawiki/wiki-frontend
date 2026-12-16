@@ -3,10 +3,6 @@
 	"compilerOptions": {
 		"target": "esnext",
 		"module": "esnext",
-		"lib": ["ESNext", "DOM"],
-		"paths": {
-			"~/*": ["../wiki-contents/src/*"],
-			"@/*": ["../wiki-contents/*"]
-		}
+		"lib": ["ESNext", "DOM"]
 	}
 }

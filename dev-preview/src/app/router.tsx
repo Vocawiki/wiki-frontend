@@ -3,8 +3,7 @@ import { withBaseURL } from '@vocawiki/wiki'
 import type { ComponentType } from 'react'
 import type { IsEqual } from 'type-fest'
 
-import { ExternalLink } from '~/components/external-link'
-
+import { ExternalLink } from '../../../wiki-contents/src/components/external-link'
 import { BackButton } from './back-button'
 import { ComponentPreview } from './component-preview'
 import { RENDER_SERVICE_URL } from './config'

@@ -406,15 +406,9 @@ importers:
       '@vocawiki/typing':
         specifier: workspace:*
         version: link:../packages/typing
-      '@vocawiki/wiki-contents':
-        specifier: workspace:*
-        version: link:../wiki-contents
       babel-plugin-react-compiler:
         specifier: ^1.0.0
         version: 1.0.0
-      lightningcss:
-        specifier: ^1.33.0
-        version: 1.33.0
       tsx:
         specifier: 'catalog:'
         version: 4.23.15
@@ -679,6 +673,9 @@ importers:
       '@types/fs-extra':
         specifier: ^11.0.4
         version: 11.0.4
+      '@types/oojs-ui':
+        specifier: ^0.50.0
+        version: 0.50.0
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -2046,6 +2043,9 @@ packages:
 
   '@types/oojs-ui@0.46.4':
     resolution: {integrity: sha512-tpQyPjxr6FhMRNaactbjNXkr4uCsKNQMOVNJiAO5AvzxoPddChNZp4gG37Pm80jAeDP11k9ww4durnEjzqqKsQ==}
+
+  '@types/oojs-ui@0.50.0':
+    resolution: {integrity: sha512-ymTtszJuxtH2ojT9m8EbuLqBshBuqNTAWVc1RGlPr/iBq6xIWzPkuYxw5zGhlAcnSahvVx3UerN/0hA5Slfb3w==}
 
   '@types/oojs@7.0.7':
     resolution: {integrity: sha512-l99Ab1s+EhCWR/38z5VI3aimTT9QZNjpd3JlJnECHXq6uJ/osLchkkhVfY7ANeOMVT978LawYO4JyOYPQO7VLQ==}
@@ -3954,6 +3954,11 @@ snapshots:
       undici-types: 8.9.0
 
   '@types/oojs-ui@0.46.4':
+    dependencies:
+      '@types/jquery': 3.5.34
+      '@types/oojs': 7.0.7
+
+  '@types/oojs-ui@0.50.0':
     dependencies:
       '@types/jquery': 3.5.34
       '@types/oojs': 7.0.7
