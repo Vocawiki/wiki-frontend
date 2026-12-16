@@ -1,7 +1,8 @@
 'use client'
 
-import { normalizeWikiTitleForURL, withBaseURL } from '@vocawiki/wiki'
 import type { ReactNode } from 'react'
+
+import { normalizeWikiTitleForURL, withBaseURL } from '@vocawiki/wiki'
 
 export function DevPreviewImageLink({
 	fileName,

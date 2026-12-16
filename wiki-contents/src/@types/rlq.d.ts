@@ -1,8 +1,9 @@
 // 参考：
 // https://doc.wikimedia.org/mediawiki-core/1.45.6/js/mediawiki.base_mediawiki.base.js.html
 
-import type { ErrorType } from '@vocawiki/typing'
 import type { IsNever, Tag, Tagged } from 'type-fest'
+
+import type { ErrorType } from '@vocawiki/typing'
 
 type DependenciesReadyHandler = Parameters<typeof mw.loader.using>[1]
 

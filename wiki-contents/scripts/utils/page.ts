@@ -1,5 +1,6 @@
-import { wikiTitleToFileName } from '@vocawiki/wiki/file-system'
 import { outputFile } from 'fs-extra/esm'
+
+import { wikiTitleToFileName } from '@vocawiki/wiki/file-system'
 
 import { PAGES_DIR } from '../config'
 

@@ -1,5 +1,6 @@
-import { normalizeWikiTitleForURL, withBaseURL } from '@vocawiki/wiki'
 import { Md5 } from 'ts-md5'
+
+import { normalizeWikiTitleForURL, withBaseURL } from '@vocawiki/wiki'
 
 type ThumbaleImageProps = { originalWidth: number; originalHeight: number } & (
 	| { width: number; height?: number }

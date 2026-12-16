@@ -1,7 +1,8 @@
 import path from 'node:path'
 
-import { fileNameToWikiTitle } from '@vocawiki/wiki/file-system'
 import { globby } from 'globby'
+
+import { fileNameToWikiTitle } from '@vocawiki/wiki/file-system'
 
 import { PAGES_DIR } from '../scripts/config'
 

@@ -1,7 +1,8 @@
-import type { Expect } from '@vocawiki/typing'
-import { withBaseURL } from '@vocawiki/wiki'
 import type { ComponentType } from 'react'
 import type { IsEqual } from 'type-fest'
+
+import type { Expect } from '@vocawiki/typing'
+import { withBaseURL } from '@vocawiki/wiki'
 
 import { ExternalLink } from '../../../wiki-contents/src/components/external-link'
 import { BackButton } from './back-button'

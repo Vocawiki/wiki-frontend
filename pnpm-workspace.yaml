@@ -10,11 +10,11 @@ catalog:
   '@types/react': ^19.3.3
   '@types/react-dom': ^19.3.0
   '@typescript/native': 'npm:typescript@^7.0.2'
-  '@vocawiki/oxfmt-config': ^0.1.2
-  '@vocawiki/oxlint-config': ^0.1.2
-  '@vocawiki/tsconfig': ^0.1.2
+  '@vocawiki/oxfmt-config': ^0.2.0
+  '@vocawiki/oxlint-config': ^0.2.0
+  '@vocawiki/tsconfig': ^0.2.0
   globby: ^16.2.4
-  oxfmt: ^0.82.0
+  oxfmt: ^0.83.0
   oxlint: ^1.98.0
   oxlint-tsgolint: ^7.0.2009
   p-props: ^6.1.0

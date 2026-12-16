@@ -1,6 +1,7 @@
+import type { NonEmptyTuple, Promisable, Tagged } from 'type-fest'
+
 import type { ErrorType } from '@vocawiki/typing'
 import type { ContentModel } from '@vocawiki/wiki/types'
-import type { NonEmptyTuple, Promisable, Tagged } from 'type-fest'
 
 /**
  * 用户权限

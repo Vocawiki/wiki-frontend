@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
 
+import type { Arrayable, IsEqual, Promisable } from 'type-fest'
+
 import type { Expect } from '@vocawiki/typing'
 import type { ContentModel } from '@vocawiki/wiki/types'
-import type { Arrayable, IsEqual, Promisable } from 'type-fest'
 
 import type { ScriptBuildEntry } from '../types'
 import type { Stage, StageOutput } from './stage'

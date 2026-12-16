@@ -1,5 +1,6 @@
-import { islandCatalog } from '@vocawiki/render-service'
 import { globby } from 'globby'
+
+import { islandCatalog } from '@vocawiki/render-service'
 
 interface PageBase {
 	readonly fullPageName: string

@@ -1,6 +1,6 @@
-import { formatNumber } from '@vocawiki/format'
 import { cn } from 'cn'
 
+import { formatNumber } from '@vocawiki/format'
 import { WikiImageServerOnly } from '~/components/wiki-image/server'
 import * as Wiki from '~/components/wikitext'
 

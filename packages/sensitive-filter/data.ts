@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
 
-import { graphemesOf } from '@vocawiki/utils/string'
 import { convertPathToPattern, globby } from 'globby'
 import { Mint } from 'mint-filter'
 import PQueue from 'p-queue'
+
+import { graphemesOf } from '@vocawiki/utils/string'
 
 // TODO: 有些词库用到的格式不一样，比如有的用到了“*”，这里没处理
 

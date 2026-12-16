@@ -1,12 +1,12 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 
-import type { Expect } from '@vocawiki/typing'
-import { normalizeWikiTitle } from '@vocawiki/wiki'
 import pMap from 'p-map'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { IsEqual } from 'type-fest'
 
+import type { Expect } from '@vocawiki/typing'
+import { normalizeWikiTitle } from '@vocawiki/wiki'
 import { SOURCE_DIR_EMBEDDABLE_HTML } from '@/scripts/config'
 import { getFileInfo } from '@/scripts/utils/file-info'
 import { writeBuiltPage } from '@/scripts/utils/page'

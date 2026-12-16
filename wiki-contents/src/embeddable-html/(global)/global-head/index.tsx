@@ -1,10 +1,10 @@
 import '@/lib/server-only'
 
-import { ASSETS_ROUTE_PATH } from '@vocawiki/constants'
-import { stringHash } from '@vocawiki/utils/hash'
 import { outputFile } from 'fs-extra/esm'
 import pProps from 'p-props'
 
+import { ASSETS_ROUTE_PATH } from '@vocawiki/constants'
+import { stringHash } from '@vocawiki/utils/hash'
 import { compileJS, compileCSS } from '@/scripts/build/compilers'
 import { ASSETS_DIR, SOURCE_PATH_TAILWIND_THEME } from '@/scripts/config'
 import type { InferGetStaticPropsType, GetStaticProps } from '@/tools/embeddable-html'

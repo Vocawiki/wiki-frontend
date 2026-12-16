@@ -10,6 +10,8 @@
 import fs from 'node:fs/promises'
 import posixPath from 'node:path/posix'
 
+import pMap from 'p-map'
+
 import { ASSETS_ROUTE_PATH } from '@vocawiki/constants'
 import { baseDir as assetsBaseDir } from '@vocawiki/wiki-contents/assets'
 import nondefaultContentModels from '@vocawiki/wiki-contents/nondefault-content-models.json' with { type: 'json' }
@@ -18,7 +20,6 @@ import {
 	getWikiPagesFilePaths,
 	baseDir as wikiPagesBaseDir,
 } from '@vocawiki/wiki-contents/wiki-pages'
-import pMap from 'p-map'
 
 import type { Page } from './types'
 

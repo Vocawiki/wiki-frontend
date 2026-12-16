@@ -8,11 +8,12 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 
-import { objectify } from '@vocawiki/utils/array'
-import type { Base64String } from '@vocawiki/utils/string'
 import Cloudflare, { type Uploadable } from 'cloudflare'
 import pMap from 'p-map'
 import { pick } from 'radashi'
+
+import { objectify } from '@vocawiki/utils/array'
+import type { Base64String } from '@vocawiki/utils/string'
 
 import { getCfDeployConfig } from '../config'
 import type { AssetsState } from '../types'

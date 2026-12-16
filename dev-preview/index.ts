@@ -1,8 +1,9 @@
 import path from 'node:path'
 
-import { withBaseURL } from '@vocawiki/wiki'
 import { outputFile, pathExists, readJson, remove } from 'fs-extra/esm'
 import * as z from 'zod'
+
+import { withBaseURL } from '@vocawiki/wiki'
 
 /** 开发预览时，站点样式的缓存时长 */
 const WIKI_STYLES_CACHE_TTL = Temporal.Duration.from({ hours: 12 })

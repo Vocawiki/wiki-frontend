@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
 import { parseArgs } from 'node:util'
 
+import PQueue from 'p-queue'
+import type { MediaWikiApi } from 'wiki-saikou'
+
 import { comparePath } from '@vocawiki/utils/path'
 import { toSorted } from '@vocawiki/utils/record'
 import { getWikiTitleInfo, type NamespaceName } from '@vocawiki/wiki'
-import PQueue from 'p-queue'
-import type { MediaWikiApi } from 'wiki-saikou'
 
 import {
 	deletePage,

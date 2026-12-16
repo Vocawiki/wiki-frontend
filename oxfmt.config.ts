@@ -1,5 +1,6 @@
-import baseConfig from '@vocawiki/oxfmt-config'
 import { defineConfig } from 'oxfmt'
+
+import baseConfig from '@vocawiki/oxfmt-config'
 
 export default defineConfig({
 	...baseConfig,
@@ -16,6 +17,7 @@ export default defineConfig({
 	sortImports: {
 		...baseConfig.sortImports,
 		customGroups: [
+			...baseConfig.sortImports.customGroups,
 			{
 				groupName: 'directive_like',
 				elementNamePattern: ['@/lib/server-only'],

@@ -1,5 +1,4 @@
 import { BRANCH_NAME, REPO_URL } from '@vocawiki/constants'
-
 import { PACKAGE_DIR_IN_REPO } from '@/scripts/config'
 
 function sourceFileURL(path: string) {

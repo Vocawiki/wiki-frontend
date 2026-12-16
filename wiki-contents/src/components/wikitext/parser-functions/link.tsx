@@ -1,8 +1,8 @@
-import { normalizeWikiTitle } from '@vocawiki/wiki'
 import { assert } from 'radashi'
 import type { ComponentProps, ReactNode } from 'react'
 import type { ObjectEntries } from 'type-fest'
 
+import { normalizeWikiTitle } from '@vocawiki/wiki'
 import { SHOULD_CONVERT_WIKITEXT_TO_HTML } from '@/lib/config'
 import { WikiExternalLink, WikiInternalLink } from '~/components/wiki-link'
 

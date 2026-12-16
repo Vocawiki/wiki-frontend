@@ -1,6 +1,7 @@
+import * as z from 'zod'
+
 import { comparePath } from '@vocawiki/utils/path'
 import { contentModelSchema, type ContentModel } from '@vocawiki/wiki/types'
-import * as z from 'zod'
 
 const isoDatetimeToInstant = z.codec(z.iso.datetime(), z.instanceof(Temporal.Instant), {
 	decode: (isoString) => Temporal.Instant.from(isoString),

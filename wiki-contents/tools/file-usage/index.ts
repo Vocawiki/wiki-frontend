@@ -1,5 +1,6 @@
-import { comparePath } from '@vocawiki/utils/path'
 import { outputJson } from 'fs-extra/esm'
+
+import { comparePath } from '@vocawiki/utils/path'
 
 import { REFERENCED_FILES_PATH } from '../../scripts/config'
 

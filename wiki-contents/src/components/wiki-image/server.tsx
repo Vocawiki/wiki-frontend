@@ -2,10 +2,10 @@ import '@/lib/server-only'
 
 import assert from 'node:assert/strict'
 
-import { normalizeWikiTitle } from '@vocawiki/wiki'
 import PQueue from 'p-queue'
 import { sleep } from 'radashi'
 
+import { normalizeWikiTitle } from '@vocawiki/wiki'
 import { MwApiCall } from '@/lib/mw-api'
 import { referenceFile } from '@/tools/file-usage'
 

@@ -1,6 +1,7 @@
+import { defineConfig } from 'oxlint'
+
 import type { KnownRuleMap } from '@vocawiki/oxlint-config'
 import baseConfig from '@vocawiki/oxlint-config/react'
-import { defineConfig } from 'oxlint'
 
 export default defineConfig({
 	...baseConfig,

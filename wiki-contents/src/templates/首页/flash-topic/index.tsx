@@ -1,7 +1,7 @@
-import { formatNumber } from '@vocawiki/format'
 import { cn } from 'cn'
 import type { CSSProperties } from 'react'
 
+import { formatNumber } from '@vocawiki/format'
 import { WikiImageServerOnly } from '~/components/wiki-image/server'
 import * as Wiki from '~/components/wikitext'
 

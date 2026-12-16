@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 
 import babel from '@rolldown/plugin-babel'
-import { ASSETS_ROUTE_PATH } from '@vocawiki/constants'
 import PQueue from 'p-queue'
 import {
 	rolldown,
@@ -13,6 +12,7 @@ import {
 import { objectEntries } from 'ts-extras'
 import type { Promisable } from 'type-fest'
 
+import { ASSETS_ROUTE_PATH } from '@vocawiki/constants'
 import { IS_PRODUCTION } from '@/lib/config'
 import { ASSETS_DIR_IN_OUTPUT_DIR, OUTPUT_DIR, PAGES_DIR_IN_OUTPUT_DIR } from '@/scripts/config'
 

@@ -1,6 +1,7 @@
-import { graphemesOf } from '@vocawiki/utils/string'
 import { assert } from 'radashi'
 import type { ValueOf, ObjectEntries } from 'type-fest'
+
+import { graphemesOf } from '@vocawiki/utils/string'
 
 // 构建时会被打包器替换为字面量，故只声明用到的部分，避免引入Node的类型
 declare const process: { readonly env: Readonly<Record<string, string | undefined>> }

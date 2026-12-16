@@ -1,9 +1,9 @@
-import type { Expect } from '@vocawiki/typing'
-import { wikiTitleToFileName } from '@vocawiki/wiki/file-system'
 import { emptyDir, outputJson } from 'fs-extra/esm'
 import { noop } from 'radashi'
 import type { IsEqual, Promisable } from 'type-fest'
 
+import type { Expect } from '@vocawiki/typing'
+import { wikiTitleToFileName } from '@vocawiki/wiki/file-system'
 import { saveReferencedFiles } from '@/tools/file-usage'
 
 import { NONDEFAULT_CONTENT_MODELS_PATH, OUTPUT_DIR, PAGES_DIR_IN_OUTPUT_DIR } from '../config'

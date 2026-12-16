@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 
-import { comparePath } from '@vocawiki/utils/path'
 import type { Simplify } from 'type-fest'
 
+import { comparePath } from '@vocawiki/utils/path'
 import type { GadgetMeta } from '@/tools/gadget'
 
 import { getGadgetSourceFileInfo } from './file-info'

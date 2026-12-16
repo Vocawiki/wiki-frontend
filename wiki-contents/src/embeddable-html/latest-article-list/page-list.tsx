@@ -1,11 +1,11 @@
 'use client'
 
-import { graphemesOf } from '@vocawiki/utils/string'
 import { cn } from 'cn'
 import { FastAverageColor } from 'fast-average-color'
 import { mapify } from 'radashi'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
+import { graphemesOf } from '@vocawiki/utils/string'
 import { MwApiCall } from '@/lib/mw-api'
 import { HorizontalScrollArea } from '~/components/ui/scroll-area'
 import { WikiInternalLink } from '~/components/wiki-link'

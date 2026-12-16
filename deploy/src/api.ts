@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
 
-import { REPO_NAME, WIKI_API_URL } from '@vocawiki/constants'
 import {
 	MediaWikiApi,
 	MediaWikiApiError,
 	type FexiosFinalContext,
 	type MwApiResponse,
 } from 'wiki-saikou'
+
+import { REPO_NAME, WIKI_API_URL } from '@vocawiki/constants'
 
 import { DEPLOYMENT_STATE_PAGE_TITLE } from './config'
 import { parseDeploymentStateString } from './deployment-state'
