@@ -16,6 +16,7 @@
 		"@vocawiki/wiki": "workspace:*",
 		"@vocawiki/wiki-contents": "workspace:*",
 		"cloudflare": "^7.5.0",
+		"fs-extra": "catalog:",
 		"p-map": "^7.1.1",
 		"p-queue": "catalog:",
 		"radashi": "catalog:",
@@ -23,6 +24,7 @@
 		"zod": "catalog:"
 	},
 	"devDependencies": {
+		"@types/fs-extra": "catalog:",
 		"@typescript/native": "catalog:",
 		"@vocawiki/tsconfig": "catalog:",
 		"tsx": "catalog:"

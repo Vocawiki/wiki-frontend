@@ -7,6 +7,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
 import path from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
 
 import Cloudflare, { type Uploadable } from 'cloudflare'
 import pMap from 'p-map'
@@ -31,23 +32,42 @@ import {
 export async function deployWorker({
 	client,
 	previousAssetsState,
+	dryRun,
 }: {
-	client: Cloudflare
 	previousAssetsState: AssetsState
-}): Promise<AssetsState> {
-	const config = getCfDeployConfig()
+} & (
+	| {
+			client: Cloudflare
+			dryRun?: false
+	  }
+	| {
+			client?: never
+			dryRun: true
+	  }
+)): Promise<AssetsState> {
 	console.log('🚀 Starting Worker creation and deployment with static assets...')
 
 	console.log('📝 Creating asset manifest...')
 	const { cfManifest, hashToFileInfo, newAssetsState } = await createCfManifest(assetPaths, {
 		previousAssetsState,
 	})
-	try {
-		assert.notDeepStrictEqual(newAssetsState, previousAssetsState)
-	} catch {
+	const assetsChanged = !isDeepStrictEqual(newAssetsState, previousAssetsState)
+
+	if (dryRun) {
+		console.log(
+			assetsChanged
+				? `🧪 Dry run：资产有变化，将部署Worker（manifest共${Object.keys(cfManifest).length}个文件）`
+				: '资产没有变化，将跳过Worker部署',
+		)
+		return newAssetsState
+	}
+
+	if (!assetsChanged) {
 		console.log('资产没有变化，跳过Worker部署')
 		return newAssetsState
 	}
+
+	const config = getCfDeployConfig()
 
 	let worker
 	try {

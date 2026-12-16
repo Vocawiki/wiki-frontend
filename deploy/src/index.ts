@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
+import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 
+import { outputFile } from 'fs-extra/esm'
 import PQueue from 'p-queue'
 import type { MediaWikiApi } from 'wiki-saikou'
 
@@ -30,6 +32,9 @@ import {
 
 const namespacePrecedence: NamespaceName[] = ['HTML', 'MediaWiki', 'Template']
 
+/** dry run时拟写入的部署状态保存位置 */
+const DRY_RUN_STATE_PATH = fileURLToPath(new URL('../dist/Deployment.json', import.meta.url))
+
 const { values: args } = parseArgs({
 	args: process.argv,
 	options: {
@@ -41,6 +46,9 @@ const { values: args } = parseArgs({
 		},
 		tag: {
 			type: 'string',
+		},
+		'dry-run': {
+			type: 'boolean',
 		},
 		help: {
 			type: 'boolean',
@@ -56,6 +64,9 @@ if (args.help) {
 	console.log('      --summary <val>     编辑摘要')
 	console.log('      --commit-sha <val>  commit SHA，默认取GITHUB_SHA')
 	console.log('      --tag <val>         发布标签（如v2026.1213.1400），只用于生成编辑摘要')
+	console.log(
+		'      --dry-run           只计算部署结果，不实际部署；状态保存到dist/Deployment.json',
+	)
 	console.log('  -h, --help              显示帮助')
 } else {
 	const commitSha = args['commit-sha'] ?? process.env.GITHUB_SHA
@@ -75,26 +86,32 @@ if (args.help) {
 			releaseTag: args.tag,
 			runId: process.env.GITHUB_RUN_ID,
 		},
+		{ dryRun: args['dry-run'] ?? false },
 	)
 }
 
 async function deploy(
 	{ pages, referencedFiles }: { pages: Page[]; referencedFiles: Set<string> },
 	ctx: DeploymentContext,
+	{ dryRun }: { dryRun: boolean },
 ) {
 	const deployStartedAt = Temporal.Now.instant()
-	const api = await getApi()
+	const api = await getApi({ login: !dryRun })
 	const previousDeploymentState = await getDeployState(api)
 	if (previousDeploymentState.lockedBy !== undefined) {
 		throw new Error(`有进程正在部署，上锁者：${previousDeploymentState.lockedBy}`)
 	}
 
-	await lockDeploymentState(api, ctx, previousDeploymentState)
+	if (!dryRun) {
+		await lockDeploymentState(api, ctx, previousDeploymentState)
+	}
 
 	try {
-		const assetsState = await deployCloudflareWorker(previousDeploymentState.assets)
+		const assetsState = await deployCloudflareWorker(previousDeploymentState.assets, {
+			dryRun,
+		})
 		const workerDeployFinishedAt = Temporal.Now.instant()
-		await deployWikiPages(api, ctx, previousDeploymentState, pages)
+		await deployWikiPages(api, ctx, previousDeploymentState, pages, { dryRun })
 		const deployFinishedAt = Temporal.Now.instant()
 
 		const newTrashState = await cleanTrash(
@@ -103,6 +120,7 @@ async function deploy(
 			previousDeploymentState,
 			pages,
 			deployFinishedAt,
+			{ dryRun },
 		)
 		const cleanFinishedAt = Temporal.Now.instant()
 
@@ -134,17 +152,27 @@ async function deploy(
 			cleanFinishedAt,
 		})
 
+		const stateJson = JSON.stringify(newDeploymentState, null, '\t')
+
+		if (dryRun) {
+			await outputFile(DRY_RUN_STATE_PATH, `${stateJson}\n`, 'utf-8')
+			console.log(`🧪 Dry run：未修改线上内容，部署状态已保存到 ${DRY_RUN_STATE_PATH}`)
+			return
+		}
+
 		await api.postWithEditToken({
 			action: 'edit',
 			title: DEPLOYMENT_STATE_PAGE_TITLE,
-			text: JSON.stringify(newDeploymentState, null, '\t'),
+			text: stateJson,
 			summary: `部署完成${deploymentSpecifier(ctx)}`,
 			tags: 'Bot',
 			notminor: true,
 			bot: true,
 		})
 	} catch (error) {
-		await unlockDeploymentState(api, ctx, previousDeploymentState)
+		if (!dryRun) {
+			await unlockDeploymentState(api, ctx, previousDeploymentState)
+		}
 		throw error
 	}
 }
@@ -154,6 +182,7 @@ async function deployWikiPages(
 	ctx: DeploymentContext,
 	previousDeploymentState: DeploymentState,
 	pages: Page[],
+	{ dryRun }: { dryRun: boolean },
 ) {
 	const previousPages = previousDeploymentState.pages
 	const deployQueue = new PQueue({ concurrency: 2 })
@@ -164,21 +193,27 @@ async function deployWikiPages(
 		return hash === prev.hash && contentModel === prev.contentModel
 	}
 
-	await deployQueue.addAll(
-		pages
-			.filter((page) => !canSkipDeploy(page))
-			.toSorted((a, b) => {
-				const nsA = getWikiTitleInfo(a.title).namespace.name
-				const nsB = getWikiTitleInfo(b.title).namespace.name
-				const nsAIndex = namespacePrecedence.indexOf(nsA)
-				const nsBIndex = namespacePrecedence.indexOf(nsB)
-				if (nsAIndex === -1 && nsBIndex === -1) return 0
-				if (nsAIndex === -1) return 1
-				if (nsBIndex === -1) return -1
-				return nsAIndex - nsBIndex
-			})
-			.map((page) => () => deployPage(api, ctx, page)),
-	)
+	const pagesToDeploy = pages
+		.filter((page) => !canSkipDeploy(page))
+		.toSorted((a, b) => {
+			const nsA = getWikiTitleInfo(a.title).namespace.name
+			const nsB = getWikiTitleInfo(b.title).namespace.name
+			const nsAIndex = namespacePrecedence.indexOf(nsA)
+			const nsBIndex = namespacePrecedence.indexOf(nsB)
+			if (nsAIndex === -1 && nsBIndex === -1) return 0
+			if (nsAIndex === -1) return 1
+			if (nsBIndex === -1) return -1
+			return nsAIndex - nsBIndex
+		})
+
+	if (dryRun) {
+		console.log(
+			`🧪 Dry run：将更新 ${pagesToDeploy.length} 个页面，${pages.length - pagesToDeploy.length} 个页面未变化`,
+		)
+		return
+	}
+
+	await deployQueue.addAll(pagesToDeploy.map((page) => () => deployPage(api, ctx, page)))
 }
 
 async function cleanTrash(
@@ -187,12 +222,19 @@ async function cleanTrash(
 	previousDeploymentState: DeploymentState,
 	pages: Page[],
 	deployFinishedAt: Temporal.Instant,
+	{ dryRun }: { dryRun: boolean },
 ): Promise<DeploymentTrash> {
 	const { newTrashState, pagesToDelete } = toNewTrashState(previousDeploymentState.trash, {
 		previousTitles: Object.keys(previousDeploymentState.pages),
 		currentTitles: pages.map(({ title }) => title),
 		deployFinishedAt,
 	})
+
+	if (dryRun) {
+		console.log(`🧪 Dry run：将删除 ${pagesToDelete.length} 个超过7天的无用页面`)
+		return newTrashState
+	}
+
 	const cleanQueue = new PQueue({ concurrency: 1 })
 	await cleanQueue.addAll(pagesToDelete.map((title) => () => deletePage(api, ctx, title)))
 

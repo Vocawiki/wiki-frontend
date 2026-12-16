@@ -23,16 +23,19 @@ function prettyJsonStringify(value: any) {
 	return JSON.stringify(value, undefined, 2)
 }
 
-export async function getApi() {
-	const { DEPLOY_USERNAME: username, DEPLOY_PASSWORD: password } = process.env
-	assert(username && password, '环境变量中需要有用户名和密码')
-
+export async function getApi({ login = true }: { login?: boolean } = {}) {
 	const api = new MediaWikiApi({
 		baseURL: WIKI_API_URL,
 		defaultParams: { action: 'query', format: 'json', formatversion: 2 },
 		throwOnApiError: true,
 	})
-	await api.login(username, password)
+
+	if (login) {
+		const { DEPLOY_USERNAME: username, DEPLOY_PASSWORD: password } = process.env
+		assert(username && password, '环境变量中需要有用户名和密码')
+		await api.login(username, password)
+	}
+
 	return api
 }
 
