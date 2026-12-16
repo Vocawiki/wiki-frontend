@@ -1,4 +1,5 @@
 import type { ErrorType } from '@vocawiki/typing'
+import type { ContentModel } from '@vocawiki/wiki/types'
 import type { NonEmptyTuple, Promisable, Tagged } from 'type-fest'
 
 /**
@@ -112,21 +113,6 @@ export type PageAction =
 	| 'credits'
 	| 'info'
 	| 'revisiondelete'
-/**
- * 支持的内容模型
- */
-export type ContentModel =
-	| 'Scribunto'
-	| 'bodyhtml'
-	| 'css'
-	| 'headhtml'
-	| 'html'
-	| 'javascript'
-	| 'json'
-	| 'sanitized-css'
-	| 'text'
-	| 'vue'
-	| 'wikitext'
 
 export type Skin = 'citizen' | 'vector' | 'vector-2022'
 
