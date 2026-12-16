@@ -1,0 +1,34 @@
+name: 检查代码
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# 同一分支只保留最新的一次检查
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          runtime: node@26
+          cache: true
+          require-lockfile: true
+      - name: 检查格式
+        run: pnpm run fmt:check
+      - name: 检查代码问题
+        run: pnpm run lint
+      - name: 构建
+        env:
+          NODE_ENV: production
+        run: pnpm run build
+      - name: 测试
+        run: pnpm run test

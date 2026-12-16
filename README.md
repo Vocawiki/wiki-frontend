@@ -40,6 +40,8 @@
 
 5. 提交（commit）、推送（push）更改。提交前须确保完成第4步。
 
+   推送到`main`与发起PR时，CI会再执行一次`pnpm run fmt:check`、`pnpm run lint`、`pnpm run build`与`pnpm run test`；不部署。
+
 > [!TIP]
 >
 > [AGENTS.md](AGENTS.md)中有一些开发建议，即使是人类也可参考。
