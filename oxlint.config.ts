@@ -29,22 +29,5 @@ export default defineConfig({
 				'typescript/require-await': 'off',
 			},
 		},
-		{
-			files: [
-				'*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}',
-				'wiki-contents/{lib,scripts,tools}/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}',
-				'wiki-contents/src/**/(meta).ts',
-			],
-			env: {
-				browser: true,
-				node: true,
-			},
-		},
-		{
-			files: ['wiki-contents/src/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
-			env: {
-				browser: true,
-			},
-		},
 	],
 })
