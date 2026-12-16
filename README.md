@@ -1,6 +1,6 @@
 # Vocawiki前端代码库
 
-[**Vocawiki**](https://voca.wiki)是一个基于[MediaWiki](https://www.mediawiki.org/wiki/MediaWiki)的百科网站。本项目构建的内容会部署至Vocawiki站内、Cloudflare Worker与渲染服务的容器——**推送形如`v2026.1213.1400`的标签时才会部署**，日常提交只跑检查，详见《[部署](docs/部署.md)》。部署状态可见[MediaWiki:Deployment.json](https://voca.wiki/MediaWiki:Deployment.json)。
+[**Vocawiki**](https://voca.wiki)是一个基于[MediaWiki](https://www.mediawiki.org/wiki/MediaWiki)的百科网站。本项目构建的内容会部署至Vocawiki站内、Cloudflare Worker与渲染服务的容器。部署状态可见[MediaWiki:Deployment.json](https://voca.wiki/MediaWiki:Deployment.json)。
 
 ## 开发步骤
 
@@ -41,6 +41,8 @@
 5. 提交（commit）、推送（push）更改。提交前须确保完成第4步。
 
    推送到`main`与发起PR时，CI会再执行一次`pnpm run fmt:check`、`pnpm run lint`、`pnpm run build`与`pnpm run test`；不部署。
+
+6. 要部署到Vocawiki，请推送一个形如`v2026.1213.1400`的标签，详见《[部署](docs/部署.md)》。
 
 > [!TIP]
 >
