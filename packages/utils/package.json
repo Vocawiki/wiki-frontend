@@ -7,7 +7,6 @@
 	"exports": {
 		"./array": "./array.ts",
 		"./hash": "./hash.ts",
-		"./html": "./html.ts",
 		"./path": "./path.ts",
 		"./react": "./react.ts",
 		"./record": "./record.ts",

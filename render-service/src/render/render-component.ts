@@ -1,4 +1,4 @@
-import { escapeHtml as escapeHtmlString } from '@vocawiki/utils/html'
+import { escapeHTML } from 'radashi'
 
 import type { IslandCatalog, IslandRenderer, IslandReport } from '../islands/types'
 import type { Logger } from '../logging'
@@ -48,7 +48,7 @@ function pickAssociations(report: IslandReport): ComponentAssociations | undefin
 
 /** 失败时也要有content：读者看到的是这一段 */
 function failureContent(componentName: string): TrustedHtmlString {
-	return `<strong class="error">组件“${escapeHtmlString(componentName)}”暂时不可用</strong>` as TrustedHtmlString
+	return `<strong class="error">组件“${escapeHTML(componentName)}”暂时不可用</strong>` as TrustedHtmlString
 }
 
 function buildFailure(
