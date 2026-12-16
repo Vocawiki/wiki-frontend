@@ -1,4 +1,4 @@
-// oxlint-disable typescript/consistent-type-imports prefer-spread typescript/no-unsafe-assignment typescript/no-unnecessary-boolean-literal-compare react/only-export-components
+// oxlint-disable typescript/consistent-type-imports prefer-spread typescript/no-unsafe-assignment typescript/no-unnecessary-boolean-literal-compare
 import {
 	renderToReadableStream,
 	createTemporaryReferenceSet,

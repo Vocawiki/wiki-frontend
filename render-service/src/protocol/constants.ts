@@ -11,6 +11,9 @@ export const PROTOCOL_HEADER = 'X-Component-Protocol-Version'
 /** MediaWiki扩展配置的URL应指向此处 */
 export const RENDER_PATH = '/api/v0/render'
 
+/** 组件清单，方便生成端（以及人）确认组件名有没有写错 */
+export const COMPONENTS_PATH = '/api/v0/components'
+
 export const HEALTH_PATH = '/healthz'
 
 /** 一次请求最多接受的组件数，防止单个页面的异常请求打爆服务 */

@@ -1,10 +1,7 @@
-import type { InferIslandProps } from '../../define'
-import type { IslandProps } from '../../types'
+import type { Props } from './(meta)'
 import { LikeButton } from './like-button'
-import type propsDefinition from './props'
 
 import './styles.css'
-type Props = InferIslandProps<typeof propsDefinition> & IslandProps
 
 // 服务端组件里用普通 `<style>`：它不会被React提升，留在容器内，随片段一起插入页面
 const STYLES = `.example-card {

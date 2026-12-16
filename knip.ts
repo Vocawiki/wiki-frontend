@@ -16,7 +16,7 @@ export default {
 			entry: [
 				'src/framework/entry.{browser.ts,ssr.tsx}',
 				// 组件由 import.meta.glob 动态引入，knip 看不出来
-				'src/islands/components/**/{index.tsx,props.ts}',
+				'src/islands/components/*/{index.tsx,(meta).ts}',
 			],
 		},
 		'wiki-contents': {

@@ -113,7 +113,7 @@ async function createApplication(): Promise<Application> {
 		config.assetsOrigin || (import.meta.env.DEV ? `http://localhost:${config.port}` : undefined),
 	)
 
-	// 组件名写错、props.ts 与 index.tsx 对不上，都在这儿暴露，而不是等到线上请求
+	// 组件名写错、(meta).ts 与 index.tsx 对不上，都在这儿暴露，而不是等到线上请求
 	const problems = findIslandProblems(islandCatalog.names(), listIslandComponentNames())
 	if (problems.length > 0) {
 		for (const problem of problems) log.error(`组件定义有问题：${problem}`)

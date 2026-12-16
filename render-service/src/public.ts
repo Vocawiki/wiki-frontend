@@ -5,15 +5,8 @@
  * - `islandCatalog` / `islandManifest`：组件名、说明、props schema（纯zod）
  * - `createRenderClient`：Eden Treaty 客户端
  */
-export type { RenderServiceApp } from './app'
 export { createRenderClient, type RenderClient } from './client'
-export {
-	defineIslandProps,
-	type InferIslandProps,
-	type IslandPropsDefinition,
-} from './islands/define'
-export { createIslandCatalog } from './islands/catalog'
-export { islandCatalog, islandManifest } from './islands/manifest'
+export { islandCatalog } from './islands/manifest'
 export type {
 	IslandCatalog,
 	IslandCatalogEntry,

@@ -6,6 +6,7 @@ import type { Config } from './config'
 import type { IslandCatalog, IslandRenderer } from './islands/types'
 import type { Logger } from './logging'
 import {
+	COMPONENTS_PATH,
 	HEALTH_PATH,
 	PROTOCOL_HEADER,
 	PROTOCOL_MAJOR,
@@ -17,9 +18,6 @@ import { renderRequestSchema } from './protocol/schemas'
 import type { ErrorResponse } from './protocol/types'
 import { renderBatch } from './render/render-batch'
 import type { EtagStore } from './store/etag-store'
-
-/** 组件清单，方便生成端（以及人）确认组件名有没有写错 */
-const COMPONENTS_PATH = '/api/v0/components'
 
 export interface AppDependencies {
 	readonly config: Config

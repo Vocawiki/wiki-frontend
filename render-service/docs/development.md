@@ -46,15 +46,15 @@ src/
 ├── islands/
 │   ├── components/<组件名>/
 │   │   ├── index.tsx         岛本体（服务端组件，可含 "use client" 子组件）
-│   │   └── props.ts          props schema + 说明（纯zod，可进浏览器）
+│   │   └── (meta).ts          props schema + 说明（纯zod，可进浏览器）
 │   ├── registry.tsx          glob 组件，组件名 = 目录名
-│   ├── manifest.ts           glob props.ts，生成组件清单（不含React）
+│   ├── manifest.ts           glob (meta).ts，生成组件清单（不含React）
 │   ├── catalog.ts            清单 → 按名字查找
 │   ├── render.tsx            单岛渲染：Flight → 三段HTML
 │   ├── assets.ts             片段里资源地址的origin（ASSETS_ORIGIN）
-│   ├── validate.ts           组件名与 props.ts/index.tsx 的一致性检查
+│   ├── validate.ts           组件名与 (meta).ts/index.tsx 的一致性检查
 │   ├── types.ts              岛相关的类型
-│   └── define.ts             defineIslandProps
+│   └── define.ts             defineIsland
 ├── protocol/                 协议常量、请求/响应 schema 与类型
 ├── render/
 │   ├── etag.ts               ETag、岛id、props哈希、Redis key
@@ -88,12 +88,12 @@ src/
 一个组件是一个目录，两个文件：
 
 ```ts
-// src/islands/components/ArticleCard/props.ts
+// src/islands/components/ArticleCard/(meta).ts
 import * as z from 'zod'
 
-import { defineIslandProps } from '../../define'
+import { defineIsland } from '../../define'
 
-export default defineIslandProps({
+export default defineIsland({
 	description: '文章卡片', // 可选，开发预览与清单里会显示
 	props: z.object({
 		// 必须是 zod 对象：不可信输入先过它
@@ -116,8 +116,8 @@ export default function ArticleCard({ id, island }: Props) {
 ```
 
 - 组件名 = 目录名，必须是 XML Name（字母、数字、`_`、`-`、`.`、`:`，非 ASCII 也可），≤200 字节。
-- `props.ts` 与 `index.tsx` 必须成对出现，启动时会检查。
-- `props.ts` 只有 zod，所以开发预览能**不引入React**就拿到schema生成表单。
+- `(meta).ts` 与 `index.tsx` 必须成对出现，启动时会检查。
+- `(meta).ts` 只有 zod，所以开发预览能**不引入React**就拿到schema生成表单。
 - 组件默认是**服务端组件**：只在服务端渲染成 HTML，不向浏览器发送代码。
 - 需要交互时，把客户端组件放进目录（如 `like-button.tsx`，首行 `'use client'`）并在组件里使用。
 
@@ -218,7 +218,7 @@ pnpm --filter @vocawiki/render-service dev     # Vite dev server，默认 :3000
 ```
 
 - 第一次请求会顺带编译模块，可能超过 800ms 的预算而报"渲染超时"；再请求一次就好。
-- 改组件、改 `props.ts` 会即时热更新（客户端 chunk 走 HMR/整页刷新）。
+- 改组件、改 `(meta).ts` 会即时热更新（客户端 chunk 走 HMR/整页刷新）。
 - dev 下片段里的资源地址默认是 `http://localhost:3000`，开发预览（5173）与本地 wiki（18080）
   都能跨源取到；`server.cors` 已打开。
 
@@ -240,7 +240,7 @@ pnpm --filter @vocawiki/render-service test
 - `test/etag*.test.ts`：ETag/岛id 的稳定性、key 格式、Redis 扫描与删除（假 Redis）；
 - `test/invalidate.test.ts`：请求形状、分批、401、连不上；
 - `test/version-guard.test.ts`：首次/相同/变化/通知失败；
-- `test/validate.test.ts`：组件名与 props.ts/index.tsx 的配对检查；
+- `test/validate.test.ts`：组件名与 (meta).ts/index.tsx 的配对检查；
 - `test/helpers.ts`：内存版 ETagStore、假岛渲染器。
 
 测试里不跑 React：`renderComponent` 收的是 `IslandRenderer` 函数，测试直接给假实现，
@@ -262,7 +262,7 @@ pnpm --filter @vocawiki/render-service test
 ## 加组件时的检查单
 
 - [ ] 目录名是 XML Name，且不超过 200 字节
-- [ ] `props.ts` 与 `index.tsx` 都在，schema 字段写了 `.describe()`（开发预览表单会用到）
+- [ ] `(meta).ts` 与 `index.tsx` 都在，schema 字段写了 `.describe()`（开发预览表单会用到）
 - [ ] 需要语言/提示/关联时把 `IslandProps` 并进 props 类型
 - [ ] 交互部分拆成 `'use client'` 子组件，别把整个岛标成客户端组件
 - [ ] 组件是服务端组件：不要在渲染期回写全局状态，也不要依赖请求级上下文

@@ -12,6 +12,11 @@ export default defineConfig({
 		'jsx-a11y/anchor-has-content': ['error', { components: ['ExternalLink'] }],
 		'jsx-a11y/alt-text': ['error', { img: ['WikiImage', 'WikiImageServerOnly'] }],
 		'node/no-process-env': 'off',
+		'react/only-export-components': [
+			'error',
+			// Vite支持这两项
+			{ allowConstantExport: true, allowCompoundComponents: true },
+		],
 		'unicorn/filename-case': [
 			'error',
 			{
@@ -27,6 +32,20 @@ export default defineConfig({
 			rules: {
 				'require-await': 'off',
 				'typescript/require-await': 'off',
+			},
+		},
+		{
+			// 测试里的假实现常常只是为了满足"返回Promise"的接口，没有真正的异步操作
+			files: ['wiki-contents/src/embeddable-html/**/index.tsx'],
+			rules: {
+				'react/only-export-components': [
+					'error',
+					{
+						allowConstantExport: true,
+						allowCompoundComponents: true,
+						allowExportNames: ['getStaticProps'],
+					},
+				],
 			},
 		},
 	],

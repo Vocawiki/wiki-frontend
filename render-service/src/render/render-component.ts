@@ -38,8 +38,8 @@ function pickAssociations(report: IslandReport): ComponentAssociations | undefin
 
 	for (const key of ['linkedPages', 'externalLinks', 'categories', 'usedFiles'] as const) {
 		const values = report.associations[key]
-		if (values.length === 0) continue
-		associations[key] = values
+		if (values.size === 0) continue
+		associations[key] = [...values]
 		hasAny = true
 	}
 
@@ -195,7 +195,7 @@ export async function renderComponent(options: RenderComponentOptions): Promise<
 		etag,
 		success: true,
 		content,
-		...(island.report.warning ? { warning: island.report.warning } : {}),
+		...(island.report.warning.length > 0 ? { warning: island.report.warning.join('\n') } : {}),
 		...(associations ? { associations } : {}),
 		metrics: { timeCostMs: timeCostSince(startedAt) },
 	}

@@ -42,23 +42,38 @@ class UnknownIslandError extends Error {
 }
 
 function createEnvironment(language: string, report: IslandReport): IslandEnvironment {
-	return {
-		language,
-		warn: (message) => {
-			report.warning = message
-		},
-		associate: (associations) => {
-			for (const key of ['linkedPages', 'externalLinks', 'categories', 'usedFiles'] as const) {
-				const values = associations[key]
-				if (values) report.associations[key].push(...values)
-			}
-		},
+	const warn: IslandEnvironment['warn'] = (message) => {
+		report.warning.push(message)
 	}
+
+	const associate: IslandEnvironment['associate'] = (associations) => {
+		for (const key of [
+			'linkedPages',
+			'externalLinks',
+			'categories',
+			'usedFiles',
+		] as const satisfies (keyof IslandReport['associations'])[]) {
+			const values = associations[key]
+			if (!values) continue
+
+			for (const value of values) {
+				report.associations[key].add(value)
+			}
+		}
+	}
+
+	return { language, warn, associate }
 }
 
 function createEmptyReport(): IslandReport {
 	return {
-		associations: { linkedPages: [], externalLinks: [], categories: [], usedFiles: [] },
+		warning: [],
+		associations: {
+			linkedPages: new Set(),
+			externalLinks: new Set(),
+			categories: new Set(),
+			usedFiles: new Set(),
+		},
 	}
 }
 

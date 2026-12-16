@@ -39,15 +39,15 @@ curl -s http://127.0.0.1:3000/api/v0/render \
 
 ## 写一个组件
 
-一个组件是一个目录，两个文件：`props.ts`（schema）与 `index.tsx`（React 组件）。
+一个组件是一个目录，两个文件：`(meta).ts`（schema）与 `index.tsx`（React 组件）。
 
 ```ts
-// src/islands/components/ArticleCard/props.ts
+// src/islands/components/ArticleCard/(meta).ts
 import * as z from 'zod'
 
-import { defineIslandProps } from '../../define'
+import { defineIsland } from '../../define'
 
-export default defineIslandProps({
+export default defineIsland({
 	description: '文章卡片',
 	props: z.object({
 		id: z.number().int().describe('文章id'),
@@ -73,7 +73,7 @@ export default function ArticleCard({ id, island }: Props) {
 - `props` 已过 schema 校验（不可信输入），React 会自动转义文本；
 - `island` 提供 `language`、`warn()`、`associate()`，见 [`docs/development.md`](docs/development.md)。
 
-开发预览（`dev-preview` 的 `/Component:<组件名>`）会用 `props.ts` 自动生成表单，建议给字段写 `.describe()`。
+开发预览（`dev-preview` 的 `/Component:<组件名>`）会用 `(meta).ts` 自动生成表单，建议给字段写 `.describe()`。
 
 ## 目录
 

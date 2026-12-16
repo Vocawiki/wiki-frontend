@@ -2,14 +2,14 @@ import type * as z from 'zod'
 
 import type { TrustedHtmlString } from '../types'
 
-/** 组件通过 `useIslandReport()` 声明的东西，最终会进入响应的 `warning` / `associations` */
+/** 组件通过 {@linkcode IslandEnvironment.associate} 声明的东西，最终会进入响应的 `warning` / `associations` */
 export interface IslandReport {
-	warning?: string
+	warning: string[]
 	readonly associations: {
-		linkedPages: string[]
-		externalLinks: string[]
-		categories: string[]
-		usedFiles: string[]
+		linkedPages: Set<string>
+		externalLinks: Set<string>
+		categories: Set<string>
+		usedFiles: Set<string>
 	}
 }
 

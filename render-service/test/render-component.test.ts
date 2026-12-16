@@ -164,9 +164,9 @@ describe('renderComponent：ETag与报告', () => {
 	it('组件声明的warning与associations进入响应', async () => {
 		const renderer = createFakeIslandRenderer((options) => {
 			const report = createEmptyReport()
-			report.warning = '草稿状态下缺少数据'
-			report.associations.linkedPages.push('Main Page')
-			report.associations.categories.push('News')
+			report.warning.push('草稿状态下缺少数据')
+			report.associations.linkedPages.add('Main Page')
+			report.associations.categories.add('News')
 
 			return {
 				report,

@@ -36,14 +36,14 @@ export function findIslandProblems(
 	const withComponent = new Set(componentNames)
 	for (const name of manifestNames) {
 		if (!withComponent.has(name)) {
-			problems.push(`“${name}”有props.ts但没有index.tsx`)
+			problems.push(`“${name}”有(meta).ts但没有index.tsx`)
 		}
 	}
 
 	const withManifest = new Set(manifestNames)
 	for (const name of componentNames) {
 		if (!withManifest.has(name)) {
-			problems.push(`“${name}”有index.tsx但没有props.ts`)
+			problems.push(`“${name}”有index.tsx但没有(meta).ts`)
 		}
 	}
 

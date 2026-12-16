@@ -134,7 +134,13 @@ export function createTestCatalog(
 
 export function createEmptyReport(): IslandReport {
 	return {
-		associations: { linkedPages: [], externalLinks: [], categories: [], usedFiles: [] },
+		warning: [],
+		associations: {
+			linkedPages: new Set(),
+			externalLinks: new Set(),
+			categories: new Set(),
+			usedFiles: new Set(),
+		},
 	}
 }
 

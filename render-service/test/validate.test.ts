@@ -23,11 +23,11 @@ describe('findIslandProblems', () => {
 		expect(findIslandProblems(['A', 'B'], ['B', 'A'])).toEqual([])
 	})
 
-	it('props.ts与index.tsx必须成对出现', () => {
+	it('(meta).ts与index.tsx必须成对出现', () => {
 		const problems = findIslandProblems(['A', 'B'], ['A'])
 
-		expect(problems).toEqual(['“B”有props.ts但没有index.tsx'])
-		expect(findIslandProblems(['A'], ['A', 'C'])).toEqual(['“C”有index.tsx但没有props.ts'])
+		expect(problems).toEqual(['“B”有(meta).ts但没有index.tsx'])
+		expect(findIslandProblems(['A'], ['A', 'C'])).toEqual(['“C”有index.tsx但没有(meta).ts'])
 	})
 
 	it('重复的组件名会被指出', () => {
