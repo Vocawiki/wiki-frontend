@@ -31,7 +31,7 @@ export const codeSplittingOptions: CodeSplittingOptions = {
 		},
 		{
 			name: 'lib',
-			test: /node_modules[/\\]/u,
+			test: /node_modules[/\\](?!@vocawiki)/u,
 			entriesAware: true,
 			// https://github.com/rolldown/rolldown/issues/11161
 			// entriesAwareMergeThreshold: 100_000,
