@@ -157,7 +157,7 @@ function buildBodyEnd(id: string, payload: string): string {
 		.replaceAll(/\\|`|\$(?=\{)|(?<=<)\/(?=script)|(?<=<)!(?=--)/giu, '\\$0')
 		.replaceAll('\u2028', '\\u2028')
 		.replaceAll('\u2029', '\\u2029')
-	const arrayLiteral = `[${JSON.stringify(id)},\`${payloadLiteralContent}\`]`
+	const tupleLiteral = `[${JSON.stringify(id)},\`${payloadLiteralContent}\`]`
 
-	return `<script>(globalThis.__RSC_ISLANDS__||=[]).push([${arrayLiteral}])</script>`
+	return `<script>(globalThis.__RSC_ISLANDS__||=[]).push(${tupleLiteral})</script>`
 }
