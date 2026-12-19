@@ -102,6 +102,9 @@ async function dockerBuild({ image, version, sourceUrl }: BuildOptions): Promise
 		'build',
 		'-f',
 		DOCKERFILE,
+		// Docker 29 默认生成 attestation manifest 与 OCI 索引，GHCR 推送这类镜像会返回 denied
+		'--provenance=false',
+		'--sbom=false',
 		'--build-arg',
 		`VERSION=${version}`,
 		// source标签要在推送（发布）时就带上，GHCR据此把包链接到仓库、让包继承仓库权限

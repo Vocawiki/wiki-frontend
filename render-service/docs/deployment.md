@@ -54,6 +54,7 @@ docker build -f render-service/Dockerfile \
 
 Dockerfile 分三段：官方 pnpm 基础镜像（用 `pnpm runtime set node 26 -g` 安装 Node 26）→ 构建 → 运行时镜像。
 构建阶段安装依赖并 Vite 打包（rsc / ssr / client 三个环境），再用 `pnpm deploy --prod` 生成自包含的生产目录；依赖安装通过 BuildKit cache mount 复用 pnpm store（`/var/cache/pnpm`，避免遮住基础镜像里的 Node 运行时）。`.dockerignore` 只保留 `render-service`、它用到的 `packages/bundler-config` 与 workspace 清单，其余内容（包括 `.env`、`.git`）不进构建上下文。
+发布脚本构建时关闭 BuildKit 默认的 provenance/SBOM attestation（`--provenance=false --sbom=false`），避免 Docker 29 生成的 OCI 索引在推送到 GHCR 时被拒。
 运行时镜像只复制 deploy 产物，`CMD` 是 `node dist/rsc/index.js`（Node 由 pnpm 装在基础镜像里），并带 `HEALTHCHECK`（打 `/healthz`）。`dist/client` 里的静态资源由服务自己按 `/assets/*` 提供。
 
 本地跑一遍（`ASSETS_ORIGIN` 要给浏览器能访问到的地址，否则岛里的 JS 加载不出来）：
