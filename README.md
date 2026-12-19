@@ -176,7 +176,7 @@ import * as Wiki from '~/components/wikitext'
 
 ### `dist/`
 
-- `assets/`：要部署到Cloudflare Worker的静态资源（CSS、JS等），名称带hash，客户端缓存一年。通过`https://voca.wiki/assets/*`访问。`render-service`的客户端资源（`render-service/dist/client/assets`）也部署到同一个Worker的同一路径下，见《[部署](docs/部署.md)》。
+- `assets/`：要部署到Cloudflare Worker的静态资源（CSS、JS等），名称带hash，客户端缓存一年。通过`https://voca.wiki/assets/*`访问。`render-service`的客户端资源（`render-service/dist/client`）也部署到同一个Worker的同一路径下，见《[部署](docs/部署.md)》。
 - `pages/`：要部署到MediaWiki各个页面的文件，文件名格式为`转义后的标题（含命名空间）.txt`，转义规则见[`escapePageTitle`](wiki-contents/scripts/utils/page.ts)。
 - `nondefault-content-models.json`：不采用默认内容模型的页面。
 - `referenced-files.json`：通过`[[File:文件名]]`之外的方式用到的文件（JSON数组），以供追踪。
