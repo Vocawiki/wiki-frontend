@@ -167,7 +167,7 @@ async function collectGadgetsInDir(): Promise<ParsedGadgetMeta[]> {
 							throw new Error(`${gadgetDir}/${entry.name}的扩展名不受支持`)
 						}
 						return {
-							type: 'source',
+							type: 'source', // oxlint-disable-line typescript/no-deprecated -- 误报
 							entry: entry.name as `${string}.${GadgetSourceFileExtension}`,
 							outputName: `${gadgetName}.${builtExtension}`,
 						}

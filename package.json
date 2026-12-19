@@ -21,7 +21,7 @@
 		"@vocawiki/oxfmt-config": "catalog:",
 		"@vocawiki/oxlint-config": "catalog:",
 		"@vocawiki/tsconfig": "catalog:",
-		"knip": "^6.56.0",
+		"knip": "^6.56.2",
 		"oxfmt": "catalog:",
 		"oxlint": "catalog:",
 		"oxlint-tsgolint": "catalog:",
