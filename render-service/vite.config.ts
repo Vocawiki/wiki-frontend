@@ -6,7 +6,7 @@ import { defineConfig } from 'vite'
 import { lightningCSSOptions } from '@vocawiki/bundler-config/lightningcss'
 import { baseOutputOptions, codeSplittingOptions } from '@vocawiki/bundler-config/rolldown'
 
-const IS_PRODUCTION = process.env.NODE_ENV !== 'production'
+const IS_PRODUCTION = process.env.NODE_ENV === 'production'
 
 /**
  * 三个环境：
@@ -77,8 +77,9 @@ export default defineConfig(({ command }) => ({
 					output: {
 						...baseOutputOptions,
 						codeSplitting: codeSplittingOptions,
-						entryFileNames: '[name]-[hash].js',
-						chunkFileNames: IS_PRODUCTION ? 'chunk-[hash].js' : '[name]-[hash].js',
+						entryFileNames: 'assets/[name]-[hash].js',
+						chunkFileNames: IS_PRODUCTION ? 'assets/chunk-[hash].js' : 'assets/[name]-[hash].js',
+						sourcemap: true,
 					},
 				},
 			},

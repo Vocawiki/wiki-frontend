@@ -4,7 +4,7 @@
 		"target": "esnext",
 		"module": "esnext",
 		"lib": ["ESNext", "DOM"],
-		"types": ["node", "vite/client"],
+		"types": ["node", "vite/client", "@vitejs/plugin-rsc/types"],
 		"resolveJsonModule": true,
 		"paths": {
 			"~/*": ["./src/*"],

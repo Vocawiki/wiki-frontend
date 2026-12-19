@@ -2,7 +2,7 @@ import path from 'node:path'
 
 import { globby } from 'globby'
 
-export const baseDir = path.resolve(import.meta.dirname, '..', 'dist', 'client')
+export const baseDir = path.resolve(import.meta.dirname, '..', 'dist', 'client', 'assets')
 
 export async function getRelativeFilePaths(): Promise<string[]> {
 	const relativePaths = await globby('**', {

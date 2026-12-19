@@ -1,6 +1,4 @@
 import { renderToReadableStream } from '@vitejs/plugin-rsc/rsc/server'
-// oxlint-disable-next-line import/no-empty-named-blocks -- 内部是 `declare global`，提供 import.meta.viteRsc
-import type {} from '@vitejs/plugin-rsc/types'
 import type { ReactNode } from 'react'
 import assetsManifest from 'virtual:vite-rsc/assets-manifest'
 
