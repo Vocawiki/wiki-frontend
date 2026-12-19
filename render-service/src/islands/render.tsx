@@ -152,7 +152,7 @@ function buildBodyEnd(id: string, payload: string): string {
 	// <script></script>内容的限制：
 	// https://html.spec.whatwg.org/multipage/scripting.html#restrictions-for-contents-of-script-elements
 	const payloadLiteralContent = payload
-		.replaceAll(/\\|`|\$(?=\{)|(?<=<)\/(?=script)|(?<=<)!(?=--)/giu, '\\$0')
+		.replaceAll(/\\|`|\$(?=\{)|(?<=<)\/(?=script)|(?<=<)!(?=--)/giu, (s) => `\\${s}`)
 		.replaceAll('\u2028', '\\u2028')
 		.replaceAll('\u2029', '\\u2029')
 	const tupleLiteral = `[${JSON.stringify(id)},\`${payloadLiteralContent}\`]`
