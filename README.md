@@ -2,6 +2,10 @@
 
 [**Vocawiki**](https://voca.wiki)是一个基于[MediaWiki](https://www.mediawiki.org/wiki/MediaWiki)的百科网站。本项目构建的内容会部署至Vocawiki站内、Cloudflare Worker与渲染服务的容器。部署状态可见[MediaWiki:Deployment.json](https://voca.wiki/MediaWiki:Deployment.json)。
 
+> [!NOTE]
+>
+> 本仓库所在的GitHub组织已由`Vocawiki`更名为`vocawiki`（站点品牌名称仍为Vocawiki）。此前克隆过本仓库的贡献者，请按《[GitHub组织更名迁移指南](docs/GitHub组织更名迁移.md)》调整本地仓库的远程地址。
+
 ## 开发步骤
 
 > [!TIP]

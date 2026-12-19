@@ -30,7 +30,7 @@ const REDEPLOY_ATTEMPTS = 3
 const REDEPLOY_RETRY_DELAY_MS = 5000
 
 const envSchema = z.object({
-	/** 形如`Vocawiki/wiki-frontend` */
+	/** 形如`vocawiki/wiki-frontend` */
 	GITHUB_REPOSITORY: z.string().min(1),
 	/** 形如`https://github.com` */
 	GITHUB_SERVER_URL: z.string().min(1),

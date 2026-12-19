@@ -23,7 +23,7 @@ export const MAIN_ARTICLE = '无色透名祭'
 export const PARTICIPATION_CATEGORY_LINK = `:${PARTICIPATION_CATEGORY}`
 
 const API_URL = 'https://voca.wiki/api.php'
-const USER_AGENT = 'Vocawiki-frontend/1.0 (+https://github.com/Vocawiki/wiki-frontend)'
+const USER_AGENT = 'Vocawiki-frontend/1.0 (+https://github.com/vocawiki/wiki-frontend)'
 const TIMEOUT_MS = 20_000
 /** 单次查询最多跟随的续页数，避免接口异常时无限翻页 */
 const MAX_API_PAGES = 10
