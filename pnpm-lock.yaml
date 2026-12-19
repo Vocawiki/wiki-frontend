@@ -234,9 +234,6 @@ catalogs:
     oxlint-tsgolint:
       specifier: ^7.0.2009
       version: 7.0.2009
-    p-props:
-      specifier: ^6.1.0
-      version: 6.1.0
     p-queue:
       specifier: ^10.0.0
       version: 10.0.0
@@ -600,9 +597,6 @@ importers:
       ohash:
         specifier: ^2.0.12
         version: 2.0.12
-      p-props:
-        specifier: 'catalog:'
-        version: 6.1.0
       radashi:
         specifier: 'catalog:'
         version: 13.1.2

@@ -28,7 +28,6 @@
 		"globby": "catalog:",
 		"ioredis": "^6.1.1",
 		"ohash": "^2.0.12",
-		"p-props": "catalog:",
 		"radashi": "catalog:",
 		"react": "catalog:",
 		"react-dom": "catalog:",

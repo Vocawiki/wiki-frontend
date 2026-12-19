@@ -2,6 +2,10 @@ import { createFromReadableStream } from '@vitejs/plugin-rsc/ssr'
 import React from 'react'
 import { renderToReadableStream } from 'react-dom/server'
 
+// 供 rsc 环境的 render.tsx 通过跨环境 import 使用：
+// 直接 import('react-dom/server') 会被解析成 react-server 条件的抛错实现
+export { renderToStaticMarkup } from 'react-dom/server'
+
 /**
  * 单岛渲染：把Flight stream渲染成一段HTML片段，而不是整页文档。
  * 返回字符串是因为调用方要把片段嵌进别人生成的页面里，无法流式拼接。
