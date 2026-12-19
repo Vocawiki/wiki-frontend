@@ -1,20 +1,19 @@
-# 渲染服务的构建上下文是仓库根目录，这里排除与镜像无关的内容
-.git
-.github
-.vscode
+# 渲染服务的构建上下文是仓库根目录，但只需要以下内容（见 render-service/Dockerfile）
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!render-service
+!render-service/**
+!packages
+packages/*
+!packages/bundler-config
+!packages/bundler-config/**
+
+# 上述目录内不需要的内容
 **/node_modules
 **/dist
-**/out
 **/.turbo
-**/.cache
-temp
-docs
-assets
-examples
-wiki-contents
-dev-preview
-deploy
 render-service/docs
 render-service/test
-# 子模块是第三方词库，渲染服务用不到
-packages/sensitive-filter/konsheng-sensitive-lexicon
+render-service/temp
