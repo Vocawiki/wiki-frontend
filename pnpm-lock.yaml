@@ -272,6 +272,9 @@ importers:
 
   .:
     devDependencies:
+      '@oxc-node/cli':
+        specifier: 'catalog:'
+        version: 1.0.4
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12

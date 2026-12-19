@@ -3,7 +3,8 @@
 	"compilerOptions": {
 		"target": "esnext",
 		"module": "esnext",
-		"lib": ["ESNext"]
+		"lib": ["ESNext"],
+		"types": ["node"]
 	},
 	"include": ["*.ts"]
 }

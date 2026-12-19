@@ -12,10 +12,12 @@
 		"build": "turbo run build",
 		"test": "turbo run test",
 		"deploy": "turbo run deploy --",
+		"tag": "oxnode tag.ts",
 		"preflight": "pnpm run fmt && pnpm run lint && pnpm run build && pnpm run test",
 		"knip": "knip"
 	},
 	"devDependencies": {
+		"@oxc-node/cli": "catalog:",
 		"@types/node": "catalog:",
 		"@typescript/native": "catalog:",
 		"@vocawiki/oxfmt-config": "catalog:",

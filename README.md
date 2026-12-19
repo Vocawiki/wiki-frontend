@@ -46,7 +46,7 @@
 
    推送到`main`与发起PR时，CI会再执行一次`pnpm run fmt:check`、`pnpm run lint`、`pnpm run build`与`pnpm run test`；不部署。
 
-6. 要部署到Vocawiki，请推送一个形如`v2026.1213.1400`的标签，详见《[部署](docs/部署.md)》。
+6. 要部署到Vocawiki，请推送一个形如`v2026.1213.1400`的发布标签，详见《[部署](docs/部署.md)》。可运行`pnpm run tag`按当前UTC+8时间为最新提交生成并打上该标签。
 
 > [!TIP]
 >
