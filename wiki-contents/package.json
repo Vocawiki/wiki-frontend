@@ -17,7 +17,7 @@
 		"./wiki-pages": "./exports/wiki-pages.ts"
 	},
 	"scripts": {
-		"build": "tsx --tsconfig tsconfig.node.json scripts/build/index.ts",
+		"build": "oxnode scripts/build/index.ts",
 		"checktype": "tsc --project tsconfig.app.json --noEmit && tsc --project tsconfig.node.json --noEmit"
 	},
 	"dependencies": {
@@ -44,6 +44,7 @@
 		"wikiplus-highlight": "^3.6.1"
 	},
 	"devDependencies": {
+		"@oxc-node/cli": "catalog:",
 		"@rolldown/plugin-babel": "catalog:",
 		"@tailwindcss/postcss": "^4.3.5",
 		"@types/fs-extra": "catalog:",
@@ -62,7 +63,6 @@
 		"postcss": "^8.5.34",
 		"rolldown": "catalog:",
 		"tailwindcss": "^4.3.5",
-		"tsx": "catalog:",
 		"type-fest": "catalog:",
 		"types-mediawiki": "~2.1.0",
 		"vue": "3.5.13"

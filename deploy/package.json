@@ -5,8 +5,8 @@
 	"description": "把构建产物部署到Vocawiki站内、Cloudflare Worker与渲染服务的容器",
 	"type": "module",
 	"scripts": {
-		"deploy": "tsx src/index.ts",
-		"deploy:render-service": "tsx src/render-service.ts",
+		"deploy": "oxnode src/index.ts",
+		"deploy:render-service": "oxnode src/render-service.ts",
 		"checktype": "tsc --noEmit"
 	},
 	"dependencies": {
@@ -24,9 +24,9 @@
 		"zod": "catalog:"
 	},
 	"devDependencies": {
+		"@oxc-node/cli": "catalog:",
 		"@types/fs-extra": "catalog:",
 		"@typescript/native": "catalog:",
-		"@vocawiki/tsconfig": "catalog:",
-		"tsx": "catalog:"
+		"@vocawiki/tsconfig": "catalog:"
 	}
 }

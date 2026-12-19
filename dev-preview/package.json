@@ -5,7 +5,7 @@
 	"description": "wiki-contents的本地预览界面",
 	"type": "module",
 	"scripts": {
-		"dev": "tsx index.ts && vite",
+		"dev": "oxnode index.ts && vite",
 		"checktype": "tsc --noEmit"
 	},
 	"dependencies": {
@@ -24,6 +24,7 @@
 		"zod": "catalog:"
 	},
 	"devDependencies": {
+		"@oxc-node/cli": "catalog:",
 		"@rolldown/plugin-babel": "catalog:",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/fs-extra": "catalog:",
@@ -35,7 +36,6 @@
 		"@vocawiki/bundler-config": "workspace:*",
 		"@vocawiki/tsconfig": "catalog:",
 		"@vocawiki/typing": "workspace:*",
-		"tsx": "catalog:",
 		"type-fest": "catalog:",
 		"vite": "catalog:"
 	}
